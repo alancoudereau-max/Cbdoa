@@ -12,6 +12,8 @@
  * Force Maxi : un seul prix à donner, celui du gramme (`maxiTiers("PREFIXE", 700)` = 7 € le gramme). Les formats
  * 10 g et 25 g et leurs remises se calculent tout seuls d'après la règle de src/lib/pricing.ts ; une référence
  * qui a sa propre remise (la Piatella) est inscrite dans la table BULK_TIERS_BY_SLUG de ce même fichier.
+ * Une fleur au naturel peut suivre le même tarif dégressif : `classiqueTiers("PREFIXE", 400)` (la Purple Urkle,
+ * vendue en Classique et en force Maxi).
  * Les prix « dès » des cartes et des titres reprennent le prix au gramme le plus bas (`lowestPerGram`).
  * Rupture de stock : `soldOut: true` sur un produit ou une variante. Retirer un produit : `hidden: true`.
  * Taux de THC particulier (« 0,1 % max ») : champ `thcMax` du produit ; sans lui, la fiche affiche « THC < 0,3 % ».
@@ -245,8 +247,30 @@ function maxiTiers(prefix: string, perGramCents: number, tiers: BulkTiers = BULK
   }));
 }
 
+/**
+ * Variantes « Classique » au tarif dégressif, à partir du seul prix au gramme : mêmes formats et mêmes paliers
+ * qu'en force Maxi (1 g, 10 g à −10 %, 25 g à −20 % ; à partir de 100 g, le prix se négocie). Pour une fleur
+ * vendue au naturel et en force Maxi, comme la Purple Urkle : `[...classiqueTiers("PURK", 400), ...maxiTiers("PURK", 800)]`.
+ * Les deux forces sont une même référence : au panier, leurs grammes s'additionnent pour atteindre un palier.
+ */
+function classiqueTiers(prefix: string, perGramCents: number, tiers: BulkTiers = BULK_TIERS, cbdInfo = "Fleur au naturel"): Variant[] {
+  return BULK_PACKS.map((grams) => ({
+    sku: `${prefix}-F1-${grams}G`,
+    tier: "classique",
+    tierLabel: forceLabels[1].label,
+    force: 1,
+    format: `${grams} g`,
+    grams,
+    priceCents: bulkPriceCents(perGramCents, grams, bulkPercent(grams, tiers)),
+    perGramCents,
+    cbdInfo,
+  }));
+}
+
 /** Date d'arrivée des quatre nouveautés de novembre 2026 */
 const ARRIVAGE_NOVEMBRE = "2026-11-24";
+/** Date d'arrivée de la Purple Urkle et de la Do-Si-Dos */
+const ARRIVAGE_DECEMBRE = "2026-12-04";
 
 export const products: Product[] = [
   // ───────────────────────────── FLEURS ─────────────────────────────
@@ -422,6 +446,51 @@ export const products: Product[] = [
     image: "/images/products/bubble-gum-greenhouse.jpg",
     variants: tiers("BBG", [{ force: 3, cbdInfo: "Greenhouse, enrichie en cannabinoïdes", perGram: 800, per10g: 7500 }]),
     keywords: ["bubble gum cbd", "fleur cbd sucrée", "fleur cbd indica"],
+  },
+  {
+    slug: "purple-urkle",
+    name: "Purple Urkle",
+    category: "fleurs",
+    origin: "Têtes denses · robe violette",
+    badge: "Nouveauté",
+    isNew: true,
+    addedAt: ARRIVAGE_DECEMBRE,
+    short: "Têtes denses à la robe violette et vert tendre, piquées de pistils orangés. En Classique, au naturel, ou en force Maxi.",
+    description: [
+      "La Purple Urkle se reconnaît au premier regard : des têtes denses et charnues, dont les calices virent au violet profond, mêlés de vert tendre et piqués de pistils orangés. La vidéo de cette fiche la montre telle qu'elle arrive, à pleines mains puis tête par tête.",
+      "Son nom est celui d'une variété californienne devenue un classique, connue pour sa couleur et pour son parfum de raisin noir et de fruits rouges, sur un fond terreux et musqué.",
+      "Elle existe en deux forces. En Classique, c'est la fleur au naturel, non enrichie : la plus adaptée pour la découvrir. En force Maxi, c'est l'enrichissement en cannabinoïdes le plus élevé de notre gamme : réservée aux adultes habitués, déconseillée aux débutants, à aborder par une très petite quantité. Dans les deux forces, elle se vend au gramme, à prix dégressif dès 10 g.",
+    ],
+    aromas: "Raisin noir et fruits rouges, fond terreux et musqué : le registre de la Purple Urkle californienne, dont elle porte le nom.",
+    profile: "Profil rond et fruité, apprécié en fin de journée. En force Maxi : ressenti marqué, à aborder avec une très petite quantité.",
+    usage: "Vaporisation. Non destinée à la combustion ni à un usage alimentaire.",
+    image: "/images/products/purple-urkle.jpg",
+    video: "/videos/purple-urkle.mp4",
+    // Deux forces au tarif dégressif : Classique à 4 € le gramme, Maxi à 8 € le gramme.
+    variants: [...classiqueTiers("PURK", 400), ...maxiTiers("PURK", 800)],
+    keywords: ["purple urkle cbd", "purple cbd", "fleur cbd violette", "fleur cbd purple", "fleur cbd raisin", "fleur cbd maxi"],
+  },
+  {
+    slug: "do-si-dos",
+    name: "Do-Si-Dos",
+    category: "fleurs",
+    origin: "Têtes compactes · pistils orangés",
+    badge: "Nouveauté",
+    isNew: true,
+    addedAt: ARRIVAGE_DECEMBRE,
+    short: "Têtes compactes d'un vert olive soutenu, serrées et bien manucurées, couvertes de pistils orangés. Exclusivement en force Maxi.",
+    description: [
+      "La Do-Si-Dos se présente en têtes compactes et charnues, d'un vert olive soutenu, serrées, bien manucurées et couvertes de pistils orangés. La vidéo de cette fiche la montre telle qu'elle arrive : à pleines mains, puis une tête tenue entre les doigts, filmée de très près.",
+      "Son nom est celui d'une variété américaine de la famille des Cookies, connue pour son parfum sucré et terreux, relevé d'une touche florale.",
+      "Disponible exclusivement en force Maxi, l'enrichissement en cannabinoïdes le plus élevé de notre gamme : réservée aux adultes habitués, déconseillée aux débutants. Commencez par une très petite quantité. Vendue au gramme, à prix dégressif dès 10 g.",
+    ],
+    aromas: "Sucré et terreux, touche florale : le registre de la famille des Cookies, dont la Do-Si-Dos porte le nom.",
+    profile: "Force Maxi : ressenti marqué, à aborder avec une très petite quantité.",
+    usage: "Vaporisation. Non destinée à la combustion ni à un usage alimentaire.",
+    image: "/images/products/do-si-dos.jpg",
+    video: "/videos/do-si-dos.mp4",
+    variants: maxiTiers("DOSI", 800),
+    keywords: ["do si dos cbd", "dosidos cbd", "do-si-dos cbd", "fleur cbd cookies", "fleur cbd maxi"],
   },
   {
     slug: "artic-blue",

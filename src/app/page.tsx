@@ -49,6 +49,8 @@ function categoryFrom(key: Category): string {
  * « Filmé chez nous » ; sans lui, la pastille dit seulement « En vidéo ».
  */
 const reels: Array<{ slug: string; loop: string; title: string; note: string; own?: boolean }> = [
+  { slug: "purple-urkle", loop: "purple-urkle", title: "Purple Urkle", note: "Têtes denses à la robe violette" },
+  { slug: "do-si-dos", loop: "do-si-dos", title: "Do-Si-Dos", note: "Têtes compactes aux pistils orangés" },
   { slug: "artic-blue", loop: "artic-blue", title: "Artic Blue", note: "Grosses têtes aux reflets violets" },
   { slug: "mango-pops", loop: "mango-pops", title: "Mango Pops", note: "Petites têtes rondes et serrées" },
   { slug: "jaune-mousseux", loop: "jaune-mousseux", title: "Jaune Mousseux", note: "Résine blonde à la texture aérée" },

@@ -13,6 +13,6 @@ export function cartSuggestions(): CartSuggestion[] {
     .filter((p) => !p.soldOut && (p.category === "fleurs" || p.category === "resines"))
     .flatMap((p) => {
       const v = p.variants.find((x) => x.force === 1 && !x.soldOut && x.grams === 1 && /g$/.test(x.format));
-      return v ? [{ sku: v.sku, slug: p.slug, name: p.name, variantLabel: `${v.tierLabel} · ${v.format}`, format: v.format, grams: v.grams, unitPriceCents: v.priceCents, image: p.image, force: v.force }] : [];
+      return v ? [{ sku: v.sku, slug: p.slug, name: p.name, variantLabel: `${v.tierLabel} · ${v.format}`, format: v.format, grams: v.grams, unitPriceCents: v.priceCents, perGramCents: v.perGramCents, image: p.image, force: v.force }] : [];
     });
 }

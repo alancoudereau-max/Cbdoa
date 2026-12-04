@@ -20,7 +20,7 @@ assert.deepEqual([1, 10, 25].map((g) => bulkPriceCents(800, g, bulkPercent(g, PI
 assert.equal(bulkRuleText(bulkTiersFor("une-autre")), "−10 % dès 10 g, −20 % dès 25 g");
 
 // Prix des formats pour chaque prix au gramme du catalogue (centimes)
-const grid = { 450: [450, 4050, 9000], 600: [600, 5400, 12000], 700: [700, 6300, 14000], 800: [800, 7200, 16000] };
+const grid = { 400: [400, 3600, 8000], 450: [450, 4050, 9000], 600: [600, 5400, 12000], 700: [700, 6300, 14000], 800: [800, 7200, 16000] };
 for (const [p, prices] of Object.entries(grid)) assert.deepEqual([1, 10, 25].map((g) => bulkPriceCents(+p, g, bulkPercent(g))), prices);
 
 // Une ligne de panier : son prix catalogue est celui du format, d'après la règle de la référence.
@@ -61,6 +61,21 @@ c = priceCart([line("jaune", 1, 10, 450)]);
 assert.deepEqual([c.lines[0].unitCents, c.subtotalCents], [405, 4050]);
 c = priceCart([line("jaune", 1, 20, 450), line("jaune", 10, 1, 450)]);
 assert.deepEqual(c.lines.map((l) => l.totalCents), [7200, 3600]);
+
+// Une référence vendue en deux forces au tarif dégressif (Purple Urkle : Classique à 4 €, Maxi à 8 € le gramme) :
+// chaque ligne garde son prix de base, et les grammes des deux forces s'additionnent pour atteindre un palier.
+c = priceCart([line("purple-urkle", 10, 1, 400)]);
+assert.deepEqual([c.subtotalCents, c.lines[0].bulkPercent], [3600, 10]);
+c = priceCart([line("purple-urkle", 25, 1, 400)]);
+assert.deepEqual([c.subtotalCents, c.lines[0].bulkPercent], [8000, 20]);
+c = priceCart([line("purple-urkle", 1, 9, 400)]);
+assert.deepEqual([c.subtotalCents, c.lines[0].bulkPercent], [3600, 0]);
+c = priceCart([line("purple-urkle", 1, 5, 400), line("purple-urkle", 1, 5, 800)]);
+assert.deepEqual([c.subtotalCents, c.lines.map((l) => [l.unitCents, l.bulkPercent])], [5400, [[360, 10], [720, 10]]]);
+c = priceCart([line("purple-urkle", 10, 2, 400), line("purple-urkle", 1, 5, 800)]);
+assert.deepEqual([c.subtotalCents, c.lines.map((l) => [l.unitCents, l.bulkPercent])], [9600, [[3200, 20], [640, 20]]]);
+c = priceCart([line("purple-urkle", 25, 3, 400), line("purple-urkle", 25, 1, 800)]);
+assert.deepEqual([c.subtotalCents, c.quotes], [40000, [{ slug: "purple-urkle", grams: 100, fromGrams: 100 }]]);
 
 // À partir de 100 g : signalé pour négociation, prix affiché plafonné à −20 %
 c = priceCart([line("beldia", 25, 4, 800)]);

@@ -14,6 +14,7 @@ const bySlug = Object.fromEntries(visibleProducts.map((p) => [p.slug, p]));
 
 // Force Maxi : prix des formats 1 g, 10 g, 25 g (centimes) et prix d'appel attendus, tels que décidés avec Alan.
 const maxi = {
+  "do-si-dos": [[800, 7200, 16000], "dès 6,40 €/g"],
   "artic-blue": [[800, 7200, 16000], "dès 6,40 €/g"],
   "mango-pops": [[700, 6300, 14000], "dès 5,60 €/g"],
   "royal-dwarf-small-buds": [[600, 5400, 12000], "dès 4,80 €/g"],
@@ -31,6 +32,23 @@ for (const [slug, [prices, label]] of Object.entries(maxi)) {
   assert.equal(plain(startingPriceLabel(p)), label, `${slug} : prix d'appel`);
 }
 assert.equal(bulkRuleText(bulkTiersFor("piatella")), "−10 % dès 25 g");
+
+// Deux forces au tarif dégressif, Classique puis Maxi (décidé avec Alan le 4 décembre 2026 : 4 € et 8 € le gramme,
+// −10 % dès 10 g, −20 % dès 25 g) : prix des six formats et prix d'appel, celui des 25 g en Classique.
+const deuxForces = {
+  "purple-urkle": [[400, 3600, 8000, 800, 7200, 16000], "dès 3,20 €/g"],
+};
+for (const [slug, [prices, label]] of Object.entries(deuxForces)) {
+  const p = bySlug[slug];
+  assert.ok(p, `produit absent : ${slug}`);
+  assert.deepEqual(p.variants.map((v) => `${v.tier} ${v.format}`), ["classique 1 g", "classique 10 g", "classique 25 g", "maxi 1 g", "maxi 10 g", "maxi 25 g"], `${slug} : forces et formats`);
+  assert.deepEqual(p.variants.map((v) => v.priceCents), prices, `${slug} : prix des formats`);
+  assert.deepEqual(p.variants.map((v) => v.perGramCents), [400, 400, 400, 800, 800, 800], `${slug} : prix de base au gramme`);
+  assert.deepEqual(p.variants.map((v) => v.sku), ["PURK-F1-1G", "PURK-F1-10G", "PURK-F1-25G", "PURK-MAXI-1G", "PURK-MAXI-10G", "PURK-MAXI-25G"]);
+  assert.equal(plain(startingPriceLabel(p)), label, `${slug} : prix d'appel`);
+  // La mise en garde de la force Maxi ne porte que sur ses formats : la Classique s'achète sans case de prudence.
+  assert.ok(p.variants.every((v) => (v.force === "maxi") === Boolean(v.warning)), `${slug} : mise en garde`);
+}
 assert.equal(bulkRuleText(bulkTiersFor("beldia")), "−10 % dès 10 g, −20 % dès 25 g");
 
 // Toutes les références au tarif dégressif, celles de la liste comme les prochaines : le prix de chaque format
@@ -38,7 +56,7 @@ assert.equal(bulkRuleText(bulkTiersFor("beldia")), "−10 % dès 10 g, −20 % d
 for (const p of visibleProducts) {
   const bulk = p.variants.filter((v) => v.perGramCents !== undefined);
   if (!bulk.length) continue;
-  assert.ok(maxi[p.slug], `${p.slug} : référence au tarif dégressif absente de la liste de contrôle`);
+  assert.ok(maxi[p.slug] || deuxForces[p.slug], `${p.slug} : référence au tarif dégressif absente de la liste de contrôle`);
   for (const v of bulk) assert.equal(v.priceCents, bulkPriceCents(v.perGramCents, v.grams, bulkPercent(v.grams, bulkTiersFor(p.slug))), `${v.sku} : prix du format`);
 }
 
@@ -62,12 +80,17 @@ for (const p of visibleProducts) {
 
 // Rayons : le prix d'appel d'un rayon est celui de sa référence la moins chère au gramme.
 assert.equal(lowestPerGramCents(getProductsByCategory("resines")), 360);
+assert.equal(lowestPerGramCents(getProductsByCategory("fleurs")), 320);
 assert.equal(lowestPerGramCents(getProductsByCategory("huiles")), undefined);
 
 // ───────────── Références sur commande (src/data/sur-commande.ts)
 // Elles ne sont pas dans les rayons : le catalogue en stock ne change pas.
-assert.equal(visibleProducts.length, 22);
+assert.equal(visibleProducts.length, 24);
 assert.ok(visibleProducts.every((p) => !p.onOrder), "une référence sur commande est dans le catalogue en stock");
+for (const p of visibleProducts) {
+  assert.ok(existsSync(new URL(`../public${p.image}`, import.meta.url)), `${p.slug} : photo absente (${p.image})`);
+  if (p.video) assert.ok(existsSync(new URL(`../public${p.video}`, import.meta.url)), `${p.slug} : vidéo absente (${p.video})`);
+}
 const weighed = visibleOnOrderProducts.filter((p) => !p.objet);
 assert.equal(weighed.length, 67);
 assert.equal(weighed.length, Object.keys(ON_ORDER_RATES).length, "chaque tarif a sa référence, et inversement");

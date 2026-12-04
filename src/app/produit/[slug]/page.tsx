@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -60,8 +61,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const relatedGuides = guides.filter((g) => g.relatedProducts.includes(p.slug)).slice(0, 3);
   const coa = coas.find((c) => c.productSlugs.includes(p.slug));
   const strongest = maxForce(p);
-  // Références au tarif dégressif (force Maxi) : le tableau des tarifs ajoute la ligne « 100 g et plus, à négocier ».
+  // Références au tarif dégressif (force Maxi, Classique de la Purple Urkle, sur commande) : le tableau des tarifs
+  // ajoute la ligne « 100 g et plus, à négocier » après les formats de chaque force concernée.
   const bulk = p.variants.find((v) => v.perGramCents !== undefined);
+  const quoteAfter = new Set(p.variants.filter((v, i) => v.perGramCents !== undefined && p.variants[i + 1]?.tier !== v.tier).map((v) => v.sku));
   const orderRates = onOrderRates(p.slug);
   const quoteFrom = quoteFromGrams(p.slug);
   const delay = p.onOrder ? `Livré sous ${ON_ORDER_DELAY}` : undefined;
@@ -186,7 +189,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               </thead>
               <tbody>
                 {p.variants.map((v) => (
-                  <tr key={v.sku} className={`border-b border-foreground/20 align-top ${availability[v.sku] === false ? "opacity-50" : ""}`}>
+                  <Fragment key={v.sku}>
+                  <tr className={`border-b border-foreground/20 align-top ${availability[v.sku] === false ? "opacity-50" : ""}`}>
                     <td className="py-3 pr-2 sm:pr-3">
                       <span className="block">{fr(v.tierLabel)}</span>
                       <span className="block text-[0.8125rem] text-foreground/65">{fr(v.cbdInfo)}</span>
@@ -207,21 +211,22 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                       )}
                     </td>
                   </tr>
-                ))}
-                {bulk && (
+                  {quoteAfter.has(v.sku) && (
                   <tr className="border-b border-foreground/20 align-top">
                     <td className="py-3 pr-2 sm:pr-3">
-                      <span className="block">{fr(bulk.tierLabel)}</span>
-                      <span className="block text-[0.8125rem] text-foreground/65">{fr(bulk.cbdInfo)}</span>
+                      <span className="block">{fr(v.tierLabel)}</span>
+                      <span className="block text-[0.8125rem] text-foreground/65">{fr(v.cbdInfo)}</span>
                     </td>
                     <td className="py-3 pr-2 sm:pr-3">{fr(`${gramsLabel(quoteFrom)} et plus`)}</td>
                     <td className="py-3 text-right font-medium">
-                      <a href={`${site.whatsapp}?text=${encodeURIComponent(quoteMessage(p.name, bulk.tierLabel, quoteFrom))}`} target="_blank" rel="noopener noreferrer" className="link">
+                      <a href={`${site.whatsapp}?text=${encodeURIComponent(quoteMessage(p.name, v.tierLabel, quoteFrom))}`} target="_blank" rel="noopener noreferrer" className="link">
                         {orderRates ? "sur demande" : "à négocier"}
                       </a>
                     </td>
                   </tr>
-                )}
+                  )}
+                  </Fragment>
+                ))}
               </tbody>
             </table>
             {bulk && !orderRates && (

@@ -46,6 +46,7 @@ Aucune variable n'est obligatoire. L'adresse publique du site (URLs canoniques, 
 | Prix « dès » des cartes, des titres et de l'accueil | calculé : le prix au gramme le plus bas du produit, celui de son plus grand format (`lowestPerGram` dans `src/data/products.ts`) |
 | Vidéos de l'accueil (« Regardez avant de choisir ») | liste `reels` de `src/app/page.tsx` ; boucle de 8 à 9 s dans `public/videos/loops/`, image d'attente du même nom dans `public/images/reels/` ; `own: true` seulement pour une vidéo tournée par CBDoux (pastille « Filmé chez nous », sinon « En vidéo ») |
 | Prix d'un produit en force Maxi | `src/data/products.ts` : un seul nombre, le prix du gramme en centimes (`maxiTiers("BELD", 800)` = 8 € le gramme) |
+| Fleur au naturel vendue au même tarif dégressif (Purple Urkle : Classique à 4 €, force Maxi à 8 €) | `src/data/products.ts` : `variants: [...classiqueTiers("PURK", 400), ...maxiTiers("PURK", 800)]` ; mêmes formats et mêmes remises dans les deux forces, leurs grammes s'additionnent au panier ; la fiche affiche une ligne « 100 g et plus » par force |
 | Taux de THC propre à un produit (« THC 0,1 % max ») | `src/data/products.ts`, champ `thcMax` du produit |
 | Vidéo d'un produit | `public/videos/<produit>.mp4` (480 px de large, sans son ni métadonnées) + champ `video` du produit |
 | Codes promo | `src/data/promos.ts` |

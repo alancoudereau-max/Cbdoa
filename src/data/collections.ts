@@ -166,7 +166,7 @@ function cheapCollection(): Collection {
     sections: [
       {
         heading: "Nos petits prix, au gramme et par 10 g",
-        blocks: [table(["Produit", "1 g", "10 g", "Meilleur prix au gramme"], rows), p("Prix de la force Classique (ou de la première force disponible). Le meilleur prix au gramme est celui du plus grand format : 10 g, ou 25 g en force Maxi. Le détail de chaque force figure sur la fiche du produit.")],
+        blocks: [table(["Produit", "1 g", "10 g", "Meilleur prix au gramme"], rows), p("Prix de la force Classique (ou de la première force disponible). Le meilleur prix au gramme est celui du plus grand format : 10 g, ou 25 g pour les références à prix dégressif. Le détail de chaque force figure sur la fiche du produit.")],
       },
       {
         heading: "Cinq façons de payer son CBD moins cher",

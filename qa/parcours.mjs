@@ -2,7 +2,7 @@
 // panier, récapitulatif WhatsApp, demande de prix dès 100 g, panier enregistré avant un changement de prix,
 // références sur commande (prix de gros, délai, section).
 //   node qa/parcours.mjs 390        (largeur de l'écran ; 320, 390 et 1440 couvrent téléphone et ordinateur)
-// Les montants attendus sont ceux du catalogue du 26 novembre 2026 : à mettre à jour si un prix change.
+// Les montants attendus sont ceux du catalogue du 4 décembre 2026 : à mettre à jour si un prix change.
 // Site en ligne : BASE_URL=https://www.smart-vend.fr node qa/parcours.mjs 390 (rien n'est envoyé : le lien WhatsApp est lu, pas ouvert)
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
@@ -255,13 +255,17 @@ const minus = async (page, n) => { for (let i = 0; i < n; i++) await panel(page)
   const fleurs = await cards("/fleurs-cbd");
   console.log("prix d'appel, fleurs :", fleurs);
   assert.deepEqual([fleurs["artic-blue"], fleurs["mango-pops"], fleurs["royal-dwarf-small-buds"], fleurs["californienne-indoor-small-buds"], fleurs["super-lemon-haze-hydro-usa"], fleurs["trim-premium-indoor"]], ["dès 6,40 €", "dès 5,60 €", "dès 4,80 €", "dès 5,60 €", "dès 5,50 €", "dès 7 €"]);
-  assert.match(clean(await page.title()), /dès 4,50 €\/g/);
+  // Purple Urkle : le prix d'appel est celui des 25 g en Classique (4 € le gramme, −20 %) ; Do-Si-Dos : celui des 25 g en force Maxi
+  assert.deepEqual([fleurs["purple-urkle"], fleurs["do-si-dos"]], ["dès 3,20 €", "dès 6,40 €"]);
+  assert.match(clean(await page.title()), /dès 3,20 €\/g/);
 
-  // Accueil : les sept vidéos, les quatre arrivages d'abord, leur pastille et leur prix d'appel
+  // Accueil : les neuf vidéos, les arrivages les plus récents d'abord, leur pastille et leur prix d'appel
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
   const reels = await page.locator("li:has(> a .loop)").evaluateAll((lis) => lis.map((li) => li.innerText.replace(/[\u00a0\u202f]/g, " ").replace(/\s+/g, " ").trim()));
   console.log("vidéos de l'accueil :", reels);
   assert.deepEqual(reels, [
+    "En vidéo Purple Urkle Têtes denses à la robe violette dès 3,20 €/g",
+    "En vidéo Do-Si-Dos Têtes compactes aux pistils orangés dès 6,40 €/g",
     "En vidéo Artic Blue Grosses têtes aux reflets violets dès 6,40 €/g",
     "En vidéo Mango Pops Petites têtes rondes et serrées dès 5,60 €/g",
     "En vidéo Jaune Mousseux Résine blonde à la texture aérée dès 3,60 €/g",
@@ -272,13 +276,13 @@ const minus = async (page, n) => { for (let i = 0; i < n; i++) await panel(page)
   ]);
   // chaque vidéo et son image d'attente existent
   for (const src of await page.locator(".loop img").evaluateAll((imgs) => imgs.map((i) => i.currentSrc || i.src))) assert.equal((await page.request.get(src)).status(), 200, src);
-  for (const name of ["artic-blue", "mango-pops", "jaune-mousseux", "royal-dwarf", "small-buds", "piatella", "beldia"]) {
+  for (const name of ["purple-urkle", "do-si-dos", "artic-blue", "mango-pops", "jaune-mousseux", "royal-dwarf", "small-buds", "piatella", "beldia"]) {
     const r = await page.request.get(`${BASE}/videos/loops/${name}.mp4`);
     assert.equal(r.status(), 200, name);
     assert.match(r.headers()["content-type"], /video\/mp4/);
   }
   const rayons = clean(await page.locator("section", { has: page.locator('h2:has-text("Peu de références")') }).innerText());
-  assert.match(rayons, /dès 4,50 € le gramme/);
+  assert.match(rayons, /dès 3,20 € le gramme/);
   assert.match(rayons, /dès 3,60 € le gramme/);
   await ctx.close();
 }
@@ -393,6 +397,69 @@ const minus = async (page, n) => { for (let i = 0; i < n; i++) await panel(page)
   console.log("ancien panier sur commande remis à jour :", JSON.stringify(stored));
   assert.deepEqual(stored, [["SC-ketama-25G", 6875, 275, 1]]);
   assert.match(clean(await page.locator("main").innerText()), /Ketama 68,75 € CBD classique, 25 g, 68,75 € l'unité Sur commande, sous 1 semaine/);
+  await ctx.close();
+}
+
+// ───────────── 8. Purple Urkle : deux forces au tarif dégressif, Classique (4 € le gramme) et Maxi (8 € le gramme)
+{
+  const { ctx, page } = await open();
+  await page.goto(BASE + "/produit/purple-urkle", { waitUntil: "networkidle" });
+  const forces = (await page.locator('[role="radiogroup"][aria-label="Force"] [role="radio"]').allInnerTexts()).map(clean);
+  console.log("Purple Urkle, forces :", forces);
+  // (le nom de la force et sa précision sont deux blocs voisins : le texte lu les colle)
+  assert.deepEqual(forces, ["ClassiqueFleur au naturel", "Force MaxiConcentration maximale"]);
+  // la Classique est proposée d'abord : mêmes formats et mêmes paliers qu'en force Maxi, sans case de prudence
+  let t = await tiles(page);
+  console.log("Purple Urkle, Classique :", t);
+  assert.deepEqual(t, ["1 g 4 €", "10 g 36 € 3,60 € le gramme −10 % , 10 % de moins au gramme", "25 g 80 € 3,20 € le gramme −20 % , 20 % de moins au gramme", "100 g et plus Prix à négocier sur WhatsApp"]);
+  assert.match(clean(await panel(page).innerText()), /Prix dégressif : −10 % dès 10 g, −20 % dès 25 g de cette référence dans votre panier, tous formats additionnés\./);
+  assert.equal(await panel(page).locator('input[type="checkbox"]').count(), 0);
+  await plus(page, 9);
+  assert.equal(await total(page), "36 €"); // 10 × 1 g : −10 %
+  await minus(page, 9);
+  await page.getByRole("radio", { name: /^10 g/ }).click();
+  assert.equal(await total(page), "36 €");
+  await add(page);
+  let lines = await drawerLines(page);
+  console.log("Purple Urkle, panier 1 :", lines, await subtotal(page));
+  assert.match(lines[0], /Purple Urkle 36 € Classique, 10 g Prix dégressif : −10 %/);
+  assert.equal(await subtotal(page), "36 €");
+  await closeDrawer(page);
+
+  // force Maxi : 8 € le gramme, la case de prudence revient
+  await page.getByRole("radio", { name: /^Force Maxi/ }).click();
+  t = await tiles(page);
+  console.log("Purple Urkle, force Maxi :", t);
+  assert.deepEqual(t, ["1 g 8 €", "10 g 72 € 7,20 € le gramme −10 % , 10 % de moins au gramme", "25 g 160 € 6,40 € le gramme −20 % , 20 % de moins au gramme", "100 g et plus Prix à négocier sur WhatsApp"]);
+  assert.equal(await panel(page).getByRole("button", { name: "Cochez la case ci-dessus" }).isDisabled(), true);
+  await panel(page).locator('input[type="checkbox"]').check();
+  assert.equal(await total(page), "8 €");
+  await add(page);
+  lines = await drawerLines(page);
+  console.log("Purple Urkle, panier 2 :", lines, await subtotal(page));
+  // 10 g en Classique + 1 g en force Maxi : 11 g de la même référence, −10 % sur les deux lignes
+  assert.match(lines[0], /Purple Urkle 36 € Classique, 10 g Prix dégressif : −10 %/);
+  assert.match(lines[1], /Purple Urkle 7,20 € Force Maxi, 1 g Prix dégressif : −10 %/);
+  assert.equal(await subtotal(page), "43,20 €");
+  await closeDrawer(page);
+
+  // tableau des tarifs : six formats, et une ligne « 100 g et plus » pour chaque force
+  const tarifs = (await page.locator("table tbody tr").allInnerTexts()).map(clean);
+  console.log("Purple Urkle, tarifs :", tarifs);
+  assert.equal(tarifs.length, 8);
+  assert.match(tarifs[3], /^Classique Fleur au naturel 100 g et plus à négocier$/);
+  assert.match(tarifs[7], /^Force Maxi Concentration maximale 100 g et plus à négocier$/);
+  const liens = await page.locator("table tbody a").evaluateAll((as) => as.map((a) => new URL(a.href).searchParams.get("text")));
+  assert.deepEqual(liens, ["Bonjour CBDoux, je souhaite un prix pour 100 g ou plus de Purple Urkle (Classique).", "Bonjour CBDoux, je souhaite un prix pour 100 g ou plus de Purple Urkle (Force Maxi)."]);
+  // la vidéo et la photo de la fiche existent
+  for (const src of ["/videos/purple-urkle.mp4", "/images/products/purple-urkle.jpg", "/videos/do-si-dos.mp4", "/images/products/do-si-dos.jpg"]) assert.equal((await page.request.get(BASE + src)).status(), 200, src);
+  await page.screenshot({ path: `${SHOTS}/p8-purple-urkle-${W}.png`, fullPage: true });
+
+  // Do-Si-Dos : force Maxi seule, 8 € le gramme
+  await page.goto(BASE + "/produit/do-si-dos", { waitUntil: "networkidle" });
+  assert.equal(await page.locator('[role="radiogroup"][aria-label="Force"]').count(), 0);
+  assert.deepEqual(await tiles(page), ["1 g 8 €", "10 g 72 € 7,20 € le gramme −10 % , 10 % de moins au gramme", "25 g 160 € 6,40 € le gramme −20 % , 20 % de moins au gramme", "100 g et plus Prix à négocier sur WhatsApp"]);
+  await page.screenshot({ path: `${SHOTS}/p8-do-si-dos-${W}.png`, fullPage: true });
   await ctx.close();
 }
 
