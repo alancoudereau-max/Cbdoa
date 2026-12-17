@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { shippingMethods, FREE_SHIPPING_FROM_CENTS, SHIPPING_PRICE_CENTS } from "@/lib/shipping";
+import { shippingMethods, localZones, FREE_SHIPPING_FROM_CENTS, SHIPPING_PRICE_CENTS } from "@/lib/shipping";
 import { shippingFaq } from "@/data/faq";
 import { locations, site } from "@/data/site";
 import { HautDoubsMap } from "@/components/content/HautDoubsMap";
@@ -24,6 +24,42 @@ const steps = [
   { t: "Vous recevez", d: "Chronopost vous livre le lendemain, contre signature. Dans le Haut-Doubs, nous vous livrons nous-mêmes en quelques heures." },
 ];
 
+/**
+ * Lignes du tableau des tarifs : une par mode, sauf la livraison à domicile, qui en a une par secteur
+ * (le prix et les conditions ne sont pas les mêmes près de Damprichard et plus loin : src/lib/shipping.ts).
+ */
+type Row = { key: string; name: string; sector: string | null; description: string; delay: string; price: string; note: string | null };
+const rows: Row[] = shippingMethods.flatMap((m): Row[] =>
+  m.localOnly
+    ? localZones.map((z) => {
+        // Un minimum d'achat au moins égal au seuil de gratuité : dès qu'elle est possible, la livraison est offerte.
+        const alwaysFree = z.minOrderCents > 0 && z.freeFromCents <= z.minOrderCents;
+        return {
+          key: z.id,
+          name: m.name.replace(/ \(.*\)$/, ""), // « Livraison à domicile », sans « (Haut-Doubs) » : le secteur le dit
+          sector: z.name,
+          description:
+            z.minOrderCents > 0
+              ? `Par nos soins, à partir de ${formatEUR(z.minOrderCents)} d'achat : ${z.towns}. En dessous de ce montant, Chronopost ou retrait gratuit.`
+              : `Par nos soins, sur un créneau convenu par WhatsApp, remise en main propre à un adulte : ${z.towns}.`,
+          delay: m.delay,
+          price: alwaysFree ? "Offerte" : formatEUR(z.priceCents),
+          note: alwaysFree ? `dès ${formatEUR(z.minOrderCents)}` : `offerte dès ${formatEUR(z.freeFromCents)}`,
+        };
+      })
+    : [
+        {
+          key: m.id,
+          name: m.name,
+          sector: null,
+          description: m.description,
+          delay: m.delay,
+          price: m.priceCents === 0 ? "Gratuit" : formatEUR(m.priceCents),
+          note: m.freeFromCents !== null && m.freeFromCents > 0 ? `offert dès ${formatEUR(m.freeFromCents)}` : null,
+        },
+      ],
+);
+
 export default function LivraisonPage() {
   return (
     <div>
@@ -35,7 +71,7 @@ export default function LivraisonPage() {
           </>
         }
         titleClassName="max-w-[17ch]"
-        lead={fr(`Un seul tarif : ${formatEUR(SHIPPING_PRICE_CENTS)}, offert dès ${formatEUR(FREE_SHIPPING_FROM_CENTS)} d'achat. Et dans le Haut-Doubs : livraison à domicile en quelques heures, retrait gratuit et distributeurs ouverts jour et nuit.`)}
+        lead={fr(`Chronopost vous livre le lendemain pour ${formatEUR(SHIPPING_PRICE_CENTS)}, offert dès ${formatEUR(FREE_SHIPPING_FROM_CENTS)} d'achat. Et dans le Haut-Doubs : livraison à domicile en quelques heures, retrait gratuit et distributeurs ouverts jour et nuit.`)}
       >
         <Link href="/boutique" className="btn btn-primary">
           Voir la boutique
@@ -81,10 +117,21 @@ export default function LivraisonPage() {
               </tr>
             </thead>
             <tbody role="rowgroup" className="block border-t border-foreground/50 md:table-row-group md:border-t-0">
-              {shippingMethods.map((m) => (
-                <tr role="row" key={m.id} className="grid grid-cols-[1fr_auto] gap-x-5 border-b border-foreground/20 py-5 align-top md:table-row md:py-0">
+              {rows.map((m) => (
+                <tr role="row" key={m.key} className="grid grid-cols-[1fr_auto] gap-x-5 border-b border-foreground/20 py-5 align-top md:table-row md:py-0">
                   <th role="rowheader" scope="row" className="block text-left text-[1.0625rem] font-medium leading-snug md:table-cell md:py-4 md:pr-4 md:text-[0.9688rem] md:leading-[inherit]">
-                    {m.name}
+                    {fr(m.name)}
+                    {/* Le secteur, sous le nom : chaque commune d'un seul tenant (« Villers-le-Lac » ne se coupe pas) */}
+                    {m.sector && (
+                      <span className="block text-[0.9375rem] font-normal text-foreground/75 md:text-[0.875rem]">
+                        {m.sector.split(", ").map((town, i) => (
+                          <span key={town}>
+                            {i > 0 && ", "}
+                            <span className="whitespace-nowrap">{town}</span>
+                          </span>
+                        ))}
+                      </span>
+                    )}
                   </th>
                   <td role="cell" className="col-span-2 row-start-3 block pt-2.5 text-[0.9063rem] leading-relaxed text-foreground/75 md:table-cell md:py-4 md:pr-4 md:text-[0.9688rem] md:text-foreground/80">
                     {fr(m.description)}
@@ -93,15 +140,15 @@ export default function LivraisonPage() {
                     {fr(m.delay)}
                   </td>
                   <td role="cell" className="col-start-2 row-span-2 row-start-1 block whitespace-nowrap text-right md:table-cell md:py-4">
-                    <span className="text-[1.0625rem] font-semibold md:text-[0.9688rem]">{m.priceCents === 0 ? "Gratuit" : formatEUR(m.priceCents)}</span>
-                    {m.freeFromCents !== null && m.freeFromCents > 0 && <span className="block text-[0.8125rem] text-foreground/70">offert dès {formatEUR(m.freeFromCents)}</span>}
+                    <span className="text-[1.0625rem] font-semibold md:text-[0.9688rem]">{m.price}</span>
+                    {m.note && <span className="block text-[0.8125rem] text-foreground/70">{fr(m.note)}</span>}
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
           <p className="t-fine mt-5 measure-wide">
-            Livraison en France métropolitaine uniquement. Délais indicatifs hors jours fériés et aléas transporteur. Livraison à domicile par nos soins : rayon de 30 km autour du Russey et 10 km autour de Damprichard ; votre code postal le confirme à la commande. Les produits de la section Sur commande arrivent sous 1 semaine environ.
+            Livraison en France métropolitaine uniquement. Délais indicatifs hors jours fériés et aléas transporteur. Livraison à domicile par nos soins : à la commande, votre code postal indique si elle est proposée chez vous et à quelles conditions. Les produits de la section Sur commande arrivent sous 1 semaine environ.
           </p>
         </div>
       </section>

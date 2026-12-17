@@ -14,7 +14,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { LiveTime } from "@/components/motion/ParisTime";
 import { buildMetadata, vendingMachineJsonLd } from "@/lib/seo";
 import { getAvailabilityMap } from "@/lib/stock";
-import { fr } from "@/lib/utils";
+import { formatEUR, fr } from "@/lib/utils";
+import { localZoneFor } from "@/lib/shipping";
 
 export const dynamicParams = false;
 
@@ -32,9 +33,19 @@ export async function generateMetadata({ params }: { params: Promise<{ ville: st
 const modeCards = {
   distributeur: { title: "Distributeur ouvert 24 h/24", text: "Servez-vous à toute heure, paiement par carte, produits conservés à 20 °C.", href: "/distributeurs", cta: "Voir les distributeurs" },
   retrait: { title: "Retrait gratuit", text: "Commandez en ligne, retirez sur rendez-vous. Paiement par lien sécurisé ou sur place.", href: "/livraison", cta: "Comment ça marche" },
-  "livraison-locale": { title: "Livraison à domicile", text: "Par nos soins, en quelques heures, remise en main propre. 5,99 €, offerte dès 60 €.", href: "/livraison", cta: "Zone et tarifs" },
+  // Le prix et les conditions s'ajoutent à cette phrase selon le secteur de la commune : voir localCard.
+  "livraison-locale": { title: "Livraison à domicile", text: "Par nos soins, en quelques heures, remise en main propre.", href: "/livraison", cta: "Zone et tarifs" },
   expedition: { title: "Livraison en 24 h", text: "Chronopost : commandé avant 13 h, livré le lendemain. 5,99 €, offert dès 60 €, colis neutre.", href: "/livraison", cta: "Délais et tarifs" },
 } as const;
+
+/** Carte « Livraison à domicile » : le prix et les conditions sont ceux du secteur de la commune (src/lib/shipping.ts). */
+function localCard(postalCode: string) {
+  const z = localZoneFor(postalCode);
+  const base = modeCards["livraison-locale"];
+  if (!z) return base;
+  const terms = z.minOrderCents > 0 ? `À partir de ${formatEUR(z.minOrderCents)} d'achat, et elle est alors offerte.` : `${formatEUR(z.priceCents)}, offerte dès ${formatEUR(z.freeFromCents)}.`;
+  return { ...base, text: `${base.text} ${terms}` };
+}
 
 export default async function CityPage({ params }: { params: Promise<{ ville: string }> }) {
   const { ville } = await params;
@@ -68,7 +79,7 @@ export default async function CityPage({ params }: { params: Promise<{ ville: st
         <ul className="grid sm:grid-cols-2">
           {c.modes.map((m, n) => {
             // Sans distributeur dans la commune même, la carte dit où sont les plus proches.
-            const card = m === "distributeur" && !machine ? { ...modeCards[m], title: "Distributeurs 24 h/24 à proximité", text: "À Charquemont et au Russey : servez-vous à toute heure, paiement par carte, produits conservés à 20 °C." } : modeCards[m];
+            const card = m === "distributeur" && !machine ? { ...modeCards[m], title: "Distributeurs 24 h/24 à proximité", text: "À Charquemont et au Russey : servez-vous à toute heure, paiement par carte, produits conservés à 20 °C." } : m === "livraison-locale" ? localCard(c.postalCode) : modeCards[m];
             return (
               <li key={m} className={`border-t border-foreground/15 py-7 sm:pr-8 ${n % 2 ? "sm:border-l sm:pl-8" : ""} ${n >= c.modes.length - (c.modes.length % 2 === 0 ? 2 : 1) ? "sm:border-b" : ""}`}>
                 <h2 className="t-h3">{fr(card.title)}</h2>

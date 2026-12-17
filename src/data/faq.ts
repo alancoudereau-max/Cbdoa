@@ -7,7 +7,7 @@ export const homeFaq: FaqItem[] = [
   },
   {
     q: "Livrez-vous partout en France ?",
-    a: "Oui, dans toute la France métropolitaine, en Chronopost 24 h : 5,99 €, offert dès 60 € d'achat. Les commandes passées avant 13 h partent le jour même (jours ouvrés) et arrivent le lendemain. Dans le Haut-Doubs, nous livrons aussi à domicile en quelques heures, au même tarif, et proposons le retrait gratuit à Damprichard et au Russey.",
+    a: "Oui, dans toute la France métropolitaine, en Chronopost 24 h : 5,99 €, offert dès 60 € d'achat. Les commandes passées avant 13 h partent le jour même (jours ouvrés) et arrivent le lendemain. Dans le Haut-Doubs, nous livrons aussi à domicile en quelques heures (au même tarif autour de Maîche, de Charquemont et du Russey ; à partir de 120 € d'achat plus loin, vers Morteau) et proposons le retrait gratuit à Damprichard et au Russey.",
   },
   {
     q: "L'emballage est-il discret ?",

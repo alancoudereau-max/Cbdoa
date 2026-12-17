@@ -189,7 +189,7 @@ export default function DistributeursPage() {
               </div>
             ))}
             <p className="border-t border-foreground/15 pt-5 text-foreground/80">
-              Livraison à domicile par nos soins, en quelques heures, dans un rayon de 30 km autour du Russey et 10 km autour de Damprichard (5,99 €, offerte dès 60 €).{" "}
+              {fr("Livraison à domicile par nos soins, en quelques heures : 5,99 €, offerte dès 60 € d'achat autour de Charquemont, Maîche, Damprichard et du Russey ; à partir de 120 € d'achat plus loin, vers Morteau ou Orchamps-Vennes.")}{" "}
               <Link href="/livraison" className="link">
                 Tous les détails
               </Link>

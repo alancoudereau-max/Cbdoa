@@ -6,7 +6,7 @@ import { labelImage } from "@/lib/etiquettes";
 import { useEffect, useMemo, useState } from "react";
 import { useCart } from "@/lib/cart-store";
 import { gramsLabel, isOnOrder, priceCart, ON_ORDER_DELAY } from "@/lib/pricing";
-import { availableShippingMethods, type ShippingMethodId } from "@/lib/shipping";
+import { availableShippingMethods, localDeliveryShortfall, type ShippingMethodId } from "@/lib/shipping";
 import { evaluatePromo } from "@/data/promos";
 import { locations, site } from "@/data/site";
 import { formatEUR, cn, generateOrderNumber, commas, fr } from "@/lib/utils";
@@ -69,6 +69,12 @@ export function CheckoutForm() {
   useEffect(() => {
     if (methods.length && !methods.some((m) => m.id === shippingMethod)) setShippingMethod(methods[0].id);
   }, [methods, shippingMethod]);
+  // Secteur éloigné (Morteau, par exemple) : nous ne livrons nous-mêmes qu'à partir d'un montant d'achat. Sous ce
+  // montant, le mode n'est pas proposé : on dit au client pourquoi, et ce qu'il manque à son panier.
+  const localShortfall = useMemo(
+    () => localDeliveryShortfall({ subtotalCents: subtotal, postalCode: form.postalCode.length === 5 ? form.postalCode : undefined }),
+    [subtotal, form.postalCode],
+  );
 
   const selected = methods.find((m) => m.id === shippingMethod);
   const needsAddress = selected ? selected.requiresAddress : true;
@@ -270,6 +276,11 @@ export function CheckoutForm() {
                 );
               })}
             </div>
+            {localShortfall && (
+              <p data-testid="livraison-minimum" className="mt-3 rounded-[3px] border border-or/50 px-3.5 py-3 text-[0.875rem] leading-snug">
+                {fr(`Livraison à domicile par nos soins : dans votre secteur, à partir de ${formatEUR(localShortfall.zone.minOrderCents)} d'achat, et elle est alors offerte. Il manque ${formatEUR(localShortfall.missingCents)} à votre panier. En dessous, Chronopost vous livre le lendemain, ou vous retirez votre commande gratuitement.`)}
+              </p>
+            )}
             <p className="t-fine mt-3">Frais de port indicatifs, confirmés sur votre facture avec le montant exact.</p>
             {hasOnOrder && (
               <p className="mt-4 rounded-[3px] border border-or/50 px-3.5 py-3 text-[0.875rem] leading-snug">

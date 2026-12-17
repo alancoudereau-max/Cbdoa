@@ -1,17 +1,24 @@
 /** Pages locales (SEO) — une page par ville, contenu unique. */
 import { visibleProducts, getProductsByCategory, formatPrice, lowestPerGramCents, type Category } from "@/data/products";
 import { locations } from "@/data/site";
+import { LOCAL_FAR_MIN_ORDER_CENTS } from "@/lib/shipping";
 
 /** Nombre de références et prix au gramme le plus bas de chaque rayon, repris du catalogue : ces phrases restent justes quand il change. */
 const REFERENCES = visibleProducts.length;
 const perGramFrom = (c: Category) => formatPrice(lowestPerGramCents(getProductsByCategory(c)) ?? 0);
 
 /**
- * Livraison : un seul tarif depuis le 17/12/2026 (src/lib/shipping.ts). Ces deux formules reviennent dans toutes
- * les pages : les changer ici les change partout.
+ * Livraison (règles : src/lib/shipping.ts). Ces formules reviennent dans toutes les pages : les changer ici les
+ * change partout.
+ * - PORT : Chronopost, partout en France. PORT_F : la livraison à domicile par nos soins dans le secteur proche
+ *   (Damprichard, Charquemont, Maîche, Trévillers, Goumois, Saint-Hippolyte, Le Russey).
+ * - DES_120 : le secteur éloigné (Morteau, Villers-le-Lac, Orchamps-Vennes, Pierrefontaine-les-Varans, Belleherbe),
+ *   où nous ne livrons nous-mêmes qu'à partir de ce montant d'achat, sans frais. En dessous, c'est Chronopost.
  */
 const PORT = "5,99 €, offert dès 60 €";
 const PORT_F = "5,99 €, offerte dès 60 €";
+const DES_120 = `à partir de ${formatPrice(LOCAL_FAR_MIN_ORDER_CENTS)} d'achat`;
+const DES_120_CAP = `À${DES_120.slice(1)}`;
 /** Où se trouve le distributeur du Russey, tel que le décrit src/data/site.ts (il a déménagé en décembre 2026). */
 const RUSSEY = locations.vendingMachines[1].placeInSentence;
 
@@ -67,12 +74,12 @@ export const cities: City[] = [
     intro: `Au Russey, notre distributeur automatique a changé de place en décembre 2026. Installé dans une ancienne cabine téléphonique rénovée, il se trouve désormais ${RUSSEY}. Le bourg est aussi l'un de nos deux points de retrait gratuit.`,
     body: [
       "Le distributeur du Russey fonctionne 24 h/24 et 7 j/7, avec paiement par carte. Chaque vente est validée en direct par caméra connectée avec haut-parleur intégré : un membre de l'équipe vérifie votre majorité et vous communique le code d'achat. Les produits y sont conservés à 20 °C en sachets hermétiques, exactement comme dans notre boutique en ligne. Idéal pour les habitants du plateau — Le Bélieu, Narbief, Bonnétage, Les Fontenelles, Noël-Cerneux — comme pour les frontaliers de passage.",
-      `Le Russey est également le centre de notre zone de livraison à domicile : dans un rayon de 30 km, nous livrons nous-mêmes votre commande (${PORT_F}), en quelques heures, sur un créneau convenu par WhatsApp. Et pour un retrait gratuit, choisissez simplement « Retrait — Le Russey » à la commande.`,
+      `Au Russey, nous livrons aussi nous-mêmes votre commande à domicile, en quelques heures, sur un créneau convenu par WhatsApp : ${PORT_F} d'achat. Et pour un retrait gratuit, choisissez simplement « Retrait — Le Russey » à la commande.`,
     ],
     faq: [
       { q: "Où se trouve le distributeur CBDoux du Russey ?", a: `Depuis décembre 2026, ${RUSSEY}. Il n'est plus devant l'Hôtel du Commerce, face à la mairie.` },
       { q: "Comment retirer ma commande au Russey ?", a: "Choisissez « Retrait gratuit » puis « Le Russey » lors de la commande. Nous vous contactons sur WhatsApp pour fixer un rendez-vous, généralement dès le lendemain. Paiement par lien sécurisé ou sur place." },
-      { q: "Quelles communes sont dans la zone de livraison autour du Russey ?", a: "Environ 30 km : Maîche, Charquemont, Morteau, Villers-le-Lac, Orchamps-Vennes, Pierrefontaine-les-Varans, Bonnétage, Les Fontenelles… Le code postal saisi à la commande vous indique si la livraison locale est disponible." },
+      { q: "Quelles communes sont livrées à domicile autour du Russey ?", a: `Au Russey et dans ses villages (Bonnétage, Les Fontenelles, Narbief…), comme à Maîche, Charquemont et Damprichard, la livraison à domicile coûte ${PORT_F} d'achat. Plus loin, à Morteau, Villers-le-Lac, Orchamps-Vennes ou Pierrefontaine-les-Varans, nous livrons nous-mêmes ${DES_120}, sans frais. Le code postal saisi à la commande vous indique ce qui est proposé chez vous.` },
     ],
     nearby: ["charquemont", "morteau", "maiche", "pierrefontaine-les-varans"],
   },
@@ -119,17 +126,17 @@ export const cities: City[] = [
     name: "Morteau",
     postalCode: "25500",
     department: "Doubs",
-    modes: ["livraison-locale", "expedition"],
-    title: "CBD Morteau : livraison à domicile par CBDoux",
-    description: "CBD à Morteau (25500) : livraison à domicile par nos soins (offerte dès 60 €) ou Chronopost 24 h. Fleurs, résines et huiles cutanées analysées, THC < 0,3 %.",
-    intro: "Morteau, Les Fins, Montlebon, Grand'Combe-Châteleu : le val de Morteau fait partie de notre zone de livraison à domicile. Vos produits CBDoux vous sont remis en main propre, sans passer par un transporteur.",
+    modes: ["expedition", "livraison-locale"],
+    title: "CBD Morteau : livraison en 24 h ou à domicile",
+    description: "CBD à Morteau (25500) : Chronopost 24 h à 5,99 €, offert dès 60 €. Livraison à domicile par nos soins dès 120 € d'achat. Lots analysés, THC < 0,3 %.",
+    intro: `Morteau, Les Fins, Montlebon, Grand'Combe-Châteleu : dans le val de Morteau, vos commandes CBDoux arrivent en 24 h par Chronopost. Et ${DES_120}, nous vous les livrons nous-mêmes, en main propre.`,
     body: [
-      `Commandez en ligne parmi nos ${REFERENCES} références — Super Lemon Haze hydro, Amnesia, Orangello, résines 3X Filtré et Olivette Gold, huiles Full Spectrum cutanées — et choisissez la livraison locale : ${PORT_F}, en quelques heures, sur un créneau convenu par WhatsApp.`,
-      "Vous n'êtes pas disponible ? Chronopost livre le lendemain, au même tarif, dans un colis neutre remis contre signature. Et nos distributeurs 24/7 du Russey (20 minutes) et de Charquemont restent accessibles à toute heure.",
+      `Commandez en ligne parmi nos ${REFERENCES} références — Super Lemon Haze hydro, Amnesia, Orangello, résines 3X Filtré et Olivette Gold, huiles Full Spectrum cutanées. Passée avant 13 h, votre commande part le jour même et Chronopost la livre le lendemain, contre signature, dans un colis neutre : ${PORT} d'achat.`,
+      `${DES_120_CAP}, vous pouvez choisir la livraison par nos soins : elle est offerte, se fait en quelques heures sur un créneau convenu par WhatsApp, et vos produits vous sont remis en main propre. Et nos distributeurs 24/7 du Russey (20 minutes) et de Charquemont restent accessibles à toute heure.`,
     ],
     faq: [
-      { q: "Livrez-vous aussi Villers-le-Lac et Les Fins ?", a: "Oui, l'ensemble du val de Morteau (25500, 25130) est dans notre zone de livraison à domicile." },
-      { q: "Livraison locale ou Chronopost : que choisir à Morteau ?", a: `Le tarif est le même : ${PORT}. La livraison locale est remise en main propre, en quelques heures, sur rendez-vous. Chronopost livre le lendemain, contre signature, si vous préférez un transporteur.` },
+      { q: "Livrez-vous aussi Villers-le-Lac et Les Fins ?", a: `Oui, aux mêmes conditions qu'à Morteau : Chronopost en 24 h, ou livraison à domicile par nos soins ${DES_120} (codes postaux 25500 et 25130).` },
+      { q: "Livraison par nos soins ou Chronopost : que choisir à Morteau ?", a: `Tout dépend du montant de votre commande. Chronopost livre le lendemain, contre signature : ${PORT} d'achat. ${DES_120_CAP}, vous pouvez aussi choisir la livraison par nos soins, offerte : remise en main propre, en quelques heures, sur rendez-vous.` },
     ],
     nearby: ["villers-le-lac", "le-russey", "pontarlier"],
   },
@@ -138,17 +145,17 @@ export const cities: City[] = [
     name: "Villers-le-Lac",
     postalCode: "25130",
     department: "Doubs",
-    modes: ["livraison-locale", "expedition"],
-    title: "CBD Villers-le-Lac : livraison à domicile CBDoux",
-    description: "CBD livré à domicile à Villers-le-Lac (25130) par CBDoux : fleurs, résines, huiles cutanées analysées. Livraison 5,99 €, offerte dès 60 € d'achat.",
-    intro: "À deux pas de la frontière suisse, Villers-le-Lac est desservi par notre livraison à domicile : des produits CBD légaux en France, analysés et remis en main propre.",
+    modes: ["expedition", "livraison-locale"],
+    title: "CBD Villers-le-Lac : livré en 24 h ou à domicile",
+    description: "CBD à Villers-le-Lac (25130) : Chronopost 24 h à 5,99 €, offert dès 60 €. Livraison à domicile par nos soins dès 120 € d'achat. Lots analysés, THC < 0,3 %.",
+    intro: `À deux pas de la frontière suisse, Villers-le-Lac reçoit ses commandes CBDoux en 24 h par Chronopost ; ${DES_120}, nous les livrons nous-mêmes, en main propre. Des produits CBD légaux en France, analysés.`,
     body: [
       "Le Saut du Doubs, les bassins, la frontière : Villers-le-Lac vit entre deux pays. Côté CBD, la réglementation française s'applique : THC inférieur à 0,3 %, variétés autorisées, vente aux adultes. Tous nos produits respectent ces règles.",
-      `Commandez en ligne et choisissez la livraison locale (${PORT_F}) : nous convenons d'un créneau par WhatsApp et livrons en quelques heures. Vous préférez un transporteur ? Chronopost livre le lendemain, au même tarif.`,
+      `Commandez en ligne : Chronopost livre le lendemain, contre signature, pour ${PORT} d'achat. ${DES_120_CAP}, vous pouvez choisir la livraison par nos soins, offerte : nous convenons d'un créneau par WhatsApp et livrons en quelques heures.`,
     ],
     faq: [
       { q: "Puis-je ramener du CBD acheté en Suisse en France ?", a: "La législation suisse autorise jusqu'à 1 % de THC, la France 0,3 % : un produit suisse peut donc être illégal en France. Nos produits sont conformes à la réglementation française." },
-      { q: "Quel délai pour une livraison à Villers-le-Lac ?", a: "Quelques heures en livraison locale, sur rendez-vous ; le lendemain en Chronopost." },
+      { q: "Quel délai pour une livraison à Villers-le-Lac ?", a: `Le lendemain en Chronopost, pour une commande passée avant 13 h (jours ouvrés). ${DES_120_CAP}, quelques heures en livraison par nos soins, sur rendez-vous.` },
     ],
     nearby: ["morteau", "le-russey", "charquemont"],
   },
@@ -162,11 +169,11 @@ export const cities: City[] = [
     description: "CBD à Saint-Hippolyte (25190) et dans la vallée du Dessoubre : livraison à domicile CBDoux ou Chronopost 24 h, retrait gratuit à Damprichard. THC < 0,3 %.",
     intro: "Au confluent du Doubs et du Dessoubre, Saint-Hippolyte est à la limite de notre zone de livraison locale et à un quart d'heure de notre point de retrait de Damprichard.",
     body: [
-      "Selon votre adresse exacte, la livraison à domicile par nos soins peut être proposée à la commande (le code postal saisi détermine les options). Sinon, le retrait gratuit à Damprichard est la solution la plus simple : rendez-vous convenu par WhatsApp, paiement par lien sécurisé ou sur place.",
+      `À Saint-Hippolyte, nous livrons à domicile par nos soins, en quelques heures : ${PORT_F} d'achat. Le code postal saisi à la commande vous le propose. Autre solution simple, le retrait gratuit à Damprichard : rendez-vous convenu par WhatsApp, paiement par lien sécurisé ou sur place.`,
       `Vous préférez un transporteur ? Chronopost livre le lendemain pour ${PORT}. Dans tous les cas, votre colis est neutre et vos produits voyagent dans des sachets hermétiques inodores.`,
     ],
     faq: [
-      { q: "Saint-Hippolyte est-il dans la zone de livraison locale ?", a: "En partie. Saisissez votre code postal à la commande : si la livraison locale n'apparaît pas, le retrait gratuit à Damprichard (15 minutes) ou Chronopost, livré le lendemain, sont disponibles." },
+      { q: "Saint-Hippolyte est-il dans la zone de livraison locale ?", a: `Oui : avec le code postal 25190, la livraison à domicile par nos soins vous est proposée à la commande (${PORT_F} d'achat). Le retrait gratuit à Damprichard (15 minutes) et Chronopost, livré le lendemain, restent disponibles.` },
     ],
     nearby: ["damprichard", "maiche", "pont-de-roide", "montbeliard"],
   },
@@ -175,17 +182,17 @@ export const cities: City[] = [
     name: "Pierrefontaine-les-Varans",
     postalCode: "25510",
     department: "Doubs",
-    modes: ["livraison-locale", "distributeur", "expedition"],
-    title: "CBD Pierrefontaine-les-Varans : livraison à domicile",
-    description: "CBD livré à domicile à Pierrefontaine-les-Varans (25510) par CBDoux, en quelques heures, offert dès 60 €. Distributeur ouvert 24 h/24 au Russey.",
-    intro: "Pierrefontaine-les-Varans est dans notre zone de livraison à domicile : vos produits CBDoux vous sont remis en main propre, sur un créneau convenu par WhatsApp.",
+    modes: ["expedition", "livraison-locale", "distributeur"],
+    title: "CBD Pierrefontaine-les-Varans : livraison en 24 h",
+    description: "CBD à Pierrefontaine-les-Varans (25510) : Chronopost 24 h à 5,99 €, offert dès 60 €. Livraison par nos soins dès 120 € d'achat. Distributeur 24 h/24 au Russey.",
+    intro: `À Pierrefontaine-les-Varans, vos commandes CBDoux arrivent en 24 h par Chronopost. Et ${DES_120}, nous vous les livrons nous-mêmes, en main propre, sur un créneau convenu par WhatsApp.`,
     body: [
-      `Nous livrons nous-mêmes à Pierrefontaine-les-Varans et dans les villages voisins — Laviron, Domprel, La Sommette, Germéfontaine — pour ${PORT} d'achat, en quelques heures. Le code postal saisi à la commande confirme que la livraison à domicile est proposée chez vous.`,
-      "Pour un achat immédiat, le distributeur du Russey est ouvert 24 h/24, à une vingtaine de kilomètres : chaque vente y est validée en direct par caméra connectée. Et si vous préférez un transporteur, Chronopost livre le lendemain, au même tarif.",
+      `À Pierrefontaine-les-Varans et dans les villages voisins — Laviron, Domprel, La Sommette, Germéfontaine —, Chronopost livre le lendemain, contre signature : ${PORT} d'achat. ${DES_120_CAP}, nous livrons nous-mêmes, en quelques heures, et la livraison est offerte : le code postal saisi à la commande vous la propose.`,
+      "Pour un achat immédiat, le distributeur du Russey est ouvert 24 h/24, à une vingtaine de kilomètres : chaque vente y est validée en direct par caméra connectée.",
     ],
     faq: [
-      { q: "Quel délai de livraison à Pierrefontaine-les-Varans ?", a: "Quelques heures après la commande, sur un créneau convenu par WhatsApp. La remise se fait en main propre, à une personne majeure." },
-      { q: "Quelles communes autour de Pierrefontaine sont livrées à domicile ?", a: "Celles du code postal 25510, dont Laviron, Domprel, La Sommette et Germéfontaine. Saisissez votre code postal à la commande : il vous indique si la livraison locale est disponible." },
+      { q: "Quel délai de livraison à Pierrefontaine-les-Varans ?", a: `Le lendemain par Chronopost, pour une commande passée avant 13 h (jours ouvrés). ${DES_120_CAP}, quelques heures en livraison par nos soins, sur un créneau convenu par WhatsApp : la remise se fait en main propre, à une personne majeure.` },
+      { q: "Quelles communes autour de Pierrefontaine sont livrées à domicile ?", a: `Celles du code postal 25510, dont Laviron, Domprel, La Sommette et Germéfontaine, ${DES_120}. En dessous, Chronopost livre le lendemain.` },
     ],
     nearby: ["le-russey", "orchamps-vennes", "maiche"],
   },
@@ -194,16 +201,16 @@ export const cities: City[] = [
     name: "Orchamps-Vennes",
     postalCode: "25390",
     department: "Doubs",
-    modes: ["livraison-locale", "expedition"],
-    title: "CBD Orchamps-Vennes et Fuans : livraison à domicile",
-    description: "CBD livré à domicile à Orchamps-Vennes, Fuans et Loray (25390) par CBDoux : fleurs, résines, huiles cutanées analysées. Livraison offerte dès 60 €.",
-    intro: "Orchamps-Vennes, Fuans, Loray : le secteur est dans notre rayon de livraison à domicile autour du Russey. Vos produits CBDoux vous sont remis en main propre, sur un créneau convenu.",
+    modes: ["expedition", "livraison-locale"],
+    title: "CBD Orchamps-Vennes et Fuans : livraison en 24 h",
+    description: "CBD à Orchamps-Vennes, Fuans et Loray (25390) : Chronopost 24 h à 5,99 €, offert dès 60 €. Livraison à domicile par nos soins dès 120 € d'achat.",
+    intro: `Orchamps-Vennes, Fuans, Loray : vos commandes CBDoux y arrivent en 24 h par Chronopost. Et ${DES_120}, nous vous les livrons nous-mêmes, en main propre, sur un créneau convenu.`,
     body: [
-      `Entre Valdahon et Le Russey, nous livrons nous-mêmes sur le plateau (${PORT}), en quelques heures, sur un créneau convenu par WhatsApp. Vous préférez un transporteur ? Chronopost livre le lendemain, au même tarif.`,
+      `Entre Valdahon et Le Russey, Chronopost livre le lendemain, contre signature : ${PORT} d'achat. ${DES_120_CAP}, nous livrons nous-mêmes sur le plateau, en quelques heures, sur un créneau convenu par WhatsApp : la livraison est alors offerte.`,
       "Le distributeur 24/7 du Russey (entrée du village côté Morteau, après le Super U) est à un quart d'heure pour un achat immédiat. Et pour un conseil sur les variétés ou les forces, nous sommes disponibles sur WhatsApp 7 j/7.",
     ],
     faq: [
-      { q: "Livrez-vous aussi Valdahon ?", a: "Valdahon est en limite de zone : saisissez votre code postal à la commande. Si la livraison locale n'est pas proposée, Chronopost livre le lendemain, au même tarif." },
+      { q: "Livrez-vous aussi Valdahon ?", a: `Par Chronopost, oui : livraison le lendemain, ${PORT} d'achat. La livraison par nos soins s'arrête au secteur d'Orchamps-Vennes.` },
     ],
     nearby: ["le-russey", "morteau", "valdahon", "pierrefontaine-les-varans"],
   },
@@ -218,10 +225,10 @@ export const cities: City[] = [
     intro: "Valdahon est aux portes de notre secteur : vos commandes y arrivent en 24 h par Chronopost, et le distributeur du Russey reste ouvert jour et nuit, à 35 km environ.",
     body: [
       `Depuis Valdahon, Vercel-Villedieu-le-Camp, Étalans ou Avoudrey, le plus simple est la commande en ligne : passée avant 13 h, elle part le jour même et Chronopost la livre le lendemain, contre signature, pour ${PORT} d'achat. Le colis est neutre, sans mention de son contenu.`,
-      "Vous passez par le plateau ? Le distributeur CBDoux du Russey est ouvert 24 h/24 : chaque vente y est validée en direct par caméra connectée. Et à quelques kilomètres de Valdahon, le secteur d'Orchamps-Vennes est déjà dans notre zone de livraison à domicile.",
+      `Vous passez par le plateau ? Le distributeur CBDoux du Russey est ouvert 24 h/24 : chaque vente y est validée en direct par caméra connectée. Et à quelques kilomètres de Valdahon, dans le secteur d'Orchamps-Vennes, nous livrons déjà nous-mêmes à domicile, ${DES_120}.`,
     ],
     faq: [
-      { q: "La livraison à domicile par CBDoux est-elle possible à Valdahon ?", a: "Valdahon est en limite de zone : saisissez votre code postal à la commande. Si la livraison locale n'est pas proposée, Chronopost livre le lendemain, au même tarif." },
+      { q: "La livraison à domicile par CBDoux est-elle possible à Valdahon ?", a: `Pas pour le moment : à Valdahon, c'est Chronopost qui livre, le lendemain, pour ${PORT} d'achat. La livraison par nos soins s'arrête au secteur d'Orchamps-Vennes.` },
       { q: "Y a-t-il un distributeur CBDoux à Valdahon ?", a: "Pas encore : les plus proches sont au Russey et à Charquemont, ouverts 24 h/24. Vous avez un emplacement à proposer à Valdahon ? Écrivez-nous sur WhatsApp." },
     ],
     nearby: ["orchamps-vennes", "le-russey", "besancon", "baume-les-dames"],

@@ -1008,13 +1008,14 @@ export const guides: Guide[] = [
         ],
       },
       {
-        heading: "3. L'expédition : un seul tarif, livré en 24 h",
+        heading: "3. L'expédition : 5,99 €, livré en 24 h",
         blocks: [
           table(
             ["Mode", "Délai indicatif", "Tarif"],
             [
               ["Chronopost, partout en France métropolitaine", "24 h (jours ouvrés)", "5,99 € — offert dès 60 €"],
-              ["Livraison à domicile par nos soins, dans le Haut-Doubs", "Quelques heures, créneau convenu", "5,99 € — offerte dès 60 €"],
+              ["À domicile par nos soins : Maîche, Charquemont, Le Russey et alentour", "Quelques heures, créneau convenu", "5,99 € — offerte dès 60 €"],
+              ["À domicile par nos soins : Morteau, Villers-le-Lac, Orchamps-Vennes et alentour", "Quelques heures, créneau convenu", "Offerte, dès 120 € d'achat"],
               ["Retrait sur rendez-vous à Damprichard ou au Russey", "Dès le lendemain", "Gratuit"],
             ],
           ),
@@ -1025,7 +1026,7 @@ export const guides: Guide[] = [
       {
         heading: "4. Dans le Haut-Doubs : retrait et livraison locale",
         blocks: [
-          p("Si vous habitez autour de Damprichard, du Russey, de Charquemont ou de Maîche, vous pouvez retirer gratuitement votre commande sur rendez-vous (paiement par lien sécurisé ou sur place), ou choisir la livraison à domicile par nos soins, en quelques heures, dans un rayon de 30 km autour du Russey et 10 km autour de Damprichard : 5,99 €, offerte dès 60 €. Et [nos distributeurs automatiques](/distributeurs) restent accessibles à toute heure."),
+          p("Si vous habitez autour de Damprichard, du Russey, de Charquemont ou de Maîche, vous pouvez retirer gratuitement votre commande sur rendez-vous (paiement par lien sécurisé ou sur place), ou choisir la livraison à domicile par nos soins, en quelques heures : 5,99 €, offerte dès 60 € d'achat. Plus loin — Morteau, Villers-le-Lac, Orchamps-Vennes, Pierrefontaine-les-Varans, Belleherbe —, nous livrons nous-mêmes à partir de 120 € d'achat, sans frais ; en dessous, c'est Chronopost qui livre. Et [nos distributeurs automatiques](/distributeurs) restent accessibles à toute heure."),
         ],
       },
       {
@@ -1037,7 +1038,7 @@ export const guides: Guide[] = [
     ],
     faq: [
       { q: "Le colis est-il vraiment discret ?", a: "Oui : sachets hermétiques inodores, colis neutre sans mention du contenu, libellé bancaire neutre." },
-      { q: "Combien coûte la livraison ?", a: "5,99 €, que la commande parte en Chronopost ou qu'elle soit livrée par nos soins dans le Haut-Doubs. Elle est offerte dès 60 € d'achat, et le retrait à Damprichard ou au Russey est toujours gratuit." },
+      { q: "Combien coûte la livraison ?", a: "5,99 € en Chronopost, partout en France, et elle est offerte dès 60 € d'achat. Dans le Haut-Doubs, la livraison par nos soins est au même tarif autour de Damprichard, de Charquemont, de Maîche et du Russey ; plus loin, vers Morteau ou Orchamps-Vennes, nous livrons nous-mêmes à partir de 120 € d'achat, sans frais. Le retrait à Damprichard ou au Russey est toujours gratuit." },
       { q: "Expédiez-vous hors de France ?", a: "La boutique en ligne expédie en France métropolitaine uniquement pour le moment." },
     ],
     relatedProducts: ["super-lemon-haze-hydro-usa", "huile-full-spectrum-20"],
@@ -1168,7 +1169,7 @@ export const guides: Guide[] = [
         heading: "Retrait gratuit et livraison locale",
         blocks: [
           p("Vous préférez commander en ligne et récupérer votre commande en main propre ? Choisissez le retrait gratuit à Damprichard ou au Russey : nous convenons d'un rendez-vous par WhatsApp, généralement dès le lendemain. Vous pouvez régler par lien de paiement sécurisé ou sur place (espèces ou carte)."),
-          p("Nous livrons aussi à domicile par nos soins en quelques heures, dans un rayon de 30 km autour du Russey et 10 km autour de Damprichard (5,99 €, offert dès 60 €) : Maîche, Charquemont, Frambouhans, Les Fontenelles, Bonnétage, Villers-le-Lac, Morteau, Orchamps-Vennes…"),
+          p("Nous livrons aussi à domicile par nos soins, en quelques heures. À Maîche, Charquemont, Damprichard, Frambouhans, Les Fontenelles, Bonnétage ou au Russey : 5,99 €, offert dès 60 € d'achat. Plus loin, à Morteau, Villers-le-Lac ou Orchamps-Vennes : à partir de 120 € d'achat, sans frais."),
         ],
       },
       {
@@ -1187,7 +1188,7 @@ export const guides: Guide[] = [
     faq: [
       { q: "Les distributeurs acceptent-ils les espèces ?", a: "Non, uniquement la carte bancaire (sans contact ou code), 24 h/24." },
       { q: "Comment retirer une commande à Damprichard ?", a: "Choisissez « Retrait gratuit » lors de la commande ; nous vous contactons sur WhatsApp pour fixer un rendez-vous, généralement dès le lendemain." },
-      { q: "Livrez-vous à Morteau ou Maîche ?", a: "Oui, Morteau, Maîche, Villers-le-Lac et les communes alentour sont dans notre zone de livraison à domicile (5,99 €, offerte dès 60 €)." },
+      { q: "Livrez-vous à Morteau ou Maîche ?", a: "Oui. À Maîche et dans les communes voisines, la livraison à domicile coûte 5,99 € et elle est offerte dès 60 € d'achat. À Morteau et à Villers-le-Lac, nous livrons nous-mêmes à partir de 120 € d'achat, sans frais ; en dessous, Chronopost livre le lendemain." },
     ],
     relatedProducts: ["super-lemon-haze-hydro-usa", "3x-filtre", "amnesia-haze-hydro"],
     relatedGuides: ["distributeur-automatique-cbd", "livraison-cbd-discrete-france", "conserver-fleurs-resines-cbd"],

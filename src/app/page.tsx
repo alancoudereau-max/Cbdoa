@@ -23,7 +23,7 @@ import { ForceGauge, type ForceOption } from "@/components/home/ForceGauge";
 import { Rosette } from "@/components/brand/Logo";
 import { itemListJsonLd, buildMetadata } from "@/lib/seo";
 import { getAvailabilityMap } from "@/lib/stock";
-import { shippingMethods, FREE_SHIPPING_FROM_CENTS } from "@/lib/shipping";
+import { localZones, FREE_SHIPPING_FROM_CENTS } from "@/lib/shipping";
 import { formatEUR, fr } from "@/lib/utils";
 
 export const metadata: Metadata = buildMetadata({
@@ -89,11 +89,12 @@ const journey = [
   { when: "Le lendemain", what: "Chronopost vous livre, partout en France" },
 ];
 
-const localDelivery = shippingMethods.find((m) => m.id === "livraison-locale")!;
+// Livraison à domicile : deux secteurs, deux règles (src/lib/shipping.ts).
+const [zoneProche, zoneEloignee] = localZones;
 const nearby = [
   { t: "Distributeurs 24 h/24", d: "À Charquemont et au Russey, jour et nuit, paiement par carte." },
   { t: "Retrait gratuit", d: "À Damprichard ou au Russey, sur rendez-vous convenu par WhatsApp." },
-  { t: "Livraison à domicile", d: `En quelques heures, 30 km autour du Russey et 10 km autour de Damprichard : ${formatEUR(localDelivery.priceCents)}, offerte dès ${formatEUR(FREE_SHIPPING_FROM_CENTS)}.` },
+  { t: "Livraison à domicile", d: `En quelques heures, par nos soins. Autour de Maîche, Charquemont et du Russey : ${formatEUR(zoneProche.priceCents)}, offerte dès ${formatEUR(zoneProche.freeFromCents)}. Plus loin, vers Morteau ou Orchamps-Vennes : à partir de ${formatEUR(zoneEloignee.minOrderCents)} d'achat, offerte.` },
 ];
 
 const orderSteps = [

@@ -198,7 +198,7 @@ function cheapCollection(): Collection {
       },
       { q: "Pourquoi le prix baisse-t-il par 10 g ?", a: "Un seul sachet, une seule préparation : nous répercutons cette économie sur le prix au gramme. En force Maxi, le prix est dégressif : il baisse encore à partir de 25 g d'une même référence." },
       { q: "Un CBD pas cher est-il de moins bonne qualité ?", a: "Pas chez nous : les références d'entrée de gamme sont des fleurs et des résines analysées, simplement moins rares ou vendues en plus grande quantité. Les analyses sont consultables avant l'achat." },
-      { q: "À partir de quel montant la livraison est-elle gratuite ?", a: `Dès ${freeShipping} d'achat, en Chronopost 24 h comme en livraison à domicile dans le Haut-Doubs. En dessous, le port est de 5,99 €. Le retrait à Damprichard ou au Russey est toujours gratuit.` },
+      { q: "À partir de quel montant la livraison est-elle gratuite ?", a: `Dès ${freeShipping} d'achat en Chronopost 24 h, partout en France, comme en livraison à domicile autour de Maîche, de Charquemont, de Damprichard et du Russey. En dessous, le port est de 5,99 €. Plus loin dans le Haut-Doubs, vers Morteau ou Orchamps-Vennes, nous livrons nous-mêmes à partir de 120 € d'achat, sans frais. Le retrait à Damprichard ou au Russey est toujours gratuit.` },
     ],
     relatedGuides: ["comment-choisir-fleur-cbd", "fleur-ou-resine-cbd", "livraison-cbd-discrete-france"],
     keywords: ["cbd pas cher", "fleur cbd pas cher", "résine cbd pas cher", "cbd petit prix", "cbd prix au gramme"],

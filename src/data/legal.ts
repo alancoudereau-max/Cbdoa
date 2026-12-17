@@ -35,7 +35,9 @@ const shippingTable = table(
   ["Mode", "Zone", "Délai indicatif", "Tarif"],
   [
     ["Chronopost", "France métropolitaine", "24 h (jours ouvrés)", "5,99 € — offert dès 60 €"],
-    ["Livraison locale par nos soins", "≈ 30 km autour du Russey, 10 km autour de Damprichard", "Quelques heures, créneau convenu", "5,99 € — offerte dès 60 €"],
+    // Les deux secteurs sont ceux de `localZones` (src/lib/shipping.ts) : mêmes codes postaux, mêmes montants.
+    ["Livraison locale par nos soins, secteur proche", "Codes postaux 25120, 25140, 25190, 25210, 25450 et 25470", "Quelques heures, créneau convenu", "5,99 € — offerte dès 60 €"],
+    ["Livraison locale par nos soins, secteur éloigné", "Codes postaux 25130, 25380, 25390, 25500, 25510 et 25570", "Quelques heures, créneau convenu", "Offerte, à partir de 120 € d'achat ; en dessous, Chronopost"],
     ["Retrait sur rendez-vous", "Damprichard · Le Russey", "Dès le lendemain", "Gratuit"],
   ],
 );

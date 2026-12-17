@@ -1,6 +1,6 @@
 // Parcours d'achat complet sur le site construit (npx next start -p 3100) : tarif dégressif de la force Maxi,
 // panier, récapitulatif WhatsApp, demande de prix dès 100 g, panier enregistré avant un changement de prix,
-// références sur commande (prix de gros, délai, section).
+// références sur commande (prix de gros, délai, section), livraison à domicile selon le secteur du code postal.
 //   node qa/parcours.mjs 390        (largeur de l'écran ; 320, 390 et 1440 couvrent téléphone et ordinateur)
 // Les montants attendus sont ceux du catalogue du 4 décembre 2026 : à mettre à jour si un prix change.
 // Site en ligne : BASE_URL=https://www.smart-vend.fr node qa/parcours.mjs 390 (rien n'est envoyé : le lien WhatsApp est lu, pas ouvert)
@@ -43,6 +43,9 @@ const closeDrawer = async (page) => { await drawer(page).getByRole("button", { n
 const add = async (page) => { await panel(page).getByRole("button", { name: "Ajouter au panier" }).click(); await page.waitForTimeout(700); };
 const plus = async (page, n) => { for (let i = 0; i < n; i++) await panel(page).getByRole("button", { name: "Augmenter la quantité" }).click(); };
 const minus = async (page, n) => { for (let i = 0; i < n; i++) await panel(page).getByRole("button", { name: "Diminuer la quantité" }).click(); };
+// Page de commande : les modes de livraison proposés (nom, prix, phrase, délai) et la note du minimum d'achat
+const modes = async (page) => (await page.getByRole("radiogroup", { name: "Mode de livraison" }).locator("label").allInnerTexts()).map(clean);
+const postal = async (page, cp) => { await page.getByLabel("Code postal").fill(cp); await page.waitForTimeout(150); };
 
 // ───────────── 1. Fiche Mango Pops : formats, total dégressif selon la quantité
 {
@@ -136,6 +139,22 @@ const minus = async (page, n) => { for (let i = 0; i < n; i++) await panel(page)
   assert.match(recap, /Mango Pops Force Maxi, 1 g, quantité 15 Prix dégressif : −20 % 84 €/);
   assert.match(recap, /Sous-total 200 €/);
   await page.locator("main aside").screenshot({ path: `${SHOTS}/p4-commande-${W}.png` });
+
+  // Livraison à domicile, panier de 200 € : offerte dans les deux secteurs, absente ailleurs
+  let m = await modes(page);
+  console.log("modes, 200 €, 25140 :", m);
+  assert.equal(m.length, 3);
+  assert.match(m[0], /^Chronopost 24 h Offert /);
+  assert.match(m[1], /^Livraison à domicile \(Haut-Doubs\) Offert .*Offerte dès 60 € d'achat\. Quelques heures$/);
+  assert.match(m[2], /^Retrait gratuit Offert /);
+  await postal(page, "25500");
+  m = await modes(page);
+  assert.equal(m.length, 3);
+  assert.match(m[1], /^Livraison à domicile \(Haut-Doubs\) Offert .*Dans votre secteur, nous livrons à partir de 120 € d'achat, et la livraison est offerte\. Quelques heures$/);
+  assert.equal(await page.getByTestId("livraison-minimum").count(), 0);
+  await postal(page, "75011");
+  m = await modes(page);
+  assert.deepEqual(m.map((x) => x.split(" ").slice(0, 2).join(" ")), ["Chronopost 24", "Retrait gratuit"]);
   await ctx.close();
 }
 
@@ -460,6 +479,58 @@ const minus = async (page, n) => { for (let i = 0; i < n; i++) await panel(page)
   assert.equal(await page.locator('[role="radiogroup"][aria-label="Force"]').count(), 0);
   assert.deepEqual(await tiles(page), ["1 g 8 €", "10 g 72 € 7,20 € le gramme −10 % , 10 % de moins au gramme", "25 g 160 € 6,40 € le gramme −20 % , 20 % de moins au gramme", "100 g et plus Prix à négocier sur WhatsApp"]);
   await page.screenshot({ path: `${SHOTS}/p8-do-si-dos-${W}.png`, fullPage: true });
+  await ctx.close();
+}
+
+// ───────────── 9. Livraison à domicile par nos soins : deux secteurs, d'après le code postal (src/lib/shipping.ts)
+{
+  const { ctx, page } = await open({ "cbdoux-prudence-ack": "1" });
+  const minimum = page.getByTestId("livraison-minimum");
+  // panier de 6 €
+  await page.goto(BASE + "/produit/super-lemon-haze-hydro-usa", { waitUntil: "networkidle" });
+  await add(page);
+  assert.equal(await subtotal(page), "6 €");
+  await closeDrawer(page);
+  await page.goto(BASE + "/commande", { waitUntil: "networkidle" });
+
+  // secteur proche (Le Russey) : proposée sans minimum, 5,99 € tant que le panier n'atteint pas 60 €
+  await postal(page, "25210");
+  let m = await modes(page);
+  console.log("modes, 6 €, 25210 :", m);
+  assert.equal(m.length, 3);
+  assert.match(m[0], /^Chronopost 24 h 5,99 € /);
+  assert.match(m[1], /^Livraison à domicile \(Haut-Doubs\) 5,99 € .*Offerte dès 60 € d'achat\. Quelques heures$/);
+  assert.match(m[2], /^Retrait gratuit Offert /);
+  assert.equal(await minimum.count(), 0);
+  // le client la choisit…
+  await page.locator('input[name="shipping"][value="livraison-locale"]').check();
+  assert.equal(await page.locator('input[name="shipping"]:checked').getAttribute("value"), "livraison-locale");
+
+  // secteur éloigné (Morteau) : pas de livraison à domicile sous 120 €, et la page dit ce qu'il manque
+  await postal(page, "25500");
+  m = await modes(page);
+  console.log("modes, 6 €, 25500 :", m);
+  assert.deepEqual(m.map((x) => x.split(" ").slice(0, 2).join(" ")), ["Chronopost 24", "Retrait gratuit"]);
+  // … puis corrige son code postal : le choix retombe sur Chronopost, le mode retiré ne reste pas sélectionné
+  assert.equal(await page.locator('input[name="shipping"]:checked').getAttribute("value"), "chronopost");
+  assert.equal(clean(await minimum.innerText()), "Livraison à domicile par nos soins : dans votre secteur, à partir de 120 € d'achat, et elle est alors offerte. Il manque 114 € à votre panier. En dessous, Chronopost vous livre le lendemain, ou vous retirez votre commande gratuitement.");
+  await minimum.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: `${SHOTS}/p9-livraison-minimum-${W}.png` });
+  // le message WhatsApp part avec Chronopost, pas avec un mode qui n'est pas proposé
+  await page.getByLabel("Prénom").fill("Camille");
+  await page.getByLabel("Nom", { exact: true }).fill("Test");
+  await page.getByLabel("Téléphone (WhatsApp)").fill("06 00 00 00 00");
+  await page.getByLabel("Ville").fill("Morteau");
+  await page.getByLabel("Adresse", { exact: true }).fill("1 rue de l'Essai");
+  const href = await page.getByRole("link", { name: "Envoyer ma commande sur WhatsApp" }).getAttribute("href");
+  const message = decodeURIComponent(href.split("?text=")[1]).replace(/[\u00a0\u202f]/g, " ");
+  assert.match(message, /Livraison souhaitée : Chronopost 24 h \(5,99 €\)/);
+  assert.match(message, /25500 Morteau/);
+
+  // hors des deux secteurs (Paris) : ni le mode ni la note
+  await postal(page, "75011");
+  assert.deepEqual((await modes(page)).map((x) => x.split(" ").slice(0, 2).join(" ")), ["Chronopost 24", "Retrait gratuit"]);
+  assert.equal(await minimum.count(), 0);
   await ctx.close();
 }
 
