@@ -39,6 +39,16 @@ VILLES = [
     ("Pontarlier", "pontarlier", 6.3542, 46.9041, "ville", "d"),
     ("Montbéliard", "montbeliard", 6.7983, 47.5102, "ville", "g"),
 ]
+# Communes secondaires : elles ont leur page locale mais ne sont pas sur la carte générale, pour ne pas la charger.
+# Chacune n'est dessinée que sur sa propre page, où elle est cerclée. Coordonnées du centre-bourg, relevées à la main
+# le 17/12/2026 (l'API des mairies n'était pas joignable) : précision de quelques centaines de mètres, soit moins
+# d'un pixel à l'échelle de la carte.
+SECONDAIRES = [
+    ("Valdahon", "valdahon", 6.3444, 47.1497, "ville", "h"),
+    ("Pierrefontaine", "pierrefontaine-les-varans", 6.5406, 47.2164, "ville", "h"),  # nom court : la carte est étroite sur téléphone
+    ("Pont-de-Roide", "pont-de-roide", 6.7689, 47.3839, "ville", "g"),
+    ("Baume-les-Dames", "baume-les-dames", 6.3608, 47.3525, "ville", "b"),
+]
 # Villes hors cadre : indiquées par une flèche sur le bord
 HORS_CADRE = [
     ("Besançon", "besancon", 6.0239, 47.2377),
@@ -97,6 +107,10 @@ def main() -> None:
         position[nom] = (x, y)
         px, py = pct(x, y)
         villes.append({"nom": nom, "slug": slug, "x": px, "y": py, "role": role, "cote": cote})
+    secondaires = []
+    for nom, slug, lon, lat, role, cote in SECONDAIRES:
+        px, py = pct(*km(lon, lat))
+        secondaires.append({"nom": nom, "slug": slug, "x": px, "y": py, "role": role, "cote": cote})
     zones = []
     for nom, rayon in ZONES:
         x, y = position[nom]
@@ -119,6 +133,7 @@ def main() -> None:
         "hauteur": H,
         "contour": chemin,
         "villes": villes,
+        "villesSecondaires": secondaires,
         "zones": zones,
         "horsCadre": hors,
         "reperes": [{"km": k, "cx": u(rx, ry)[0], "cy": u(rx, ry)[1], "r": round(k / (X1 - X0) * 1000, 1)} for k in (10, 20)],
@@ -126,8 +141,8 @@ def main() -> None:
     }
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"{len(pts)} points de contour, {len(villes)} communes, écrit dans {OUT.relative_to(ROOT)} ({OUT.stat().st_size} octets)")
-    for v in villes:
-        print(f"  {v['nom']:16s} {v['x']:6.2f} % {v['y']:6.2f} %  {v['role']}")
+    for v in villes + secondaires:
+        print(f"  {v['nom']:26s} {v['x']:6.2f} % {v['y']:6.2f} %  {v['role']}")
     for h in hors:
         print(f"  hors cadre : {h['nom']:12s} bord {h['x']} % {h['y']} %  à {h['km']} km du Russey")
 

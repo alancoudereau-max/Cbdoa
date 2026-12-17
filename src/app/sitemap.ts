@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/sur-commande"), lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: url("/livraison"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: url("/distributeurs"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: url("/emplacement-distributeur"), lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: url("/analyses-laboratoires"), lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: url("/conseils-prudence"), lastModified: now, changeFrequency: "yearly", priority: 0.5 },
     { url: url("/a-propos"), lastModified: now, changeFrequency: "yearly", priority: 0.5 },
@@ -28,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const cats: MetadataRoute.Sitemap = categoryOrder.map((c) => ({ url: url(`/${categories[c].slug}`), lastModified: now, changeFrequency: "weekly", priority: 0.9 }));
   const products: MetadataRoute.Sitemap = allVisibleProducts.map((p) => ({ url: url(`/produit/${p.slug}`), lastModified: now, changeFrequency: "weekly", priority: p.onOrder ? 0.6 : 0.8, images: [url(p.image)] }));
-  const guidesList: MetadataRoute.Sitemap = guides.map((g) => ({ url: url(`/guides/${g.slug}`), lastModified: new Date(g.publishedAt), changeFrequency: "monthly", priority: 0.6 }));
+  const guidesList: MetadataRoute.Sitemap = guides.map((g) => ({ url: url(`/guides/${g.slug}`), lastModified: new Date(g.updatedAt ?? g.publishedAt), changeFrequency: "monthly", priority: 0.6 }));
   const cityList: MetadataRoute.Sitemap = cities.map((c) => ({ url: url(`/cbd/${c.slug}`), lastModified: now, changeFrequency: "monthly", priority: 0.6 }));
   const legal: MetadataRoute.Sitemap = legalDocs.map((d) => ({ url: url(`/${d.slug}`), lastModified: new Date(d.updatedAt), changeFrequency: "yearly", priority: 0.2 }));
 

@@ -34,10 +34,8 @@ const vendeur = `${company.legalName}, ${company.legalForm} au capital de ${comp
 const shippingTable = table(
   ["Mode", "Zone", "Délai indicatif", "Tarif"],
   [
-    ["Lettre suivie La Poste (≤ 50 g)", "France métropolitaine", "2 à 4 jours ouvrés", "3,90 € — offert dès 60 €"],
-    ["Colissimo domicile", "France métropolitaine", "48 h ouvrées", "5,90 € — offert dès 60 €"],
-    ["Chronopost Express", "France métropolitaine", "24 h (jours ouvrés)", "12,90 €"],
-    ["Livraison locale par nos soins", "≈ 30 km autour du Russey, 10 km autour de Damprichard", "24 à 48 h, créneau convenu", "10 € — offerte dès 100 €"],
+    ["Chronopost", "France métropolitaine", "24 h (jours ouvrés)", "5,99 € — offert dès 60 €"],
+    ["Livraison locale par nos soins", "≈ 30 km autour du Russey, 10 km autour de Damprichard", "Quelques heures, créneau convenu", "5,99 € — offerte dès 60 €"],
     ["Retrait sur rendez-vous", "Damprichard · Le Russey", "Dès le lendemain", "Gratuit"],
   ],
 );
@@ -114,7 +112,7 @@ export const legalDocs: LegalDoc[] = [
     slug: "cgv",
     title: "Conditions générales de vente",
     description: `Conditions générales de vente ${site.name} : commande par WhatsApp, prix, paiement par lien sécurisé, livraison en France, rétractation, garanties, médiation.`,
-    updatedAt: "2026-11-26",
+    updatedAt: "2026-12-17",
     intro: `Les présentes conditions générales de vente (ci-après « CGV ») régissent les ventes de produits conclues à distance entre ${vendeur} (ci-après « le Vendeur » ou « ${site.name} ») et toute personne physique majeure agissant à des fins non professionnelles (ci-après « le Client ») sur le site ${site.url}.`,
     sections: [
       {
@@ -245,7 +243,7 @@ export const legalDocs: LegalDoc[] = [
     slug: "confidentialite",
     title: "Politique de confidentialité",
     description: `Comment ${site.name} collecte, utilise et protège vos données personnelles (RGPD) : finalités, bases légales, durées de conservation, sous-traitants, vos droits.`,
-    updatedAt: "2026-11-16",
+    updatedAt: "2026-12-17",
     intro: `${company.legalName} attache une grande importance à la protection de vos données personnelles. La présente politique décrit les traitements réalisés via le site ${site.url}, conformément au Règlement (UE) 2016/679 (RGPD) et à la loi Informatique et Libertés.`,
     sections: [
       {
@@ -288,7 +286,7 @@ export const legalDocs: LegalDoc[] = [
             "Netlify, Inc. (États-Unis) — hébergement du site. Netlify est certifiée au titre du cadre de protection des données UE–États-Unis (Data Privacy Framework), qui encadre les transferts de données vers les États-Unis.",
             "WhatsApp (Meta Platforms Ireland Ltd) — réception de vos demandes de commande et échanges avec notre service client, lorsque vous choisissez ce canal. Les messages sont chiffrés de bout en bout ; la politique de confidentialité de WhatsApp s'applique.",
             "Shine SAS (France) — émission des liens de paiement et traitement des règlements par carte.",
-            "La Poste / Colissimo / Chronopost — acheminement des colis (nom, adresse, téléphone pour le suivi).",
+            "Chronopost — acheminement des colis (nom, adresse, téléphone pour le suivi).",
           ]),
           p("Vos données ne sont ni vendues ni louées à des tiers."),
         ],

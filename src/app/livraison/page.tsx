@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { shippingMethods, FREE_SHIPPING_FROM_CENTS, LOCAL_FREE_FROM_CENTS } from "@/lib/shipping";
+import { shippingMethods, FREE_SHIPPING_FROM_CENTS, SHIPPING_PRICE_CENTS } from "@/lib/shipping";
 import { shippingFaq } from "@/data/faq";
 import { locations, site } from "@/data/site";
 import { HautDoubsMap } from "@/components/content/HautDoubsMap";
@@ -10,18 +10,18 @@ import { buildMetadata } from "@/lib/seo";
 import { formatEUR, fr } from "@/lib/utils";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Livraison CBD 24/48 h en France, offerte dès 60 €",
+  title: "Livraison CBD en 24 h partout en France, 5,99 €",
   description:
-    "Votre CBD expédié partout en France : Lettre suivie, Colissimo 48 h offert dès 60 €, Chronopost 24 h. Colis neutre. Retrait gratuit à Damprichard et au Russey.",
+    "CBD livré en 24 h partout en France par Chronopost : 5,99 €, offert dès 60 €. Colis neutre. Dans le Haut-Doubs : livraison en quelques heures, retrait gratuit.",
   path: "/livraison",
-  keywords: ["livraison cbd", "cbd livraison 24h", "cbd colis discret", "frais de port cbd", "retrait cbd haut-doubs"],
+  keywords: ["livraison cbd", "cbd livraison 24h", "livraison cbd chronopost", "cbd colis discret", "frais de port cbd", "retrait cbd haut-doubs"],
 });
 
 const steps = [
   { t: "Vous commandez", d: "Votre panier nous arrive sur WhatsApp en un geste. Nous confirmons la disponibilité et vous envoyons la facture avec un lien de paiement sécurisé (carte) ou un RIB." },
   { t: "Nous préparons", d: "Pesée précise, sachet hermétique inodore avec régulateur d'humidité, colis neutre sans aucune mention." },
   { t: "Expédition le jour même", d: "Toute commande passée avant 13 h (jours ouvrés) part le jour même. Numéro de suivi envoyé par email." },
-  { t: "Vous recevez", d: "Chez vous en 24 h (Chronopost) ou 48 h (Colissimo), ou en boîte aux lettres (Lettre suivie)." },
+  { t: "Vous recevez", d: "Chronopost vous livre le lendemain, contre signature. Dans le Haut-Doubs, nous vous livrons nous-mêmes en quelques heures." },
 ];
 
 export default function LivraisonPage() {
@@ -31,11 +31,11 @@ export default function LivraisonPage() {
         crumbs={[{ name: "Livraison & retrait", path: "/livraison" }]}
         title={
           <>
-            Partout en France, en 24 à 48 h, <em>en toute discrétion</em>
+            Partout en France, en 24 h, <em>en toute discrétion</em>
           </>
         }
         titleClassName="max-w-[17ch]"
-        lead={fr(`Port Colissimo offert dès ${formatEUR(FREE_SHIPPING_FROM_CENTS)} d'achat. Et dans le Haut-Doubs : retrait gratuit, livraison à domicile par nos soins et distributeurs ouverts jour et nuit.`)}
+        lead={fr(`Un seul tarif : ${formatEUR(SHIPPING_PRICE_CENTS)}, offert dès ${formatEUR(FREE_SHIPPING_FROM_CENTS)} d'achat. Et dans le Haut-Doubs : livraison à domicile en quelques heures, retrait gratuit et distributeurs ouverts jour et nuit.`)}
       >
         <Link href="/boutique" className="btn btn-primary">
           Voir la boutique
@@ -101,7 +101,7 @@ export default function LivraisonPage() {
             </tbody>
           </table>
           <p className="t-fine mt-5 measure-wide">
-            Livraison en France métropolitaine uniquement. Délais indicatifs hors jours fériés et aléas transporteur. Livraison locale : rayon de 30 km autour du Russey et 10 km autour de Damprichard, offerte dès {formatEUR(LOCAL_FREE_FROM_CENTS)}.
+            Livraison en France métropolitaine uniquement. Délais indicatifs hors jours fériés et aléas transporteur. Livraison à domicile par nos soins : rayon de 30 km autour du Russey et 10 km autour de Damprichard ; votre code postal le confirme à la commande. Les produits de la section Sur commande arrivent sous 1 semaine environ.
           </p>
         </div>
       </section>

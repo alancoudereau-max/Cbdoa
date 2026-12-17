@@ -2,7 +2,17 @@
  * Guides & conseils — contenu SEO éditorial.
  * Règles : aucune allégation thérapeutique, vouvoiement, informations réglementaires sourcées.
  */
-import { getProductsByCategory, formatPrice, lowestPerGramCents, type Category } from "@/data/products";
+import { getProductsByCategory, getProduct, formatPrice, lowestPerGramCents, startingPriceLabel, type Category, type Product } from "@/data/products";
+import { site, locations } from "@/data/site";
+import { ON_ORDER_DELAY, ON_ORDER_MIN_GRAMS } from "@/lib/pricing";
+
+/** Prix d'appel d'un produit, repris du catalogue (« dès 4,50 €/g ») : la phrase reste juste quand le prix change. */
+const prix = (slug: string): string => {
+  const p = getProduct(slug);
+  return p ? startingPriceLabel(p) : "";
+};
+/** Où se trouve le distributeur du Russey (src/data/site.ts) : il a déménagé en décembre 2026. */
+const RUSSEY = locations.vendingMachines[1].placeInSentence;
 
 /**
  * Fourchette des prix au gramme d'un rayon, reprise du catalogue : du prix le plus bas (celui des grands
@@ -23,12 +33,20 @@ export type GuideBlock =
 
 export type GuideSection = { heading: string; blocks: GuideBlock[] };
 
+export type GuideFamily = "small-buds" | "resines" | "rocks";
+
 export type Guide = {
   slug: string;
   title: string;
   description: string;
-  category: "Réglementation" | "Bien choisir" | "Utilisation" | "Qualité & analyses" | "Livraison" | "Haut-Doubs";
+  category: "Réglementation" | "Bien choisir" | "Utilisation" | "Qualité & analyses" | "Livraison" | "Distributeurs" | "Haut-Doubs";
   publishedAt: string;
+  /** Dernière mise à jour du fond (AAAA-MM-JJ), quand elle est postérieure à la publication : affichée et transmise à Google. */
+  updatedAt?: string;
+  /** Photo du guide dans les listes, quand ce n'est pas celle d'un produit cité (voir src/lib/guide-image.ts). */
+  image?: { src: string; alt: string };
+  /** Familles de produits dont la fiche renvoie à ce guide, en plus des produits cités (`guidesForProduct`). */
+  families?: GuideFamily[];
   readingMinutes: number;
   intro: string;
   sections: GuideSection[];
@@ -92,7 +110,7 @@ export const guides: Guide[] = [
       {
         heading: "Et les cannabinoïdes de synthèse ?",
         blocks: [
-          p("Depuis 2023, l'Agence nationale de sécurité du médicament (ANSM) a classé comme stupéfiants plusieurs cannabinoïdes de synthèse ou semi-synthèse apparus sur le marché (HHC et ses dérivés, puis d'autres molécules). Leur vente est interdite en France. Nos produits sont exclusivement à base de CBD naturel ou renforcé en CBD, et respectent la réglementation en vigueur."),
+          p("Depuis 2023, l'Agence nationale de sécurité du médicament (ANSM) a classé comme stupéfiants plusieurs cannabinoïdes de synthèse ou semi-synthèse apparus sur le marché (HHC et ses dérivés, puis d'autres molécules). Leur vente est interdite en France. Nos fleurs et résines sont proposées au naturel (force Classique) ou enrichies en cannabinoïdes (forces 2, 3 et Maxi)."),
         ],
       },
       {
@@ -265,6 +283,8 @@ export const guides: Guide[] = [
       "D'où vient la Piatella, comment reconnaître cette résine à la texture fondante, comment l'utiliser et la conserver : le guide CBDoux, sans jargon.",
     category: "Bien choisir",
     publishedAt: "2026-11-16",
+    updatedAt: "2026-12-17",
+    families: ["resines"],
     readingMinutes: 5,
     intro:
       "Piatella : le mot revient partout dans l'univers de la résine. Derrière ce nom venu de la scène barcelonaise du hash, une texture souple, presque fondante, et une aromatique généreuse. Voici ce qu'il faut savoir avant d'en commander.",
@@ -323,13 +343,324 @@ export const guides: Guide[] = [
       },
     ],
     faq: [
+      { q: "C'est quoi, la Piatella ?", a: "Une résine à la texture souple, presque crémeuse, née à Barcelone : elle est extraite à l'eau glacée, sans solvant, puis affinée plusieurs semaines au froid. Dans le CBD, le mot désigne les résines travaillées dans cet esprit." },
+      { q: "Quel est le prix de la Piatella CBD ?", a: `Chez CBDoux, la Piatella se vend au gramme, ${prix("piatella")} sur le plus grand format. Le détail des formats figure sur sa fiche produit.` },
       { q: "La Piatella est-elle plus forte qu'une autre résine ?", a: "Le nom ne dit rien de la concentration : ce sont la force et l'analyse qui comptent. Chez CBDoux, la Piatella est proposée en Force Maxi, réservée aux adultes habitués." },
       { q: "La Piatella CBD est-elle légale ?", a: "Oui, comme toute résine de CBD dont le THC reste inférieur à 0,3 %. Nos lots sont analysés." },
       { q: "Piatella ou 3X Filtré : que choisir ?", a: "Le 3X Filtré existe en force Classique, 2 et 3 : c'est le bon choix pour découvrir la résine. La Piatella, en Force Maxi, s'adresse aux adultes habitués qui recherchent une texture souple et une résine très concentrée." },
     ],
     relatedProducts: ["piatella", "beldia", "3x-filtre", "olivette-gold"],
-    relatedGuides: ["fleur-ou-resine-cbd", "comprendre-les-forces-cbd", "vaporiser-cbd-guide-pratique"],
-    keywords: ["piatella cbd", "piatella c'est quoi", "résine piatella", "piattella", "beldia cbd", "résine cbd premium"],
+    relatedGuides: ["resines-cbd-pollen-kief-filtre-ice-o-lator", "3x-filtre-cbd-c-est-quoi", "comprendre-les-forces-cbd"],
+    keywords: ["piatella cbd", "piatella c'est quoi", "résine piatella", "piattella", "prix piatella cbd", "beldia cbd", "résine cbd premium"],
+  },
+  {
+    slug: "3x-filtre-cbd-c-est-quoi",
+    title: "3x filtré CBD : c'est quoi, comment c'est fait ?",
+    description:
+      "Que veut dire « 3x filtré » pour une résine de CBD ? Les trois tamisages (190, 120 et 73 microns), la texture, les différences avec le pollen et l'ice o lator.",
+    category: "Bien choisir",
+    publishedAt: "2026-12-17",
+    readingMinutes: 5,
+    families: ["resines"],
+    intro:
+      "« 3x filtré » : la mention figure sur beaucoup de résines de CBD, rarement avec une explication. Elle décrit une méthode de fabrication, le tamisage à sec répété trois fois, et dit quelque chose de la propreté de la résine. Voici ce qu'elle veut dire, et ce qu'elle ne dit pas.",
+    sections: [
+      {
+        heading: "Ce que veut dire « 3x filtré »",
+        blocks: [
+          p("Une résine de CBD est faite des trichomes de la fleur de chanvre : de minuscules glandes en forme de champignon, où la plante concentre ses cannabinoïdes et ses terpènes. Pour les récolter sans solvant, on frotte ou on secoue les fleurs séchées au-dessus d'un tamis : les têtes de trichomes passent à travers les mailles, la matière végétale reste dessus. C'est le tamisage à sec."),
+          p("« 3x filtré » signifie que cette poudre a été tamisée trois fois, à travers des mailles de plus en plus fines. À chaque passage, il reste un peu moins de débris de feuilles et de tiges, et la part des têtes de trichomes augmente."),
+        ],
+      },
+      {
+        heading: "Les trois tamisages, étape par étape",
+        blocks: [
+          p("Les mailles se mesurent en microns : un micron vaut un millième de millimètre. Pour notre 3X Filtré, elles sont de 190, 120 puis 73 microns."),
+          table(
+            ["Passage", "Maille", "Ce qu'il fait"],
+            [
+              ["Premier", "190 microns", "Il écarte les fragments de feuilles et de fleurs les plus gros"],
+              ["Deuxième", "120 microns", "Il retient les débris végétaux plus fins"],
+              ["Troisième", "73 microns", "Le plus serré : il affine le tri autour de la taille des têtes de trichomes"],
+            ],
+          ),
+          p("Le nombre de passages et la taille des mailles varient d'un fabricant à l'autre. La poudre obtenue peut être vendue telle quelle, on parle alors de pollen, ou pressée en bloc."),
+        ],
+      },
+      {
+        heading: "Comment reconnaître un bon 3x filtré",
+        blocks: [
+          ul([
+            "Une couleur claire et régulière, du blond au brun doré, sans reflets verts : le vert trahit la matière végétale.",
+            "Une texture fine et homogène, qui s'effrite facilement.",
+            "Un parfum net dès l'ouverture du sachet.",
+            "Une analyse de laboratoire qui donne le taux de CBD et confirme un THC inférieur à 0,3 %.",
+          ]),
+          p("« 3x » n'est pas une norme : rien n'oblige un vendeur à prouver ses trois tamisages. C'est l'analyse du lot, et non la mention, qui dit ce que contient la résine. [Lire une analyse de laboratoire](/guides/lire-analyse-laboratoire-coa)."),
+        ],
+      },
+      {
+        heading: "3x filtré, pollen, ice o lator : quelles différences ?",
+        blocks: [
+          table(
+            ["Résine", "Méthode", "Texture"],
+            [
+              ["Pollen (ou kief)", "Tamisage à sec, non pressé", "Poudre ou pépites blondes"],
+              ["Résine pressée", "Pollen tamisé, puis pressé", "Bloc ou boule, du blond au brun"],
+              ["3x filtré", "Tamisage à sec en trois passages", "Fine, homogène, facile à effriter"],
+              ["Ice o lator", "Eau glacée et sacs filtrants", "Du sable blond à la pâte souple"],
+              ["Piatella", "Résine à l'eau glacée, affinée au froid", "Souple, fondante"],
+            ],
+          ),
+          p("Pour aller plus loin : [toutes les résines de CBD expliquées](/guides/resines-cbd-pollen-kief-filtre-ice-o-lator)."),
+        ],
+      },
+      {
+        heading: "Comment l'utiliser et le conserver",
+        blocks: [
+          p("Comme toutes nos résines, le 3X Filtré est destiné à la vaporisation, dans une chambre pour concentrés ou avec un tampon de dégommage. Il n'est destiné ni à la combustion ni à un usage alimentaire."),
+          p("Gardez-le dans son sachet hermétique, à l'abri de la lumière et de la chaleur, autour de 20 °C : il conserve sa texture et ses arômes plusieurs mois."),
+        ],
+      },
+      {
+        heading: "Notre 3X Filtré",
+        blocks: [
+          p(`Le nôtre est tamisé à 190, 120 puis 73 microns. Il existe en force Classique (40 % de CBD), en Force 2 et en Force 3, ces deux dernières étant enrichies en cannabinoïdes. Il se vend au gramme ou par 10 g, ${prix("3x-filtre")} : [voir la fiche du 3X Filtré](/produit/3x-filtre).`),
+        ],
+      },
+    ],
+    faq: [
+      { q: "Comment est fait le 3x filtré ?", a: "Par tamisage à sec : les fleurs séchées sont tamisées trois fois, à travers des mailles de plus en plus fines (190, 120 puis 73 microns pour le nôtre), pour garder surtout les têtes de trichomes. Aucun solvant n'est utilisé." },
+      { q: "Le 3x filtré est-il plus fort qu'une autre résine ?", a: "Le tamisage ne change pas la force : il écarte la matière végétale. Chez CBDoux, la force (Classique, 2 ou 3) est indiquée à part, et la force Classique du 3X Filtré affiche 40 % de CBD." },
+      { q: "Le 3x filtré CBD est-il légal ?", a: "Oui, comme toute résine de CBD dont le THC reste inférieur à 0,3 %. Nos lots sont analysés en laboratoire." },
+    ],
+    relatedProducts: ["3x-filtre", "olivette-gold", "jaune-mousseux", "piatella"],
+    relatedGuides: ["resines-cbd-pollen-kief-filtre-ice-o-lator", "piatella-cbd-c-est-quoi", "fleur-ou-resine-cbd"],
+    keywords: ["3x filtré cbd", "3x filtré c'est quoi", "résine 3x filtré", "hash triple filtré", "résine cbd filtrée", "tamisage à sec"],
+  },
+  {
+    slug: "resines-cbd-pollen-kief-filtre-ice-o-lator",
+    title: "Résines de CBD : pollen, kief, filtré, ice o lator",
+    description:
+      "Pollen, kief, résine pressée, 3x filtré, ice o lator, Piatella, Beldia, jaune mousseux : comment chaque résine de CBD est faite et comment choisir la vôtre.",
+    category: "Bien choisir",
+    publishedAt: "2026-12-17",
+    readingMinutes: 6,
+    families: ["resines"],
+    intro:
+      "Pollen, kief, pressé, filtré, ice o lator, Piatella : le rayon des résines de CBD a son vocabulaire, et il est rarement expliqué. Tous ces noms désignent pourtant la même matière, les trichomes du chanvre, travaillée de façons différentes. Voici comment s'y retrouver.",
+    sections: [
+      {
+        heading: "Une résine de CBD, c'est quoi ?",
+        blocks: [
+          p("Les trichomes sont les minuscules glandes qui couvrent la fleur de chanvre : c'est là que la plante concentre ses cannabinoïdes et ses arômes. Une résine rassemble ces trichomes, séparés du reste de la plante. Elle est donc plus concentrée qu'une fleur : nos fleurs au naturel affichent 18 à 24 % de CBD, nos résines 35 à 40 %."),
+          p("Il existe deux grandes façons de séparer les trichomes : à sec, avec des tamis, ou à l'eau glacée. Ni l'une ni l'autre n'utilise de solvant."),
+        ],
+      },
+      {
+        heading: "Les résines tamisées à sec : pollen, kief, pressées, filtrées",
+        blocks: [
+          p("Le pollen est la poudre blonde obtenue en tamisant les fleurs séchées. Le mot n'a rien à voir avec le pollen des fleurs ; on dit aussi kief. Vendu tel quel, non pressé, il se présente en poudre ou en petites pépites friables."),
+          p("Pressé, ce même pollen devient un bloc, une plaque ou une boule. La pression, parfois aidée d'une légère chaleur, soude les trichomes entre eux et fonce la couleur, du blond au brun."),
+          p("Tamisé plusieurs fois à travers des mailles de plus en plus fines, il devient « filtré » : double, triple filtré. Moins de matière végétale, davantage de têtes de trichomes. [Notre guide du 3x filtré](/guides/3x-filtre-cbd-c-est-quoi) détaille la méthode."),
+        ],
+      },
+      {
+        heading: "Les résines à l'eau glacée : ice o lator et Piatella",
+        blocks: [
+          p("L'ice o lator, qu'on appelle aussi « bubble hash », s'obtient en brassant les fleurs dans de l'eau glacée. Le froid rend les trichomes cassants : ils se détachent et sont recueillis dans une série de sacs filtrants. Une fois séchée, la résine va du sable blond à la pâte souple."),
+          p("La Piatella part de ce type de résine, affinée ensuite plusieurs semaines au froid, sans chauffage : elle prend une texture souple, presque crémeuse. [Notre guide de la Piatella](/guides/piatella-cbd-c-est-quoi) raconte son histoire."),
+        ],
+      },
+      {
+        heading: "Les noms de tradition : Beldia, jaune mousseux, ketama, libanais",
+        blocks: [
+          p("D'autres noms ne décrivent pas une méthode mais un style, hérité des régions qui ont fait l'histoire de la résine."),
+          ul([
+            "Beldia : en arabe marocain, « du pays ». Le mot désigne les résines travaillées à l'ancienne, pressées, brunes et compactes.",
+            "Jaune mousseux : une résine blonde à la pâte claire et aérée, qui s'effrite sans effort.",
+            "Ketama : du nom d'une région du Rif, au Maroc, pour des résines tamisées de style traditionnel.",
+            "Libanais rouge : une résine pressée à la robe brun-rouge, dans le style de la vallée de la Bekaa.",
+          ]),
+          p("Dans le CBD, ces appellations ne sont pas réglementées : deux « Beldia » de deux vendeurs peuvent être très différentes. Fiez-vous à la photo, à la description et surtout à l'analyse de laboratoire."),
+        ],
+      },
+      {
+        heading: "Le tableau pour s'y retrouver",
+        blocks: [
+          table(
+            ["Nom", "Comment c'est fait", "Aspect"],
+            [
+              ["Pollen, kief", "Tamisage à sec, non pressé", "Poudre ou pépites blondes"],
+              ["Résine pressée", "Pollen tamisé, puis pressé", "Bloc, plaque ou boule, du blond au brun"],
+              ["2x, 3x filtré", "Plusieurs tamisages, mailles de plus en plus fines", "Fine, homogène"],
+              ["Ice o lator", "Eau glacée et sacs filtrants", "Du sable blond à la pâte souple"],
+              ["Piatella", "Résine à l'eau glacée, affinée au froid", "Souple, fondante"],
+              ["Beldia", "Pressée, style traditionnel", "Brune, compacte"],
+              ["Jaune mousseux", "Résine blonde aérée", "Claire, légère, friable"],
+            ],
+          ),
+        ],
+      },
+      {
+        heading: "Comment choisir",
+        blocks: [
+          ul([
+            "Pour découvrir la résine : une référence en force Classique, comme le 3X Filtré ou l'Olivette Gold.",
+            "Pour une texture souple : la Piatella. Pour une résine blonde facile à émietter : le Jaune Mousseux. Ces deux références, comme la Beldia, sont en force Maxi, réservée aux adultes habitués.",
+            `Pour un prix au gramme plus bas : les pollens et résines vendus sur commande, à partir de ${ON_ORDER_MIN_GRAMS} g.`,
+          ]),
+          p("Toutes nos résines sont destinées à la vaporisation, dans une chambre pour concentrés, et non à la combustion ni à un usage alimentaire. [Voir les résines en stock](/resines-cbd) ou [les résines sur commande](/sur-commande)."),
+        ],
+      },
+    ],
+    faq: [
+      { q: "Quelle est la différence entre pollen et résine de CBD ?", a: "Le pollen est une résine non pressée : la poudre de trichomes obtenue par tamisage. Une fois pressé, il devient un bloc de résine. C'est la même matière, sous deux formes." },
+      { q: "Le kief et le pollen, c'est la même chose ?", a: "Oui : les deux mots désignent la poudre de trichomes tamisée à sec." },
+      { q: "Une résine de CBD est-elle plus forte qu'une fleur ?", a: "Elle est plus concentrée, puisqu'elle rassemble les trichomes : nos résines au naturel affichent 35 à 40 % de CBD, nos fleurs 18 à 24 %. On en utilise donc une plus petite quantité." },
+      { q: "Les résines de CBD sont-elles légales ?", a: "Oui, dès lors que leur taux de THC reste inférieur à 0,3 %. Nos lots sont analysés en laboratoire." },
+    ],
+    relatedProducts: ["jaune-mousseux", "olivette-gold", "beldia", "3x-filtre"],
+    relatedGuides: ["3x-filtre-cbd-c-est-quoi", "piatella-cbd-c-est-quoi", "fleur-ou-resine-cbd"],
+    keywords: ["résine cbd", "pollen cbd", "kief cbd", "ice o lator cbd", "beldia cbd", "jaune mousseux cbd", "hash cbd", "types de résine cbd"],
+  },
+  {
+    slug: "small-buds-trim-cbd-c-est-quoi",
+    title: "Small buds et trim CBD : c'est quoi, pourquoi moins cher ?",
+    description:
+      "Small buds et trim : les petites têtes et les chutes de manucure d'une fleur de CBD. Ce qui les distingue des grosses têtes, leur prix, comment les choisir.",
+    category: "Bien choisir",
+    publishedAt: "2026-12-17",
+    readingMinutes: 5,
+    families: ["small-buds"],
+    intro:
+      "Sur une même plante de chanvre, toutes les fleurs ne se ressemblent pas. Les plus grosses têtes partent au prix fort ; les petites, les small buds, et les chutes de manucure, le trim, coûtent nettement moins cher. Ce n'est pas un produit au rabais : c'est la même plante, dans un autre format.",
+    sections: [
+      {
+        heading: "Les small buds : les petites têtes de la plante",
+        blocks: [
+          p("Une plante de chanvre porte ses plus grosses têtes au sommet des branches, là où la lumière arrive le mieux, et des têtes plus petites en dessous. Ces petites têtes, les small buds (« petits bourgeons », en anglais), sont récoltées sur les mêmes plants : même variété, même culture, mêmes trichomes."),
+          p("Elles sont séparées des grosses têtes au moment du tri, après le séchage et la manucure. On les appelle aussi « pops » ou « popcorn », pour leur taille."),
+        ],
+      },
+      {
+        heading: "Pourquoi sont-elles moins chères ?",
+        blocks: [
+          p("Pour une raison d'apparence, pas de composition. Une grosse tête bien dessinée se vend plus cher ; une petite tête, moins recherchée, se vend moins cher. À variété et culture égales, le taux de CBD est du même ordre, parfois un peu plus bas : seule l'analyse du lot donne le chiffre exact."),
+        ],
+      },
+      {
+        heading: "Le trim : les chutes de manucure",
+        blocks: [
+          p("La manucure consiste à couper les petites feuilles qui entourent la fleur. Ces chutes, petites feuilles résineuses, pistils et mini-têtes, forment le trim. Il porte des trichomes, mais contient plus de matière végétale qu'une fleur."),
+          p("C'est le format le moins cher. Son rendu est plus léger et plus herbacé que celui d'une fleur, et il se vend en lot plutôt qu'au gramme."),
+        ],
+      },
+      {
+        heading: "Grosses têtes, small buds, trim : le comparatif",
+        blocks: [
+          table(
+            ["", "Grosses têtes", "Small buds", "Trim"],
+            [
+              ["Ce que c'est", "Les têtes du sommet des branches", "Les petites têtes de la même plante", "Les chutes de manucure"],
+              ["Aspect", "Têtes larges et denses", "Petites têtes entières", "Petites feuilles et fragments"],
+              ["Prix", "Le plus élevé", "Plus doux", "Le plus bas"],
+            ],
+          ),
+        ],
+      },
+      {
+        heading: "Comment les utiliser",
+        blocks: [
+          p("Comme une fleur : small buds et trim sont destinés à la vaporisation, et non à la combustion ni à un usage alimentaire. Les petites têtes s'émiettent facilement. [Notre guide de la vaporisation](/guides/vaporiser-cbd-guide-pratique) donne les températures et les bons gestes."),
+        ],
+      },
+      {
+        heading: "Nos small buds et notre trim",
+        blocks: [
+          ul([
+            `En stock : la Californienne Indoor Small Buds (${prix("californienne-indoor-small-buds")}), la Royal Dwarf Small Buds (${prix("royal-dwarf-small-buds")}) et les Mango Pops (${prix("mango-pops")}), toutes trois en force Maxi, réservée aux adultes habitués.`,
+            `En stock aussi : le Trim Premium Indoor, en CBD classique, vendu en lot (${prix("trim-premium-indoor")}).`,
+            `Sur commande, à partir de ${ON_ORDER_MIN_GRAMS} g : des small buds de plusieurs variétés et un trim, en CBD classique, livrés sous ${ON_ORDER_DELAY} environ.`,
+          ]),
+          p("[Voir les fleurs en stock](/fleurs-cbd) ou [la section Sur commande](/sur-commande)."),
+        ],
+      },
+    ],
+    faq: [
+      { q: "Les small buds sont-elles de moins bonne qualité ?", a: "Non : elles viennent des mêmes plants que les grosses têtes. Elles sont simplement plus petites, donc moins recherchées et moins chères." },
+      { q: "Quelle différence entre small buds et trim ?", a: "Les small buds sont de vraies fleurs, en petit format. Le trim rassemble les chutes de manucure : petites feuilles résineuses, pistils et mini-têtes. Il contient plus de matière végétale et coûte moins cher." },
+      { q: "Les small buds contiennent-elles moins de CBD ?", a: "Le taux est du même ordre que celui des grosses têtes de la même variété, parfois un peu plus bas. Seule l'analyse du lot donne le chiffre exact." },
+    ],
+    relatedProducts: ["californienne-indoor-small-buds", "royal-dwarf-small-buds", "mango-pops", "trim-premium-indoor"],
+    relatedGuides: ["comment-choisir-fleur-cbd", "comprendre-les-forces-cbd", "conserver-fleurs-resines-cbd"],
+    keywords: ["small buds cbd", "small buds c'est quoi", "trim cbd", "trim cbd c'est quoi", "petites têtes cbd", "popcorn buds cbd", "fleur cbd pas cher"],
+  },
+  {
+    slug: "moon-rock-ice-rock-cbd-c-est-quoi",
+    title: "Moon rock et ice rock CBD : c'est quoi exactement ?",
+    description:
+      "Moon rock, ice rock : des fleurs de CBD enrobées d'extrait, puis de pollen ou de cristaux. Fabrication, différences, concentration et précautions d'usage.",
+    category: "Bien choisir",
+    publishedAt: "2026-12-17",
+    readingMinutes: 4,
+    families: ["rocks"],
+    intro:
+      "Une petite roche brune et poudrée pour l'un, blanche et givrée pour l'autre : le moon rock et l'ice rock ne ressemblent à aucune autre fleur de CBD. Ce sont des fleurs enrobées, parmi les produits les plus concentrés du rayon. Voici comment ils sont faits, et à qui ils s'adressent.",
+    sections: [
+      {
+        heading: "Un moon rock, c'est quoi ?",
+        blocks: [
+          p("Un moon rock (« pierre de lune ») est une tête de fleur de CBD travaillée en trois couches : la fleur au centre, un enrobage d'extrait de chanvre, puis une dernière couche de pollen, la poudre de trichomes, dans laquelle la tête est roulée. Le résultat est une petite roche dense, à l'aspect poudré."),
+        ],
+      },
+      {
+        heading: "Et un ice rock ?",
+        blocks: [
+          p("Le principe est le même, mais la dernière couche change : la fleur enrobée d'extrait est roulée dans des cristaux de CBD. D'où son aspect blanc et givré, qui lui vaut son nom de « roche de glace »."),
+          p("Il existe aussi des ice rocks au CBG ou au CBN : la recette ajoute alors l'un de ces deux autres cannabinoïdes du chanvre."),
+        ],
+      },
+      {
+        heading: "Quelle concentration ?",
+        blocks: [
+          p("C'est ce qui les distingue. En additionnant la fleur, l'extrait et le pollen ou les cristaux, la teneur annoncée par les producteurs dépasse nettement celle d'une fleur ou d'une résine : 60 à 70 % de CBD pour les références que nous proposons."),
+          p("Deux précisions. Ces chiffres sont ceux du producteur : demandez-nous l'analyse du lot. Et concentré en CBD ne veut pas dire chargé en THC : comme tout produit au CBD vendu en France, un moon rock doit rester sous 0,3 % de THC."),
+        ],
+      },
+      {
+        heading: "Comment les utiliser",
+        blocks: [
+          p("Avec parcimonie. Un moon rock ou un ice rock se détache en petits fragments, à la main ou avec une lame plutôt qu'au grinder, que l'enrobage encrasse. Ils sont destinés à la vaporisation, dans une chambre pour concentrés, et non à la combustion ni à un usage alimentaire."),
+          ul([
+            "Commencez par une très petite quantité.",
+            "Attendez 15 à 30 minutes avant toute nouvelle prise.",
+            "Ne conduisez pas après usage.",
+          ]),
+          p("Ces produits s'adressent aux adultes qui connaissent déjà le CBD. Pour une première commande, une fleur en force Classique est un meilleur point de départ."),
+        ],
+      },
+      {
+        heading: "Comment les conserver",
+        blocks: [
+          p("Dans leur sachet hermétique, à l'abri de la lumière et surtout de la chaleur, qui ramollit l'enrobage et le rend collant. Autour de 20 °C, ils gardent leur tenue et leurs arômes."),
+        ],
+      },
+      {
+        heading: "Où en trouver chez CBDoux",
+        blocks: [
+          p(`Nos moon rocks et ice rocks se vendent sur commande, à partir de ${ON_ORDER_MIN_GRAMS} g, et sont livrés sous ${ON_ORDER_DELAY} environ : [voir la section Sur commande](/sur-commande).`),
+        ],
+      },
+    ],
+    faq: [
+      { q: "Quelle différence entre moon rock et ice rock ?", a: "La dernière couche : du pollen pour le moon rock, brun et poudré ; des cristaux de CBD pour l'ice rock, blanc et givré." },
+      { q: "Un moon rock CBD est-il légal ?", a: "Oui, s'il respecte la réglementation française : un taux de THC inférieur à 0,3 %. Demandez l'analyse du lot." },
+      { q: "Un moon rock convient-il pour débuter ?", a: "Non. C'est un produit très concentré, réservé aux adultes qui connaissent déjà le CBD. Pour débuter, choisissez une fleur en force Classique." },
+    ],
+    relatedProducts: ["moon-rock", "ice-rock-cbd", "ice-rock-cbg", "ice-rock-cbn"],
+    relatedGuides: ["comprendre-les-forces-cbd", "vaporiser-cbd-guide-pratique", "lire-analyse-laboratoire-coa"],
+    keywords: ["moon rock cbd", "ice rock cbd", "moon rock c'est quoi", "ice rock c'est quoi", "moonrock cbd", "fleur cbd enrobée"],
   },
   {
     slug: "comprendre-les-forces-cbd",
@@ -656,9 +987,10 @@ export const guides: Guide[] = [
     slug: "livraison-cbd-discrete-france",
     title: "Livraison de CBD en France : discrète, rapide, suivie",
     description:
-      "Comment se passe une commande CBDoux : colis neutre, sachets hermétiques, Lettre suivie, Colissimo 48 h ou Chronopost 24 h, suivi en temps réel.",
+      "Comment se passe une commande CBDoux : colis neutre, sachets hermétiques, Chronopost en 24 h pour 5,99 € (offert dès 60 €), suivi du colis, retrait gratuit.",
     category: "Livraison",
     publishedAt: "2026-11-08",
+    updatedAt: "2026-12-17",
     readingMinutes: 5,
     intro:
       "Commander du CBD en ligne doit être aussi simple et discret que n'importe quel achat. Voici, étape par étape, ce qui se passe entre votre clic et la réception de votre colis.",
@@ -672,27 +1004,28 @@ export const guides: Guide[] = [
       {
         heading: "2. La préparation",
         blocks: [
-          p("Chaque produit est pesé et conditionné dans un sachet hermétique inodore avec régulateur d'humidité, puis glissé dans une enveloppe matelassée ou un colis neutre : aucune mention de CBD ni de CBDoux à l'extérieur. Les commandes passées avant 13 h (jours ouvrés) partent le jour même."),
+          p("Chaque produit est pesé et conditionné dans un sachet hermétique inodore avec régulateur d'humidité, puis glissé dans un colis neutre : aucune mention de CBD ni de CBDoux à l'extérieur. Les commandes passées avant 13 h (jours ouvrés) partent le jour même."),
         ],
       },
       {
-        heading: "3. L'expédition : trois vitesses",
+        heading: "3. L'expédition : un seul tarif, livré en 24 h",
         blocks: [
           table(
             ["Mode", "Délai indicatif", "Tarif"],
             [
-              ["Lettre suivie La Poste (≤ 50 g)", "2 à 4 jours ouvrés", "3,90 € — offert dès 60 €"],
-              ["Colissimo domicile", "48 h ouvrées", "5,90 € — offert dès 60 €"],
-              ["Chronopost Express", "Lendemain avant 13 h", "12,90 €"],
+              ["Chronopost, partout en France métropolitaine", "24 h (jours ouvrés)", "5,99 € — offert dès 60 €"],
+              ["Livraison à domicile par nos soins, dans le Haut-Doubs", "Quelques heures, créneau convenu", "5,99 € — offerte dès 60 €"],
+              ["Retrait sur rendez-vous à Damprichard ou au Russey", "Dès le lendemain", "Gratuit"],
             ],
           ),
-          p("Dès le départ du colis, vous recevez sur WhatsApp (ou par email) le numéro de suivi et le lien du transporteur."),
+          p("Dès le départ du colis, vous recevez sur WhatsApp (ou par email) le numéro de suivi Chronopost. Le colis vous est remis contre signature."),
+          p(`Les produits de la section [Sur commande](/sur-commande) ne sont pas en stock : nous les commandons pour vous et vous les recevez sous ${ON_ORDER_DELAY} environ.`),
         ],
       },
       {
         heading: "4. Dans le Haut-Doubs : retrait et livraison locale",
         blocks: [
-          p("Si vous habitez autour de Damprichard, du Russey, de Charquemont ou de Maîche, vous pouvez retirer gratuitement votre commande sur rendez-vous (paiement par lien sécurisé ou sur place), ou choisir la livraison à domicile par nos soins (10 €, offerte dès 100 €) dans un rayon de 30 km autour du Russey et 10 km autour de Damprichard. Et nos distributeurs automatiques 24/7 restent accessibles à toute heure."),
+          p("Si vous habitez autour de Damprichard, du Russey, de Charquemont ou de Maîche, vous pouvez retirer gratuitement votre commande sur rendez-vous (paiement par lien sécurisé ou sur place), ou choisir la livraison à domicile par nos soins, en quelques heures, dans un rayon de 30 km autour du Russey et 10 km autour de Damprichard : 5,99 €, offerte dès 60 €. Et [nos distributeurs automatiques](/distributeurs) restent accessibles à toute heure."),
         ],
       },
       {
@@ -703,17 +1036,108 @@ export const guides: Guide[] = [
       },
     ],
     faq: [
-      { q: "Le colis est-il vraiment discret ?", a: "Oui : sachets hermétiques inodores, colis ou enveloppe neutre sans mention du contenu, libellé bancaire neutre." },
-      { q: "Livrez-vous le samedi ?", a: "Colissimo livre du lundi au samedi. Chronopost Express livre du mardi au samedi pour les commandes passées la veille avant 13 h." },
+      { q: "Le colis est-il vraiment discret ?", a: "Oui : sachets hermétiques inodores, colis neutre sans mention du contenu, libellé bancaire neutre." },
+      { q: "Combien coûte la livraison ?", a: "5,99 €, que la commande parte en Chronopost ou qu'elle soit livrée par nos soins dans le Haut-Doubs. Elle est offerte dès 60 € d'achat, et le retrait à Damprichard ou au Russey est toujours gratuit." },
       { q: "Expédiez-vous hors de France ?", a: "La boutique en ligne expédie en France métropolitaine uniquement pour le moment." },
     ],
     relatedProducts: ["super-lemon-haze-hydro-usa", "huile-full-spectrum-20"],
     relatedGuides: ["cbd-haut-doubs-distributeurs-24h", "cbd-legal-france-2026"],
-    keywords: ["livraison cbd", "cbd livraison discrète", "cbd colis neutre", "cbd chronopost", "cbd livraison rapide france", "commander cbd en ligne"],
+    keywords: ["livraison cbd", "livraison cbd 24h", "cbd livraison discrète", "cbd colis neutre", "cbd chronopost", "cbd livraison rapide france", "commander cbd en ligne"],
+  },
+  {
+    slug: "distributeur-automatique-cbd",
+    title: "Distributeur automatique de CBD : fonctionnement et loi",
+    description:
+      "Comment fonctionne un distributeur automatique de CBD, où en trouver, qui vérifie l'âge du client et où en est la loi fin 2026 : le point d'un exploitant.",
+    category: "Distributeurs",
+    publishedAt: "2026-12-17",
+    readingMinutes: 7,
+    image: { src: "/images/distributeurs/cabine.jpg", alt: "Un distributeur automatique de CBD CBDoux, installé dans une ancienne cabine téléphonique" },
+    intro:
+      "Ouverts jour et nuit, sans vendeur sur place, les distributeurs automatiques de CBD se multiplient en France. Comment se passe un achat, qui vérifie l'âge du client, que dit la loi ? Nous exploitons deux machines dans le Doubs : voici comment elles fonctionnent, et où en sont les textes.",
+    sections: [
+      {
+        heading: "Un distributeur de CBD, c'est quoi ?",
+        blocks: [
+          p("C'est un automate, comme ceux qui vendent des boissons ou des en-cas, qui délivre des produits au CBD : fleurs, résines, huiles ou produits de vape, dans des sachets ou des boîtes scellés. Il fonctionne sans vendeur sur place et accepte le plus souvent la carte bancaire."),
+          p("Son intérêt tient en deux mots : l'horaire et la discrétion. Une machine sert à 23 h, le dimanche ou un jour férié, quand les boutiques sont fermées."),
+          p("Les produits, eux, obéissent aux mêmes règles qu'en boutique, à commencer par un taux de THC inférieur à 0,3 %."),
+        ],
+      },
+      {
+        heading: "Comment se passe un achat",
+        blocks: [
+          p("Tout dépend de la machine. Sur un automate ordinaire, on choisit, on paie, le produit tombe. Sur les distributeurs CBDoux, une étape précède le paiement : la validation de la vente par un membre de l'équipe."),
+          ol([
+            "Vous vous présentez devant la caméra connectée : la machine nous prévient, à toute heure.",
+            "Un membre de l'équipe vous répond par le haut-parleur intégré, vérifie que vous êtes majeur (une pièce d'identité peut vous être demandée) et répond à vos questions.",
+            "Il vous communique le code qui déverrouille l'achat. Sans ce code, aucune vente n'est possible.",
+            "Vous choisissez votre produit, payez par carte bancaire, sans contact ou avec code, et récupérez votre sachet.",
+          ]),
+        ],
+      },
+      {
+        heading: "Qui vérifie l'âge du client ?",
+        blocks: [
+          p("C'est la question que posent les élus, les parents et les préfets, et elle est légitime : un automate ordinaire ne sait pas à qui il vend, et une affichette « interdit aux mineurs » n'empêche rien."),
+          p("Plusieurs réponses existent : lecteur de pièce d'identité, local dont l'accès est contrôlé, ou validation à distance par une personne. Nous avons choisi la dernière. Chaque vente de nos machines est déverrouillée par un membre de l'équipe, qui voit le client par caméra et lui parle. De jour comme de nuit, la machine reste verrouillée tant que la majorité n'est pas vérifiée."),
+        ],
+      },
+      {
+        heading: "Est-ce légal ? Où en est la loi fin 2026",
+        blocks: [
+          p("À la date de cet article, mi-décembre 2026, aucun texte national n'encadre spécifiquement la vente de CBD en distributeur automatique, à notre connaissance. Les produits vendus doivent respecter la réglementation générale du CBD : variétés autorisées, THC inférieur à 0,3 %, aucune denrée alimentaire au CBD depuis mai 2026, aucune promesse de santé."),
+          p("Des règles locales existent déjà. Dans le Pas-de-Calais, après l'installation d'une machine à Bruay-la-Buissière, le préfet a pris en 2026 un arrêté qui interdit ces distributeurs à moins de 500 mètres des lieux accueillant des mineurs ; le tribunal administratif a refusé de le suspendre."),
+          p("Deux propositions de loi veulent fixer une règle nationale :"),
+          ul([
+            "À l'Assemblée nationale, [la proposition n° 3152](https://www.assemblee-nationale.fr/dyn/17/dossiers/DLR5L17N54882), déposée le 15 septembre 2026 : elle inscrirait dans la loi l'interdiction de vendre ou d'offrir des produits au CBD aux mineurs, avec une amende, et interdirait d'installer un distributeur à moins de 500 mètres des écoles, des équipements sportifs et des lieux d'accueil de mineurs. Les machines déjà en place auraient six mois pour s'y conformer.",
+            "Au Sénat, [la proposition n° 21](https://www.senat.fr/leg/ppl26-021.html), déposée le 8 octobre 2026 : la vente par distributeur resterait permise, à condition que la machine vérifie réellement la majorité de l'acheteur avant toute délivrance.",
+          ]),
+          p("Aucune des deux n'a été examinée ni votée à ce jour : elles n'ont pas d'effet pour l'instant. Nous mettrons cette page à jour si l'une d'elles avance."),
+          p("De notre côté, nous n'avons pas attendu : la vérification de la majorité avant chaque vente, le principe que le texte du Sénat veut rendre obligatoire, est déjà en place sur nos deux machines."),
+        ],
+      },
+      {
+        heading: "Où trouver un distributeur de CBD ?",
+        blocks: [
+          p("Il n'existe pas d'annuaire officiel. Le plus simple est de chercher « distributeur CBD » sur une application de cartes, autour de vous : les machines déclarées par leur exploitant y apparaissent avec leur adresse et leurs horaires."),
+          p(`Dans le Doubs, CBDoux exploite deux distributeurs ouverts 24 h/24 : à Charquemont, à la Station Lavage Central, rue de la Vierge, et au Russey, ${RUSSEY}. [Adresses, photos et itinéraires](/distributeurs).`),
+        ],
+      },
+      {
+        heading: "Reconnaître un distributeur sérieux",
+        blocks: [
+          ul([
+            "L'exploitant est identifié sur la machine : nom, numéro de téléphone, site.",
+            "L'âge est réellement vérifié avant la vente, pas seulement rappelé sur une affiche.",
+            "Les analyses de laboratoire des produits sont consultables, avec un taux de THC inférieur à 0,3 %.",
+            "Les produits sont conservés correctement : derrière une vitre, une fleur exposée au soleil ou au gel perd vite ses qualités. Nos machines sont maintenues à 20 °C et chaque sachet contient un régulateur d'humidité.",
+            "Une assistance répond en cas de problème de paiement ou de produit non délivré.",
+          ]),
+        ],
+      },
+      {
+        heading: "Vous avez un emplacement ?",
+        blocks: [
+          p("Station de lavage, garage, commerce, terrain privé : CBDoux recherche en permanence de nouveaux emplacements pour ses distributeurs, auprès des professionnels comme des particuliers, contre un loyer négociable. [Proposer un emplacement](/emplacement-distributeur)."),
+        ],
+      },
+    ],
+    faq: [
+      { q: "Un distributeur automatique de CBD est-il légal en France ?", a: "À la mi-décembre 2026, aucun texte national ne l'interdit, à notre connaissance, et les produits vendus doivent respecter la réglementation du CBD (THC inférieur à 0,3 %). Des arrêtés locaux peuvent restreindre leur implantation, et deux propositions de loi déposées à l'automne 2026 veulent les encadrer : elles ne sont pas votées." },
+      { q: "Un mineur peut-il acheter dans un distributeur de CBD ?", a: "Sur une machine sans contrôle, rien ne l'en empêche techniquement : c'est ce que les textes en discussion veulent corriger. Sur les distributeurs CBDoux, non : la machine reste verrouillée tant qu'un membre de l'équipe n'a pas vérifié la majorité du client par caméra." },
+      { q: "Les distributeurs de CBD sont-ils ouverts le dimanche et la nuit ?", a: "Oui, c'est leur raison d'être. Les nôtres fonctionnent 24 h/24 et 7 jours sur 7, dimanches et jours fériés compris." },
+      { q: "Quels moyens de paiement accepte un distributeur de CBD ?", a: "Le plus souvent la carte bancaire. Nos machines acceptent la carte, sans contact ou avec code ; elles ne prennent pas les espèces." },
+      { q: "J'ai payé et le produit n'est pas tombé : que faire ?", a: `Appelez-nous ou écrivez-nous sur WhatsApp au ${site.phoneDisplay}. Après vérification à la caméra, nous vous remboursons : le remboursement apparaît sur votre compte sous deux à trois heures, parfois jusqu'à trois jours selon les banques.` },
+    ],
+    relatedProducts: ["super-lemon-haze-hydro-usa", "3x-filtre", "amnesia-haze-hydro"],
+    relatedGuides: ["cbd-haut-doubs-distributeurs-24h", "cbd-legal-france-2026", "lire-analyse-laboratoire-coa"],
+    keywords: ["distributeur cbd", "distributeur automatique cbd", "distributeur cbd légal", "distributeur cbd 24h/24", "distributeur cbd ouvert dimanche", "où trouver un distributeur de cbd"],
   },
   {
     slug: "cbd-haut-doubs-distributeurs-24h",
     title: "CBD dans le Haut-Doubs : distributeurs 24h/24 et retrait",
+    updatedAt: "2026-12-17",
     description:
       "Charquemont, Le Russey, Damprichard, Maîche, Morteau : où trouver du CBD dans le Haut-Doubs ? Distributeurs 24 h/24, retrait gratuit et livraison locale CBDoux.",
     category: "Haut-Doubs",
@@ -725,8 +1149,8 @@ export const guides: Guide[] = [
       {
         heading: "Une cabine téléphonique devenue distributeur",
         blocks: [
-          p("Notre premier distributeur automatique est installé à Charquemont, à la Station Lavage Central (rue de la Vierge), dans une ancienne cabine téléphonique entièrement rénovée. Un objet du quotidien transformé en point d'accès discret, ouvert 24 h/24 et 7 j/7, avec paiement par carte bancaire."),
-          p("Un second distributeur est installé au Russey, à l'Hôtel du Commerce (15 place Dominique Parrenin), en face de la mairie. Même principe : accès simple, discret, à toute heure."),
+          p("Notre premier distributeur automatique a ouvert à Charquemont, à la Station Lavage Central (rue de la Vierge), dans une ancienne cabine téléphonique entièrement rénovée : un objet du quotidien transformé en point d'accès discret, ouvert 24 h/24 et 7 j/7, avec paiement par carte bancaire. Un second a suivi au Russey, dans un chalet en bois."),
+          p(`En décembre 2026, les deux abris ont échangé leurs places. À Charquemont, le distributeur est désormais installé dans le chalet, toujours à la Station Lavage Central. Au Russey, il est installé dans la cabine téléphonique et il a changé d'adresse : il se trouve ${RUSSEY}. Même principe aux deux endroits : accès simple, discret, à toute heure.`),
           p("Sur les deux machines, chaque vente est validée en direct : vous vous présentez devant la caméra connectée, un membre de l'équipe vous répond par son haut-parleur intégré, vérifie votre majorité et vous communique le code d'achat. De jour comme de nuit."),
         ],
       },
@@ -744,13 +1168,13 @@ export const guides: Guide[] = [
         heading: "Retrait gratuit et livraison locale",
         blocks: [
           p("Vous préférez commander en ligne et récupérer votre commande en main propre ? Choisissez le retrait gratuit à Damprichard ou au Russey : nous convenons d'un rendez-vous par WhatsApp, généralement dès le lendemain. Vous pouvez régler par lien de paiement sécurisé ou sur place (espèces ou carte)."),
-          p("Nous livrons aussi à domicile par nos soins dans un rayon de 30 km autour du Russey et 10 km autour de Damprichard (10 €, offert dès 100 €) : Maîche, Charquemont, Frambouhans, Les Fontenelles, Bonnétage, Villers-le-Lac, Morteau, Orchamps-Vennes…"),
+          p("Nous livrons aussi à domicile par nos soins en quelques heures, dans un rayon de 30 km autour du Russey et 10 km autour de Damprichard (5,99 €, offert dès 60 €) : Maîche, Charquemont, Frambouhans, Les Fontenelles, Bonnétage, Villers-le-Lac, Morteau, Orchamps-Vennes…"),
         ],
       },
       {
         heading: "Et au-delà : Pontarlier, Besançon, toute la France",
         blocks: [
-          p("Pour Pontarlier, Besançon, Montbéliard, Belfort et partout ailleurs en France métropolitaine, nous expédions en Lettre suivie, Colissimo 48 h (offert dès 60 €) ou Chronopost Express 24 h, dans un colis neutre. Le Haut-Doubs reste notre maison, mais la boutique en ligne est ouverte à tous les adultes de France."),
+          p("Pour Pontarlier, Besançon, Montbéliard, Belfort et partout ailleurs en France métropolitaine, nous expédions en Chronopost, livré en 24 h pour 5,99 € (offert dès 60 €), dans un colis neutre. Le Haut-Doubs reste notre maison, mais la boutique en ligne est ouverte à tous les adultes de France."),
         ],
       },
       {
@@ -763,10 +1187,10 @@ export const guides: Guide[] = [
     faq: [
       { q: "Les distributeurs acceptent-ils les espèces ?", a: "Non, uniquement la carte bancaire (sans contact ou code), 24 h/24." },
       { q: "Comment retirer une commande à Damprichard ?", a: "Choisissez « Retrait gratuit » lors de la commande ; nous vous contactons sur WhatsApp pour fixer un rendez-vous, généralement dès le lendemain." },
-      { q: "Livrez-vous à Morteau ou Maîche ?", a: "Oui, Morteau, Maîche, Villers-le-Lac et les communes alentour sont dans notre zone de livraison à domicile (10 €, offerte dès 100 €)." },
+      { q: "Livrez-vous à Morteau ou Maîche ?", a: "Oui, Morteau, Maîche, Villers-le-Lac et les communes alentour sont dans notre zone de livraison à domicile (5,99 €, offerte dès 60 €)." },
     ],
     relatedProducts: ["super-lemon-haze-hydro-usa", "3x-filtre", "amnesia-haze-hydro"],
-    relatedGuides: ["livraison-cbd-discrete-france", "conserver-fleurs-resines-cbd"],
+    relatedGuides: ["distributeur-automatique-cbd", "livraison-cbd-discrete-france", "conserver-fleurs-resines-cbd"],
     keywords: ["cbd haut-doubs", "cbd charquemont", "cbd le russey", "cbd damprichard", "cbd maîche", "distributeur cbd 24h", "cbd morteau"],
   },
 ];
@@ -776,3 +1200,24 @@ export function getGuide(slug: string): Guide | undefined {
 }
 
 export const guideCategories = Array.from(new Set(guides.map((g) => g.category)));
+
+/** Famille d'un produit, pour lui associer les guides qui l'expliquent (petites têtes, résines, fleurs enrobées). */
+function familyOf(p: Product): GuideFamily | undefined {
+  if (p.objet) return undefined;
+  if (p.onOrder === "rocks") return "rocks";
+  if (p.onOrder === "small-buds" || /small-buds|trim|pops/.test(p.slug)) return "small-buds";
+  if (p.category === "resines") return "resines";
+  return undefined;
+}
+
+/**
+ * Guides proposés sur une fiche produit : d'abord ceux dont il est le sujet (premier produit cité), puis ceux qui
+ * le citent, puis ceux de sa famille. Les références sur commande, qu'aucun guide ne cite, ont ainsi les leurs.
+ */
+export function guidesForProduct(p: Product, max = 3): Guide[] {
+  const citing = guides.filter((g) => g.relatedProducts.includes(p.slug));
+  const about = citing.filter((g) => g.relatedProducts[0] === p.slug);
+  const family = familyOf(p);
+  const byFamily = family ? guides.filter((g) => g.families?.includes(family)) : [];
+  return Array.from(new Set([...about, ...byFamily, ...citing])).slice(0, max);
+}

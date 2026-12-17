@@ -93,7 +93,7 @@ export default function BoutiquePage() {
           <div>
             <h2 className="t-h3">Livraison rapide et discrète partout en France</h2>
             <p className="mt-5 text-foreground/85">
-              Commande avant 13 h, colis expédié le jour même en Lettre suivie, Colissimo 48 h (offert dès 60 €) ou Chronopost Express 24 h. Emballage neutre, sachets hermétiques inodores, suivi en temps réel. Dans le Haut-Doubs, retrait gratuit à Damprichard et au Russey ou livraison à domicile par nos soins.
+              Commande avant 13 h, colis expédié le jour même en Chronopost et livré le lendemain, pour 5,99 € (offert dès 60 €). Emballage neutre, sachets hermétiques inodores, suivi en temps réel. Dans le Haut-Doubs, retrait gratuit à Damprichard et au Russey ou livraison à domicile par nos soins.
             </p>
             <p className="mt-4 text-foreground/85">
               Une question avant de commander ? Notre équipe répond sur WhatsApp 7 j/7 pour vous orienter vers la force et la variété qui vous conviennent.

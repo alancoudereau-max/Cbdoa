@@ -56,9 +56,11 @@ export default function ContactPage() {
             <a href={site.facebook} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm">
               Facebook
             </a>
-            <a href={site.googleMaps} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm">
-              Google Maps
-            </a>
+            {site.googleMaps && (
+              <a href={site.googleMaps} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm">
+                Google Maps
+              </a>
+            )}
           </div>
           <p className="t-fine mt-7">Pour un conseil avant achat, précisez votre expérience du CBD : nous vous orienterons vers la force adaptée.</p>
         </div>

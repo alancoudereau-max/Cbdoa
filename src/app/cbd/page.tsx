@@ -9,7 +9,7 @@ import { fr } from "@/lib/utils";
 
 export const metadata: Metadata = buildMetadata({
   title: "CBD près de chez vous : Haut-Doubs, Doubs, France",
-  description: "Où trouver CBDoux : distributeurs 24 h/24 à Charquemont et au Russey, retrait à Damprichard, livraison locale et expédition 24/48 h partout en France.",
+  description: "Où trouver CBDoux : distributeurs 24 h/24 à Charquemont et au Russey, retrait à Damprichard, livraison locale et Chronopost 24 h partout en France.",
   path: "/cbd",
   keywords: ["cbd doubs", "cbd haut-doubs", "cbd près de chez moi", "acheter cbd franche-comté"],
 });
@@ -18,7 +18,7 @@ const modeLabel: Record<string, string> = {
   distributeur: "distributeur 24 h/24",
   retrait: "retrait gratuit",
   "livraison-locale": "livraison à domicile",
-  expedition: "expédition 24/48 h",
+  expedition: "livraison en 24 h",
 };
 
 // Communes qui ont leur propre distributeur ; ailleurs, le plus proche est « à proximité ».
@@ -34,14 +34,14 @@ export default function CbdIndexPage() {
             Du CBD premium, <em>près de chez vous</em>
           </>
         }
-        lead="Distributeurs ouverts jour et nuit, retrait gratuit, livraison à domicile dans le Haut-Doubs et expédition partout en France en 24/48 h."
+        lead="Distributeurs ouverts jour et nuit, retrait gratuit, livraison à domicile dans le Haut-Doubs et Chronopost en 24 h partout en France."
       />
       <section className="wrap grid gap-12 pb-24 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
             <HautDoubsMap />
             <p className="t-fine mt-4 measure">
-              Livraison à domicile par nos soins dans un rayon de 30 km autour du Russey et de 10 km autour de Damprichard, côté français. Au-delà, expédition en 24/48 h.
+              Livraison à domicile par nos soins dans un rayon de 30 km autour du Russey et de 10 km autour de Damprichard, côté français. Au-delà, Chronopost en 24 h.
             </p>
           </div>
         </div>

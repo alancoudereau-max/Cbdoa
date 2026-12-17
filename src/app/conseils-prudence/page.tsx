@@ -9,7 +9,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Conseils & prudence CBD : dosage et précautions",
   description:
-    "Bien utiliser nos produits CBD : forces Classique à Maxi, dosage progressif, délais d'action, conduite, contre-indications, conservation. Guide PDF à télécharger.",
+    "Bien utiliser nos produits CBD : forces Classique à Maxi, dosage progressif, délais d'action, conduite, contre-indications, conservation. Guide en PDF.",
   path: "/conseils-prudence",
   keywords: ["conseils cbd", "dosage cbd", "précautions cbd", "cbd effets secondaires", "cbd contre-indications"],
 });

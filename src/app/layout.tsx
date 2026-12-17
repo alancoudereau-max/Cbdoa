@@ -54,7 +54,7 @@ const hankenItalic = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "CBDoux — CBD premium du Haut-Doubs, livraison France 24/48 h",
+    default: "CBDoux — CBD premium du Haut-Doubs, livraison France en 24 h",
     template: "%s | CBDoux",
   },
   description: site.shortDescription,

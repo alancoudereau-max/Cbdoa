@@ -83,7 +83,7 @@ export function CartPage() {
                   </div>
                   <div className="flex items-baseline justify-between gap-4">
                     <dt className="text-foreground/75">Livraison</dt>
-                    <dd className="text-right">{remaining === 0 ? "Colissimo offert" : "calculée à l'étape suivante"}</dd>
+                    <dd className="text-right">{remaining === 0 ? "Offerte" : "calculée à l'étape suivante"}</dd>
                   </div>
                 </dl>
                 {cart.quotes.map((q) => {
@@ -100,7 +100,7 @@ export function CartPage() {
                 {hasOnOrder && <p className="mt-4 text-[0.875rem] leading-snug text-foreground/85">{fr(`Votre panier contient un article sur commande : l'ensemble est expédié en une fois, sous ${ON_ORDER_DELAY} environ.`)}</p>}
                 {remaining > 0 && (
                   <p className="mt-4 text-[0.875rem] text-foreground/80">
-                    Plus que <strong className="t-num">{formatEUR(remaining)}</strong> pour le port Colissimo offert.
+                    Plus que <strong className="t-num">{formatEUR(remaining)}</strong> pour la livraison offerte.
                   </p>
                 )}
               </div>

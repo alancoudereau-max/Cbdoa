@@ -46,7 +46,7 @@ const initial: FormState = {
 export function CheckoutForm() {
   const { lines, hydrated, promoCode, setPromoCode } = useCart();
   const [form, setForm] = useState<FormState>(initial);
-  const [shippingMethod, setShippingMethod] = useState<ShippingMethodId>("colissimo");
+  const [shippingMethod, setShippingMethod] = useState<ShippingMethodId>("chronopost");
   const [promoInput, setPromoInput] = useState(promoCode ?? "");
   const [promoError, setPromoError] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});

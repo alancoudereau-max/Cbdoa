@@ -3,7 +3,7 @@
  * Tous les montants sont en centimes d'euro (prix payé par le client). Modifiez ce fichier pour changer les tarifs.
  */
 
-export type ShippingMethodId = "lettre-suivie" | "colissimo" | "chronopost" | "livraison-locale" | "retrait";
+export type ShippingMethodId = "chronopost" | "livraison-locale" | "retrait";
 
 export type ShippingMethod = {
   id: ShippingMethodId;
@@ -25,46 +25,28 @@ export type ShippingMethod = {
   trackingUrl?: (n: string) => string;
 };
 
-/** Seuil national de port offert (Colissimo) */
+/**
+ * Un seul tarif de port, partout (décision de l'exploitant, confirmée le 17/12/2026) : 5,99 €, que la commande
+ * parte en Chronopost ou qu'elle soit livrée par nos soins dans le Haut-Doubs. Il est offert dès 60 € d'achat.
+ * La Lettre suivie et le Colissimo, proposés jusqu'alors à d'autres tarifs, ne le sont plus.
+ */
+export const SHIPPING_PRICE_CENTS = 599; // 5,99 €
+/** Seuil de port offert, le même pour Chronopost et pour la livraison à domicile */
 export const FREE_SHIPPING_FROM_CENTS = 6000; // 60 €
-/** Seuil local de livraison à domicile offerte */
-export const LOCAL_FREE_FROM_CENTS = 10000; // 100 €
+/** Seuil de la livraison à domicile offerte : aligné sur le seuil national depuis le 17/12/2026 */
+export const LOCAL_FREE_FROM_CENTS = FREE_SHIPPING_FROM_CENTS;
 
 /** Poids d'emballage ajouté à chaque commande (sachet, enveloppe matelassée…) */
 export const PACKAGING_GRAMS = 25;
 
 export const shippingMethods: ShippingMethod[] = [
   {
-    id: "lettre-suivie",
-    name: "Lettre suivie La Poste",
-    description: "Idéal pour les petites quantités (≤ 50 g). Dans votre boîte aux lettres, avec numéro de suivi.",
-    delay: "2 à 4 jours ouvrés",
-    priceCents: 390,
-    freeFromCents: FREE_SHIPPING_FROM_CENTS,
-    maxGrams: 50,
-    requiresAddress: true,
-    carrier: "La Poste",
-    trackingUrl: (n) => `https://www.laposte.fr/outils/suivre-vos-envois?code=${encodeURIComponent(n)}`,
-  },
-  {
-    id: "colissimo",
-    name: "Colissimo domicile",
-    description: "Livraison suivie à domicile, emballage neutre et hermétique. Offert dès 60 € d'achat.",
-    delay: "48 h ouvrées",
-    priceCents: 590,
-    freeFromCents: FREE_SHIPPING_FROM_CENTS,
-    maxGrams: null,
-    requiresAddress: true,
-    carrier: "Colissimo",
-    trackingUrl: (n) => `https://www.laposte.fr/outils/suivre-vos-envois?code=${encodeURIComponent(n)}`,
-  },
-  {
     id: "chronopost",
-    name: "Chronopost Express",
-    description: "Commandez avant 13 h, livré le lendemain (jours ouvrés). Remise contre signature.",
+    name: "Chronopost 24 h",
+    description: "Partout en France métropolitaine. Commande avant 13 h, colis parti le jour même et livré le lendemain (jours ouvrés), contre signature. Emballage neutre et hermétique. Offert dès 60 € d'achat.",
     delay: "24 h",
-    priceCents: 1290,
-    freeFromCents: null,
+    priceCents: SHIPPING_PRICE_CENTS,
+    freeFromCents: FREE_SHIPPING_FROM_CENTS,
     maxGrams: null,
     requiresAddress: true,
     carrier: "Chronopost",
@@ -72,10 +54,10 @@ export const shippingMethods: ShippingMethod[] = [
   },
   {
     id: "livraison-locale",
-    name: "Livraison à domicile (zone locale)",
-    description: "Par nos soins, dans un rayon de 30 km autour du Russey et 10 km autour de Damprichard. Offerte dès 100 €.",
-    delay: "24 à 48 h, créneau convenu par WhatsApp",
-    priceCents: 1000,
+    name: "Livraison à domicile (Haut-Doubs)",
+    description: "Par nos soins, sur un créneau convenu par WhatsApp, dans un rayon de 30 km autour du Russey et 10 km autour de Damprichard. Remise en main propre à un adulte. Offerte dès 60 € d'achat.",
+    delay: "Quelques heures",
+    priceCents: SHIPPING_PRICE_CENTS,
     freeFromCents: LOCAL_FREE_FROM_CENTS,
     maxGrams: null,
     requiresAddress: true,

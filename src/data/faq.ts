@@ -7,11 +7,11 @@ export const homeFaq: FaqItem[] = [
   },
   {
     q: "Livrez-vous partout en France ?",
-    a: "Oui, nous expédions dans toute la France métropolitaine : Lettre suivie, Colissimo 48 h (offert dès 60 € d'achat) ou Chronopost Express 24 h. Les commandes passées avant 13 h partent le jour même (jours ouvrés). Dans le Haut-Doubs, nous livrons aussi à domicile et proposons le retrait gratuit à Damprichard et au Russey.",
+    a: "Oui, dans toute la France métropolitaine, en Chronopost 24 h : 5,99 €, offert dès 60 € d'achat. Les commandes passées avant 13 h partent le jour même (jours ouvrés) et arrivent le lendemain. Dans le Haut-Doubs, nous livrons aussi à domicile en quelques heures, au même tarif, et proposons le retrait gratuit à Damprichard et au Russey.",
   },
   {
     q: "L'emballage est-il discret ?",
-    a: "Totalement. Vos produits voyagent dans des sachets hermétiques inodores, glissés dans un colis ou une enveloppe neutre, sans aucune mention de CBD ni de CBDoux à l'extérieur. Le libellé bancaire est lui aussi neutre.",
+    a: "Totalement. Vos produits voyagent dans des sachets hermétiques inodores, glissés dans un colis neutre, sans aucune mention de CBD ni de CBDoux à l'extérieur. Le libellé bancaire est lui aussi neutre.",
   },
   {
     q: "Comment payer ma commande ?",
@@ -39,14 +39,14 @@ export const homeFaq: FaqItem[] = [
   },
   {
     q: "Avez-vous une offre de bienvenue ?",
-    a: "Oui : 10 € offerts sur votre première commande dès 100 € d'achat avec le code BIENVENUE10, à saisir dans le panier. Le port Colissimo est offert dès 60 € pour tout le monde.",
+    a: "Oui : 10 € offerts sur votre première commande dès 100 € d'achat avec le code BIENVENUE10, à saisir dans le panier. La livraison est offerte dès 60 € d'achat pour tout le monde.",
   },
 ];
 
 export const shippingFaq: FaqItem[] = [
   {
     q: "Quels sont les délais de livraison ?",
-    a: "Commande avant 13 h (jours ouvrés) = expédition le jour même. Lettre suivie : 2 à 4 jours ouvrés. Colissimo : 48 h ouvrées. Chronopost Express : livraison le lendemain avant 13 h pour la plupart des adresses en France métropolitaine. Livraison locale par nos soins : 24 à 48 h sur un créneau convenu par WhatsApp.",
+    a: "Commande avant 13 h (jours ouvrés) = expédition le jour même. Chronopost livre le lendemain, pour la plupart des adresses en France métropolitaine. Dans le Haut-Doubs, la livraison par nos soins se fait en quelques heures, sur un créneau convenu par WhatsApp. Les produits de la section Sur commande arrivent sous 1 semaine environ.",
   },
   {
     q: "Comment suivre mon colis ?",
@@ -54,7 +54,7 @@ export const shippingFaq: FaqItem[] = [
   },
   {
     q: "Mon colis est-il discret et sécurisé ?",
-    a: "Oui. Sachets hermétiques inodores, colis ou enveloppe neutre sans mention du contenu, remise contre signature pour Chronopost. Le libellé qui apparaît sur votre relevé bancaire est neutre.",
+    a: "Oui. Sachets hermétiques inodores, colis neutre sans mention du contenu, remis contre signature par Chronopost. Le libellé qui apparaît sur votre relevé bancaire est neutre.",
   },
   {
     q: "Livrez-vous en Belgique, en Suisse ou dans les DOM-TOM ?",

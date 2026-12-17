@@ -75,7 +75,7 @@ export function SiteHeader({ counts = {} }: { counts?: Record<string, number> })
       <div className="band text-[0.8125rem] leading-none">
         <div className="wrap flex h-9 items-center justify-between gap-6">
           <Link href="/livraison" className="truncate text-foreground/80 hover:text-foreground transition-colors">
-            Port offert dès 60 €, expédition en 24/48 h
+            Livraison en 24 h, offerte dès 60 €
           </Link>
           <Link href="/distributeurs" className="hidden md:inline-flex shrink-0 items-center gap-2.5 text-foreground/80 hover:text-foreground transition-colors">
             <span className="live-dot" aria-hidden /> Distributeurs ouverts 24 h/24 à Charquemont et au Russey

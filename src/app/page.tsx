@@ -17,17 +17,18 @@ import { LiveTime } from "@/components/motion/ParisTime";
 import { WatchDial } from "@/components/home/WatchDial";
 import { GoldDust } from "@/components/motion/GoldDust";
 import { HautDoubsMap } from "@/components/content/HautDoubsMap";
+import { MachinePostcard } from "@/components/content/MachinePostcard";
 import { RechercheEmplacements } from "@/components/content/RechercheEmplacements";
 import { ForceGauge, type ForceOption } from "@/components/home/ForceGauge";
 import { Rosette } from "@/components/brand/Logo";
 import { itemListJsonLd, buildMetadata } from "@/lib/seo";
 import { getAvailabilityMap } from "@/lib/stock";
-import { shippingMethods, LOCAL_FREE_FROM_CENTS } from "@/lib/shipping";
+import { shippingMethods, FREE_SHIPPING_FROM_CENTS } from "@/lib/shipping";
 import { formatEUR, fr } from "@/lib/utils";
 
 export const metadata: Metadata = buildMetadata({
-  title: "CBDoux — CBD premium du Haut-Doubs, livraison France 24/48 h",
-  description: "Fleurs, résines, huiles cutanées et vape CBD testés en laboratoire (THC < 0,3 %). Livraison France 24/48 h offerte dès 60 €, distributeurs 24 h/24 dans le Doubs.",
+  title: "CBDoux — CBD premium du Haut-Doubs, livraison France en 24 h",
+  description: "Fleurs, résines, huiles cutanées et vape CBD analysés en laboratoire (THC < 0,3 %). Livraison en 24 h, offerte dès 60 €. Distributeurs 24 h/24 dans le Doubs.",
   path: "/",
   keywords: ["cbd", "boutique cbd en ligne", "fleur cbd", "résine cbd", "cbd haut-doubs", "cbd livraison france", "cbd doubs"],
 });
@@ -85,15 +86,14 @@ const tileLayout = ["col-span-2 aspect-[5/4] lg:row-span-2 lg:aspect-auto lg:min
 const journey = [
   { when: "Avant 13 h", what: "Vous commandez" },
   { when: "Le jour même", what: "Votre colis part" },
-  { when: "Le lendemain", what: "Chronopost 24 h" },
-  { when: "Sous 48 h", what: "Colissimo, offert dès 60 €" },
+  { when: "Le lendemain", what: "Chronopost vous livre, partout en France" },
 ];
 
 const localDelivery = shippingMethods.find((m) => m.id === "livraison-locale")!;
 const nearby = [
   { t: "Distributeurs 24 h/24", d: "À Charquemont et au Russey, jour et nuit, paiement par carte." },
   { t: "Retrait gratuit", d: "À Damprichard ou au Russey, sur rendez-vous convenu par WhatsApp." },
-  { t: "Livraison à domicile", d: `30 km autour du Russey, 10 km autour de Damprichard : ${formatEUR(localDelivery.priceCents)}, offerte dès ${formatEUR(LOCAL_FREE_FROM_CENTS)}.` },
+  { t: "Livraison à domicile", d: `En quelques heures, 30 km autour du Russey et 10 km autour de Damprichard : ${formatEUR(localDelivery.priceCents)}, offerte dès ${formatEUR(FREE_SHIPPING_FROM_CENTS)}.` },
 ];
 
 const orderSteps = [
@@ -145,7 +145,7 @@ export default function HomePage() {
             </em>
           </h1>
           <p className="t-lead seq-in measure relative z-10 order-4 lg:order-none lg:col-span-7 lg:row-start-2 lg:mt-9" style={i(3)}>
-            Fleurs, résines, huiles et vape analysés en laboratoire. Expédiés en 24/48&nbsp;h partout en France, ou servis jour et nuit par nos distributeurs du Haut-Doubs.
+            Fleurs, résines, huiles et vape analysés en laboratoire. Livrés en 24&nbsp;h partout en France, ou servis jour et nuit par nos distributeurs du Haut-Doubs.
           </p>
           <div className="seq-in relative z-10 order-2 flex gap-2.5 sm:gap-3 lg:order-none lg:col-span-7 lg:row-start-3 lg:mt-9" style={i(4)}>
             <Link href="/boutique" className="btn btn-primary btn-shine max-sm:flex-1 max-sm:px-3 max-sm:text-[0.9063rem]">
@@ -363,24 +363,9 @@ export default function HomePage() {
           </div>
 
           <div className="relative lg:col-span-5 lg:col-start-8 lg:pt-4">
-            <figure data-reveal="left" className="paper postcard relative z-[2] w-[47%] max-w-[15.5rem]" style={{ "--tilt": "-2.6deg", "--drift": "30px" } as CSSProperties}>
-              <div className="overflow-hidden">
-                <Image src={charquemont.image} alt={charquemont.imageAlt} width={charquemont.imageSize[0]} height={charquemont.imageSize[1]} sizes="250px" className="block h-auto w-full" />
-              </div>
-              <figcaption>
-                <span className="t-note text-[1.125rem] leading-tight">Charquemont</span>
-                <span className="text-[0.75rem] text-foreground/70">La cabine</span>
-              </figcaption>
-            </figure>
-            <figure data-reveal="right" className="paper postcard relative z-[1] -mt-[24%] ml-auto w-[80%] max-w-[27rem]" style={{ "--tilt": "1.5deg", "--drift": "8px" } as CSSProperties}>
-              <div className="overflow-hidden">
-                <Image src={russey.image} alt={russey.imageAlt} width={russey.imageSize[0]} height={russey.imageSize[1]} sizes="(max-width: 1024px) 80vw, 430px" className="block h-auto w-full" />
-              </div>
-              <figcaption>
-                <span className="t-note text-[1.1875rem] leading-tight">Le Russey</span>
-                <span className="text-[0.8125rem] text-foreground/70">Le chalet, face à la mairie</span>
-              </figcaption>
-            </figure>
+            {/* La cabine (photo haute) dans la petite carte, le chalet dans la grande : chacune porte sa commune d'aujourd'hui. */}
+            <MachinePostcard machine={russey} reveal="left" className="relative z-[2] w-[47%] max-w-[15.5rem]" style={{ "--tilt": "-2.6deg", "--drift": "30px" } as CSSProperties} sizes="250px" cityClassName="text-[1.125rem]" nicknameClassName="text-[0.75rem]" />
+            <MachinePostcard machine={charquemont} reveal="right" className="relative z-[1] -mt-[24%] ml-auto w-[80%] max-w-[27rem]" style={{ "--tilt": "1.5deg", "--drift": "8px" } as CSSProperties} sizes="(max-width: 1024px) 80vw, 430px" />
           </div>
         </div>
       </section>
@@ -396,7 +381,7 @@ export default function HomePage() {
               <span className="inline-block">Commandé avant 13&nbsp;h,</span> <em>parti le jour même.</em>
             </h2>
             <div className="lg:col-span-4 lg:col-start-9 lg:self-end">
-              <p className="t-lead">Sachets hermétiques inodores, colis neutre, numéro de suivi. Le port Colissimo est offert dès 60&nbsp;€ d'achat.</p>
+              <p className="t-lead">Sachets hermétiques inodores, colis neutre, numéro de suivi. Chronopost 24&nbsp;h à 5,99&nbsp;€, offert dès 60&nbsp;€ d'achat.</p>
               <Link href="/livraison" className="link mt-5 inline-block">
                 Délais et tarifs
               </Link>
@@ -404,7 +389,7 @@ export default function HomePage() {
           </div>
 
           {/* Le trajet du colis, sur une règle de temps */}
-          <ol data-reveal="up" className="relative mt-14 grid gap-y-8 sm:mt-20 sm:grid-cols-4 sm:gap-x-6">
+          <ol data-reveal="up" className="relative mt-14 grid gap-y-8 sm:mt-20 sm:grid-cols-3 sm:gap-x-6">
             <svg aria-hidden className="pointer-events-none absolute left-[0.4rem] top-0 h-full w-px sm:left-0 sm:top-[0.4rem] sm:h-px sm:w-full" preserveAspectRatio="none">
               <line x1="0" y1="0" x2="100%" y2="100%" stroke="#d7b565" strokeWidth="2" className="draws" style={{ strokeDasharray: 2000, "--len": 2000 } as CSSProperties} />
             </svg>
@@ -474,7 +459,7 @@ export default function HomePage() {
               </div>
               <div className="min-h-[21rem] space-y-2.5 px-3.5 py-5" aria-label="Exemple d'échange lors d'une commande">
                 <p className="bubble me" style={i(0)}>
-                  Bonjour, voici ma commande <strong>CBD-261116-K7Q2</strong> : 10 g de Super Lemon Haze, 1 g de Piatella. En Colissimo.
+                  Bonjour, voici ma commande <strong>CBD-261116-K7Q2</strong> : 10 g de Super Lemon Haze, 1 g de Piatella. En Chronopost.
                 </p>
                 <p className="bubble them" style={i(1)}>
                   Bonjour ! Tout est disponible. Voici votre facture et votre lien de paiement sécurisé.

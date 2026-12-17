@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { cities, getCity, inCity } from "@/data/cities";
@@ -9,6 +8,7 @@ import { locations, site } from "@/data/site";
 import { ProductCard } from "@/components/product/ProductCard";
 import { PageHero } from "@/components/ui/PageHero";
 import { HautDoubsMap } from "@/components/content/HautDoubsMap";
+import { MachinePostcard } from "@/components/content/MachinePostcard";
 import { Faq } from "@/components/ui/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { LiveTime } from "@/components/motion/ParisTime";
@@ -32,8 +32,8 @@ export async function generateMetadata({ params }: { params: Promise<{ ville: st
 const modeCards = {
   distributeur: { title: "Distributeur ouvert 24 h/24", text: "Servez-vous à toute heure, paiement par carte, produits conservés à 20 °C.", href: "/distributeurs", cta: "Voir les distributeurs" },
   retrait: { title: "Retrait gratuit", text: "Commandez en ligne, retirez sur rendez-vous. Paiement par lien sécurisé ou sur place.", href: "/livraison", cta: "Comment ça marche" },
-  "livraison-locale": { title: "Livraison à domicile", text: "Par nos soins, sous 24 à 48 h, remise en main propre. 10 €, offerte dès 100 €.", href: "/livraison", cta: "Zone et tarifs" },
-  expedition: { title: "Expédition en 24/48 h", text: "Colissimo 48 h offert dès 60 €, Chronopost le lendemain, colis neutre.", href: "/livraison", cta: "Délais et tarifs" },
+  "livraison-locale": { title: "Livraison à domicile", text: "Par nos soins, en quelques heures, remise en main propre. 5,99 €, offerte dès 60 €.", href: "/livraison", cta: "Zone et tarifs" },
+  expedition: { title: "Livraison en 24 h", text: "Chronopost : commandé avant 13 h, livré le lendemain. 5,99 €, offert dès 60 €, colis neutre.", href: "/livraison", cta: "Délais et tarifs" },
 } as const;
 
 export default async function CityPage({ params }: { params: Promise<{ ville: string }> }) {
@@ -87,15 +87,7 @@ export default async function CityPage({ params }: { params: Promise<{ ville: st
         <section className="nuit section mt-16 sm:mt-20">
           <div className="wrap grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
             <div className="lg:col-span-5">
-              <figure data-reveal="left" className="paper postcard mx-auto w-[80%] max-w-[23rem]" style={{ "--tilt": "-1.6deg", "--drift": "12px" } as CSSProperties}>
-                <div className="overflow-hidden">
-                  <Image src={machine.image} alt={machine.imageAlt} width={machine.imageSize[0]} height={machine.imageSize[1]} sizes="(max-width: 1024px) 80vw, 370px" className="block h-auto w-full" />
-                </div>
-                <figcaption>
-                  <span className="t-note text-[1.1875rem] leading-tight">{machine.city}</span>
-                  <span className="text-[0.8125rem] text-foreground/70">{machine.id === "charquemont" ? "La cabine" : "Le chalet"}</span>
-                </figcaption>
-              </figure>
+              <MachinePostcard machine={machine} reveal="left" className="mx-auto w-[80%] max-w-[23rem]" style={{ "--tilt": "-1.6deg", "--drift": "12px" } as CSSProperties} sizes="(max-width: 1024px) 80vw, 370px" note />
             </div>
             <div className="lg:col-span-6 lg:col-start-7">
               <p className="flex items-center gap-3 text-[0.9688rem]">
@@ -116,6 +108,7 @@ export default async function CityPage({ params }: { params: Promise<{ ville: st
                       {machine.postalCode} {machine.city}
                     </address>,
                   ],
+                  ...(machine.landmark ? [["Repère", fr(machine.landmark)]] : []),
                   ["Horaires", fr(`Ouvert ${machine.hours.replace(" — ", ", ")}`)],
                   ["Vente", "Validée en direct par caméra connectée"],
                   ["Paiement", machine.payment],

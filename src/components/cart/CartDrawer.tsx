@@ -132,7 +132,7 @@ export function CartDrawer({ suggestions = [], catalog }: { suggestions?: CartSu
                     Plus que <strong className="t-num">{formatEUR(remaining)}</strong> pour le port offert.
                   </>
                 ) : (
-                  <strong>Port Colissimo offert.</strong>
+                  <strong>Livraison offerte.</strong>
                 )}
               </p>
               <div className="jauge mt-3" data-full={remaining === 0} role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label="Progression vers le port offert">

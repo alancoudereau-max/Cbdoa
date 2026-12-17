@@ -51,6 +51,9 @@ Aucune variable n'est obligatoire. L'adresse publique du site (URLs canoniques, 
 | Vidéo d'un produit | `public/videos/<produit>.mp4` (480 px de large, sans son ni métadonnées) + champ `video` du produit |
 | Codes promo | `src/data/promos.ts` |
 | Tarifs et modes de livraison, seuil port offert, codes postaux zone locale | `src/lib/shipping.ts` |
+| Distributeurs : adresse, repère, coordonnées, photo et sa mention (« prise avant le déménagement ») | `vendingMachines` dans `src/data/site.ts` ; carte postale `src/components/content/MachinePostcard.tsx` |
+| Page « Proposer un emplacement » | `src/app/emplacement-distributeur/page.tsx` (n'y écrire que ce que l'exploitant a dit) |
+| Guides proposés sur une fiche produit | `guidesForProduct` et le champ `families` des guides, `src/data/guides.ts` |
 | Coordonnées, société, mentions légales (SIRET…), points de retrait, navigation | `src/data/site.ts` |
 | Appel « Nous recherchons des emplacements » (accueil et page distributeurs) : texte, conditions, message WhatsApp | `src/components/content/RechercheEmplacements.tsx` |
 | FAQ (accueil, livraison, catégories) | `src/data/faq.ts`, `src/data/category-faq.ts` |
@@ -60,6 +63,14 @@ Aucune variable n'est obligatoire. L'adresse publique du site (URLs canoniques, 
 | Suggestions du panier pour atteindre le port offert | `src/lib/suggestions.ts` (un gramme en Classique, fleurs et résines) |
 | Analyses laboratoire (COA) | `src/data/coa.ts` + `public/images/coa/` |
 | Textes légaux (CGV, confidentialité…) | `src/data/legal.ts` |
+
+## Livraison, distributeurs et guides (lot du 17/12/2026)
+
+- **Livraison** : un seul tarif, 5,99 €, offert dès 60 € (`SHIPPING_PRICE_CENTS`, `FREE_SHIPPING_FROM_CENTS`). Chronopost 24 h pour la France, livraison par nos soins dans le Haut-Doubs, retrait gratuit. Les pages de ville reprennent ces formules par deux constantes en tête de `src/data/cities.ts`.
+- **Distributeurs** : en décembre 2026, celui du Russey a déménagé (près du 87 avenue du Maréchal de Lattre de Tassigny) et les deux abris ont été échangés : la cabine est au Russey, le chalet à Charquemont. Les photos datent d'avant ; `photoNote` le dit sous chacune, là où le lieu compte. À l'arrivée de nouvelles photos : remplacer `image`, `imageSize`, `imageAlt` et vider `photoNote`.
+- **Liens dans les guides** : dans un paragraphe ou une puce, `[texte](/chemin)` devient un lien vers une page du site et `[texte](https://…)` un lien vers une source (rendu par `src/components/content/Blocks.tsx`). Pas dans les introductions ni dans les questions fréquentes, qui partent telles quelles dans les données pour Google.
+- **Descriptions pour Google** : `fitDescription` (src/lib/seo.ts) choisit, parmi plusieurs rédactions, la plus complète qui tient en 160 caractères. Aucune description ne doit finir par « … » : `python3 -I qa/seo_extract.py .next/server/app json` permet de le vérifier.
+- **Communes secondaires de la carte** (`SECONDAIRES` dans `scripts/build-carte.py`) : elles ont leur page locale mais ne sont dessinées que sur celle-ci.
 
 ## Direction artistique
 

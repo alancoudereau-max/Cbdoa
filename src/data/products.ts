@@ -109,7 +109,7 @@ export const categories: Record<
     title: "Fleurs CBD indoor & hydroponie",
     h1: "Fleurs CBD premium",
     description:
-      "Fleurs de CBD indoor, hydroponie et greenhouse : Super Lemon Haze, Amnesia, Orangello, Snow White… THC < 0,3 %, analyses labo, livraison France 24/48 h.",
+      "Fleurs de CBD indoor, hydroponie et greenhouse : Super Lemon Haze, Amnesia, Orangello, Snow White… THC < 0,3 %, analyses labo, livraison France en 24 h.",
     intro: [
       "Nos fleurs de chanvre CBD sont choisies pour la densité de leurs têtes, leur taux de trichomes et la netteté de leurs arômes. Culture indoor, hydroponie ou greenhouse : chaque variété est goûtée et validée avant d'être proposée, et chaque lot est accompagné d'une analyse de laboratoire (THC < 0,3 %).",
       "Choisissez votre force : Classique (la fleur au naturel), Force 2 et Force 3 (enrichies en cannabinoïdes) ou Maxi (l'enrichissement le plus élevé de la gamme, réservée aux adultes habitués). Vendues au gramme et par 10 g (jusqu'à 25 g en force Maxi, à prix dégressif), nos fleurs sont expédiées sous 24 h ouvrées en emballage neutre et hermétique.",
@@ -123,7 +123,7 @@ export const categories: Record<
     title: "Résine CBD : hash, Piatella, Beldia",
     h1: "Résines CBD",
     description:
-      "Résines de CBD : hash triple filtré, Olivette Gold, Jaune Mousseux, Beldia et Piatella en force Maxi. THC < 0,3 %, analyses labo, livraison discrète 24/48 h.",
+      "Résines de CBD : hash triple filtré, Olivette Gold, Jaune Mousseux, Beldia et Piatella en force Maxi. THC < 0,3 %, analyses labo, livraison discrète en 24 h.",
     intro: [
       "Une résine de CBD, c'est la concentration des trichomes de la plante. Notre sélection va du hash triple filtré (99 % de trichomes, sans déchet végétal) aux résines traditionnelles pressées, en passant par des textures plus grasses et friables comme l'Olivette Gold, ou blondes et aérées comme le Jaune Mousseux.",
       "Toutes nos résines affichent un THC inférieur à 0,3 % et sont proposées en plusieurs forces. Les références Jaune Mousseux, Beldia et Piatella sont exclusivement en force Maxi et réservées aux adultes habitués : commencez toujours par une très petite quantité.",

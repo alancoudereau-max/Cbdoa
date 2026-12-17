@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const g = getGuide(slug);
   if (!g) return {};
-  return buildMetadata({ title: g.title, description: g.description, path: `/guides/${g.slug}`, type: "article", publishedTime: g.publishedAt, keywords: g.keywords });
+  return buildMetadata({ title: g.title, description: g.description, path: `/guides/${g.slug}`, type: "article", publishedTime: g.publishedAt, modifiedTime: g.updatedAt, keywords: g.keywords });
 }
 
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -36,7 +36,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
   return (
     <article>
-      <JsonLd data={articleJsonLd({ title: g.title, description: g.description, path: `/guides/${g.slug}`, publishedAt: g.publishedAt })} />
+      <JsonLd data={articleJsonLd({ title: g.title, description: g.description, path: `/guides/${g.slug}`, publishedAt: g.publishedAt, updatedAt: g.updatedAt })} />
 
       <PageHero
         crumbs={[
@@ -48,7 +48,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         lead={fr(g.intro)}
       >
         <p className="t-fine">
-          {g.category}. Publié le {formatDateFR(g.publishedAt)}, {g.readingMinutes} min de lecture, par l'équipe CBDoux.
+          {g.category}. Publié le {formatDateFR(g.publishedAt)}{g.updatedAt ? `, mis à jour le ${formatDateFR(g.updatedAt)}` : ""}, {g.readingMinutes} min de lecture, par l'équipe CBDoux.
         </p>
       </PageHero>
 

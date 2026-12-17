@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { site, company, locations, vendingSupervision, SITE_URL } from "@/data/site";
 import { categories, type Product, minPriceCents, maxPriceCents, startingPriceLabel, thcLabel } from "@/data/products";
 import { absoluteUrl } from "@/lib/utils";
+import { FREE_SHIPPING_FROM_CENTS, SHIPPING_PRICE_CENTS } from "@/lib/shipping";
 
 const BRAND_SUFFIX = ` | ${site.name}`;
 /** Longueurs au-delà desquelles Google tronque le plus souvent l'affichage. */
@@ -16,6 +17,12 @@ export function clip(text: string, max: number): string {
   const lastSpace = cut.lastIndexOf(" ");
   const base = lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut;
   return `${base.replace(/[\s,;:·—–-]+$/, "")}…`;
+}
+
+/** Parmi plusieurs rédactions, de la plus complète à la plus courte, la première qui tient dans la description. */
+export function fitDescription(candidates: string[]): string {
+  const clean = candidates.map((c) => c.replace(/\s+/g, " ").trim());
+  return clean.find((c) => c.length <= DESCRIPTION_MAX) ?? clean[clean.length - 1];
 }
 
 /**
@@ -150,6 +157,7 @@ export function storeJsonLd() {
     priceRange: "€€",
     currenciesAccepted: "EUR",
     paymentAccepted: "Carte bancaire (lien de paiement), Virement, Espèces (retrait)",
+    sameAs: [site.facebook, site.googleMaps].filter(Boolean),
     parentOrganization: { "@id": `${SITE_URL}/#organization` },
     areaServed: { "@type": "Country", name: "France" },
     hasOfferCatalog: {
@@ -172,14 +180,15 @@ export function vendingMachineJsonLd(m: (typeof locations.vendingMachines)[numbe
     "@id": `${SITE_URL}/distributeurs#${m.id}`,
     name: `Distributeur CBDoux 24/7 — ${m.city}`,
     description: `${m.place}${m.street ? `, ${m.street}` : ""}. ${m.details} ${vendingSupervision.short}`,
-    image: absoluteUrl(m.image),
+    ...(m.image ? { image: absoluteUrl(m.image) } : {}),
     url: absoluteUrl("/distributeurs"),
     telephone: site.phoneE164,
     priceRange: "€€",
     paymentAccepted: m.payment,
     address: {
       "@type": "PostalAddress",
-      streetAddress: m.street ?? m.place,
+      // « Près du 87 avenue… » : l'adresse la plus proche, sans la préposition. Sans rue connue, pas d'adresse inventée.
+      ...(m.street ? { streetAddress: m.street.replace(/^Près du /, "") } : {}),
       postalCode: m.postalCode,
       addressLocality: m.city,
       addressRegion: "Doubs",
@@ -191,6 +200,7 @@ export function vendingMachineJsonLd(m: (typeof locations.vendingMachines)[numbe
       opens: "00:00",
       closes: "23:59",
     },
+    ...(m.geo ? { geo: { "@type": "GeoCoordinates", latitude: m.geo[0], longitude: m.geo[1] } } : {}),
     ...(m.mapsUrl ? { hasMap: m.mapsUrl } : {}),
     parentOrganization: { "@id": `${SITE_URL}/#organization` },
   };
@@ -241,7 +251,8 @@ export function productJsonLd(p: Product, opts: { available: boolean }) {
     image: [absoluteUrl(p.image)],
     url,
     sku: p.variants[0]?.sku,
-    brand: { "@type": "Brand", name: site.name },
+    // Cosmétiques et accessoires : la marque du fabricant (Trycome, RAW…), pas la nôtre.
+    brand: { "@type": "Brand", name: p.objet && p.origin ? p.origin.split(" · ")[0] : site.name },
     category: p.objet ? (p.objet === "accessoire" ? "Accessoires sur commande" : "Cosmétiques au CBD sur commande") : p.onOrder ? `${cat.name} sur commande` : cat.name,
     additionalProperty: [
       ...(p.objet ? [] : [{ "@type": "PropertyValue", name: "THC", value: thcLabel(p).replace(/^THC\s+/, "") }]),
@@ -284,11 +295,11 @@ export function productJsonLd(p: Product, opts: { available: boolean }) {
         shippingDetails: {
           "@type": "OfferShippingDetails",
           shippingDestination: { "@type": "DefinedRegion", addressCountry: "FR" },
-          shippingRate: { "@type": "MonetaryAmount", value: "5.90", currency: "EUR" },
+          shippingRate: { "@type": "MonetaryAmount", value: v.priceCents >= FREE_SHIPPING_FROM_CENTS ? "0.00" : (SHIPPING_PRICE_CENTS / 100).toFixed(2), currency: "EUR" },
           deliveryTime: {
             "@type": "ShippingDeliveryTime",
             handlingTime: { "@type": "QuantitativeValue", ...handling, unitCode: "DAY" },
-            transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 3, unitCode: "DAY" },
+            transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 2, unitCode: "DAY" },
           },
         },
       })),

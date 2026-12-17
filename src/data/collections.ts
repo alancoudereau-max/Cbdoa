@@ -7,7 +7,7 @@
 import { visibleProducts, formatPrice, lowestPerGram, lowestPerGramCents, type Product } from "@/data/products";
 import type { GuideBlock } from "@/data/guides";
 import { promos } from "@/data/promos";
-import { FREE_SHIPPING_FROM_CENTS, LOCAL_FREE_FROM_CENTS } from "@/lib/shipping";
+import { FREE_SHIPPING_FROM_CENTS } from "@/lib/shipping";
 
 export type CollectionSlug = "cbd-puissant" | "cbd-pas-cher";
 
@@ -58,7 +58,7 @@ function strongCollection(): Collection {
     name: "CBD puissant",
     title: "CBD puissant : fleurs et résines Force 3 & Maxi",
     description:
-      "Notre sélection de CBD puissant : fleurs enrichies Force 3, Small Buds et résines Force Maxi (Beldia, Piatella). THC < 0,3 %, analyses labo, livraison 24/48 h.",
+      "Notre sélection de CBD puissant : fleurs enrichies Force 3, Small Buds et résines Force Maxi (Beldia, Piatella). THC < 0,3 %, analyses labo, livraison en 24 h.",
     kicker: "Forces 3 & Maxi · THC < 0,3 %",
     h1: "CBD puissant",
     h1Italic: "nos références les plus concentrées.",
@@ -151,13 +151,12 @@ function cheapCollection(): Collection {
   const lotTen = lot ? tenGramVariant(lot) : undefined;
   const promo = promos[0];
   const freeShipping = formatPrice(FREE_SHIPPING_FROM_CENTS);
-  const localFree = formatPrice(LOCAL_FREE_FROM_CENTS);
 
   return {
     slug: "cbd-pas-cher",
     name: "CBD pas cher",
     title: `CBD pas cher : fleurs et résines dès ${minLabel}/g`,
-    description: `CBD pas cher et analysé : fleurs et résines dès ${minLabel}/g, trim en lot, prix dégressifs dès 10 g, port offert dès ${freeShipping}. THC < 0,3 %, livraison 24/48 h.`,
+    description: `CBD pas cher et analysé : fleurs et résines dès ${minLabel}/g, trim en lot, prix dégressifs dès 10 g, port offert dès ${freeShipping}. THC < 0,3 %, livraison en 24 h.`,
     kicker: `Dès ${minLabel}/g · analyses labo`,
     h1: "CBD pas cher",
     h1Italic: "sans rogner sur la qualité.",
@@ -176,8 +175,8 @@ function cheapCollection(): Collection {
               ? `Achetez par 10 g : le prix au gramme baisse (${example.name.replace(/\s+[—–-]\s+/g, " ")} : ${formatPrice(perGramPrice(example) ?? 0)} le gramme, ${formatPrice(exampleTen.priceCents)} les 10 g).`
               : "Achetez par 10 g : le prix au gramme baisse.",
             "Sur une même variété, choisissez la force Classique : c'est la moins chère, et la plus adaptée pour la découvrir.",
-            `Regroupez vos achats : le port Colissimo est offert dès ${freeShipping}.`,
-            `Dans le Haut-Doubs, retirez gratuitement votre commande à Damprichard ou au Russey (livraison à domicile offerte dès ${localFree}).`,
+            `Regroupez vos achats : la livraison Chronopost 24 h est offerte dès ${freeShipping}.`,
+            `Dans le Haut-Doubs, retirez gratuitement votre commande à Damprichard ou au Russey.`,
             ...(promo ? [`Première commande : le code ${promo.code} offre ${formatPrice(promo.value)} dès ${formatPrice(promo.minSubtotalCents)} d'achat.`] : []),
           ]),
         ],
@@ -199,7 +198,7 @@ function cheapCollection(): Collection {
       },
       { q: "Pourquoi le prix baisse-t-il par 10 g ?", a: "Un seul sachet, une seule préparation : nous répercutons cette économie sur le prix au gramme. En force Maxi, le prix est dégressif : il baisse encore à partir de 25 g d'une même référence." },
       { q: "Un CBD pas cher est-il de moins bonne qualité ?", a: "Pas chez nous : les références d'entrée de gamme sont des fleurs et des résines analysées, simplement moins rares ou vendues en plus grande quantité. Les analyses sont consultables avant l'achat." },
-      { q: "À partir de quel montant la livraison est-elle gratuite ?", a: `Dès ${freeShipping} d'achat en Colissimo. La livraison locale à domicile est offerte dès ${localFree}, et le retrait à Damprichard ou au Russey est toujours gratuit.` },
+      { q: "À partir de quel montant la livraison est-elle gratuite ?", a: `Dès ${freeShipping} d'achat, en Chronopost 24 h comme en livraison à domicile dans le Haut-Doubs. En dessous, le port est de 5,99 €. Le retrait à Damprichard ou au Russey est toujours gratuit.` },
     ],
     relatedGuides: ["comment-choisir-fleur-cbd", "fleur-ou-resine-cbd", "livraison-cbd-discrete-france"],
     keywords: ["cbd pas cher", "fleur cbd pas cher", "résine cbd pas cher", "cbd petit prix", "cbd prix au gramme"],

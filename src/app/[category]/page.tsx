@@ -38,7 +38,12 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const products = getProductsByCategory(cat.key);
   const availability = getAvailabilityMap();
   const faq = categoryFaq[cat.key];
-  const related = guides.filter((g) => g.relatedProducts.some((slug) => products.some((p) => p.slug === slug))).slice(0, 3);
+  // Guides du rayon : ceux qui citent le plus de ses produits d'abord (à égalité, l'ordre de la liste des guides).
+  const inCategory = (g: (typeof guides)[number]) => g.relatedProducts.filter((slug) => products.some((p) => p.slug === slug)).length;
+  const related = guides
+    .filter((g) => inCategory(g) > 0)
+    .sort((a, b) => inCategory(b) - inCategory(a))
+    .slice(0, 3);
   const others = categoryOrder.filter((c) => c !== cat.key);
 
   return (

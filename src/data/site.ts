@@ -14,7 +14,7 @@ export const site = {
   name: "CBDoux",
   tagline: "La douceur du Haut-Doubs",
   shortDescription:
-    "Boutique CBD premium du Haut-Doubs : fleurs, résines, huiles cutanées et vape. Expédition discrète partout en France en 24/48 h, retrait à Damprichard & Le Russey, distributeurs 24/7.",
+    "Boutique CBD premium du Haut-Doubs : fleurs, résines, huiles cutanées et vape. Livraison discrète partout en France en 24 h, retrait à Damprichard & Le Russey, distributeurs 24/7.",
   url: SITE_URL,
   locale: "fr_FR",
   lang: "fr",
@@ -23,7 +23,8 @@ export const site = {
   phoneE164: "+33767982563",
   whatsapp: "https://wa.me/33767982563",
   facebook: "https://www.facebook.com/profile.php?id=61576530651113",
-  googleMaps: "https://share.google/beGYu4oykwVRiF67i",
+  /** Lien de partage de la fiche Google. Vide depuis le 17/12/2026 : la fiche du Russey a disparu (ancien lien : https://share.google/beGYu4oykwVRiF67i). */
+  googleMaps: "" as string,
   logo: "/images/brand/cbdoux-bandeau.png",
   ogImage: "/images/og/og-default.jpg",
   foundingYear: 2026,
@@ -88,24 +89,41 @@ export const locations = {
       description: "Retrait gratuit sur rendez-vous, confirmé par WhatsApp après votre commande.",
     },
   ],
+  /**
+   * Les deux distributeurs. En décembre 2026 (confirmé par l'exploitant le 17/12/2026) :
+   *  - le distributeur du Russey a quitté l'Hôtel du Commerce (face à la mairie) pour l'entrée du village côté Morteau ;
+   *  - les deux abris ont été échangés : l'ancienne cabine téléphonique est maintenant au Russey, le chalet en bois
+   *    à Charquemont.
+   * Les photos datent d'avant ces changements : chacune montre l'abri, pas son emplacement actuel, et le dit
+   * (`photoNote`). L'exploitant enverra de nouvelles photos une fois l'habillage des machines terminé : remplacer
+   * alors `image`, `imageSize`, `imageAlt` et retirer `photoNote`.
+   */
   vendingMachines: [
     {
       id: "charquemont",
       city: "Charquemont",
       postalCode: "25140",
       place: "Station Lavage Central",
+      /** Le lieu, en une proposition à glisser dans une phrase : « notre distributeur est installé … ». */
+      placeInSentence: "à la Station Lavage Central, rue de la Vierge",
+      /** Ce qui aide à trouver la machine une fois sur place. */
+      landmark: undefined as string | undefined,
+      /** L'abri de la machine, sous sa photo. */
+      nickname: "Le chalet",
       details:
-        "Ancienne cabine téléphonique entièrement rénovée et transformée en distributeur, à la station de lavage. Produits conservés à 20 °C en sachets de conservation biphase.",
+        "Distributeur installé à la station de lavage, à l'abri dans son chalet en bois. Accès simple et discret à toute heure. Produits conservés à 20 °C en sachets de conservation biphase.",
       hours: "24 h/24 — 7 j/7",
       payment: "Carte bancaire",
-      /** Photo réelle de la machine (fournie par l'exploitant le 16/11/2026) */
-      image: "/images/distributeurs/charquemont-cabine.jpg",
-      imageSize: [1100, 1499] as [number, number],
-      imageAlt: "Distributeur automatique de CBD CBDoux à Charquemont : cabine vitrée, caméra et affichage « vente interdite aux mineurs »",
-      secondImage: undefined as { src: string; size: [number, number]; alt: string } | undefined,
+      /** Photo réelle du chalet (fournie par l'exploitant le 16/11/2026), recadrée sur l'abri : elle a été prise au Russey. */
+      image: "/images/distributeurs/chalet.jpg" as string | undefined,
+      imageSize: [730, 832] as [number, number],
+      imageAlt: "Distributeur automatique de CBD CBDoux dans son chalet en bois, avec sa caméra connectée",
+      photoNote: "Photo prise au Russey, avant le déménagement du chalet à Charquemont." as string | undefined,
       /** Rue communiquée par l'exploitant (le numéro reste à préciser). */
       street: "Rue de la Vierge" as string | undefined,
-      /** Recherche Google Maps sur le lieu (pas encore de fiche Google propre à ce distributeur). */
+      /** Position exacte de la machine (latitude, longitude), quand l'exploitant l'a relevée. */
+      geo: undefined as [number, number] | undefined,
+      /** Recherche Google Maps sur le lieu (pas de fiche Google propre à ce distributeur). */
       mapsUrl: "https://www.google.com/maps/search/?api=1&query=Station+de+lavage+rue+de+la+Vierge+25140+Charquemont" as string | undefined,
       /** Lien « laisser un avis Google » : à renseigner quand la fiche Google de ce distributeur existera. */
       reviewUrl: undefined as string | undefined,
@@ -114,26 +132,37 @@ export const locations = {
       id: "le-russey",
       city: "Le Russey",
       postalCode: "25210",
-      place: "Hôtel du Commerce, en face de la mairie",
+      /**
+       * Le nouvel emplacement, tel que l'exploitant l'a décrit le 17/12/2026 : « à côté des distributeurs de tacos,
+       * kebab et de boissons ; après le Super U si on part du centre ; à l'entrée du village si on arrive côté
+       * Morteau », puis l'adresse relevée sur place : « à proximité de 87 Av. du Maréchal de Lattre de Tassigny,
+       * 25210 Le Russey », coordonnées 47,1548497, 6,7202281.
+       */
+      place: "Entrée du village côté Morteau, après le Super U",
+      placeInSentence: "avenue du Maréchal de Lattre de Tassigny, à l'entrée du village côté Morteau : après le Super U quand on vient du centre, à côté des distributeurs de tacos, de kebabs et de boissons",
+      landmark: "À côté des distributeurs de tacos, de kebabs et de boissons" as string | undefined,
+      nickname: "La cabine",
       details:
-        "Distributeur installé au cœur du village, à l'abri dans son chalet en bois. Accès simple et discret à toute heure. Produits conservés à 20 °C en sachets de conservation biphase.",
+        "Le distributeur du Russey a changé de place en décembre 2026. Installé dans une ancienne cabine téléphonique rénovée, il se trouve désormais avenue du Maréchal de Lattre de Tassigny, à l'entrée du village côté Morteau : après le Super U quand on vient du centre, à côté des distributeurs de tacos, de kebabs et de boissons. Produits conservés à 20 °C en sachets de conservation biphase.",
       hours: "24 h/24 — 7 j/7",
       payment: "Carte bancaire",
-      /** Photos réelles du chalet (fournies par l'exploitant le 16/11/2026) */
-      image: "/images/distributeurs/le-russey-chalet.jpg",
-      imageSize: [1100, 1178] as [number, number],
-      imageAlt: "Distributeur automatique de CBD CBDoux au Russey : chalet en bois devant l'Hôtel du Commerce",
-      secondImage: {
-        src: "/images/distributeurs/le-russey-rue.jpg",
-        size: [1100, 1221] as [number, number],
-        alt: "Le chalet du distributeur CBDoux du Russey, sous l'enseigne de l'Hôtel du Commerce, face à la mairie",
-      } as { src: string; size: [number, number]; alt: string } | undefined,
-      /** Adresse de la fiche Google « PREMIUM CBD DISTRIBUTEUR LE-RUSSEY CBDoux ». */
-      street: "15 place Dominique Parrenin" as string | undefined,
-      /** Fiche Google du distributeur (itinéraire, avis). */
-      mapsUrl: "https://www.google.com/maps?cid=4117224708896034599" as string | undefined,
-      /** Lien direct « laisser un avis » sur la fiche Google. */
-      reviewUrl: "https://search.google.com/local/writereview?placeid=ChIJV5x9unzxjUcRJ481Cg9SIzk" as string | undefined,
+      /** Photo réelle de la cabine (fournie par l'exploitant le 16/11/2026) : elle a été prise à Charquemont. */
+      image: "/images/distributeurs/cabine.jpg" as string | undefined,
+      imageSize: [1100, 1499] as [number, number],
+      imageAlt: "Distributeur automatique de CBD CBDoux dans son ancienne cabine téléphonique : vitre, caméra connectée et affichage « vente interdite aux mineurs »",
+      photoNote: "Photo prise à Charquemont, avant le déménagement de la cabine au Russey." as string | undefined,
+      /** L'adresse la plus proche, telle que l'exploitant l'a relevée : la machine est « à proximité » du 87. */
+      street: "Près du 87 avenue du Maréchal de Lattre de Tassigny" as string | undefined,
+      /** Position exacte de la machine (latitude, longitude), relevée par l'exploitant le 17/12/2026. */
+      geo: [47.1548497, 6.7202281] as [number, number] | undefined,
+      /** L'itinéraire mène au point exact. */
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=47.1548497%2C6.7202281" as string | undefined,
+      /**
+       * La fiche Google de ce distributeur (cid 4117224708896034599, place ChIJV5x9unzxjUcRJ481Cg9SIzk) n'existe plus
+       * depuis le déménagement (constaté le 17/12/2026). Remettre ici le lien « laisser un avis » quand une fiche
+       * sera de nouveau publiée : https://search.google.com/local/writereview?placeid=…
+       */
+      reviewUrl: undefined as string | undefined,
     },
   ],
 } as const;
@@ -184,6 +213,7 @@ export const footerNav = {
   infos: [
     { href: "/livraison", label: "Livraison & retrait" },
     { href: "/distributeurs", label: "Distributeurs 24/7" },
+    { href: "/emplacement-distributeur", label: "Proposer un emplacement" },
     { href: "/analyses-laboratoires", label: "Analyses laboratoires" },
     { href: "/conseils-prudence", label: "Conseils & prudence" },
     { href: "/faq", label: "Questions fréquentes" },

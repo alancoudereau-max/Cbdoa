@@ -13,7 +13,9 @@ type Ville = { nom: string; slug: string; x: number; y: number; role: string; co
  * de ville d'un coup, ce serait du poids pour rien sur un téléphone.
  */
 export function HautDoubsMap({ className, focus }: { className?: string; /** Commune mise en avant (page d'une ville) */ focus?: string }) {
-  const villes = carte.villes as Ville[];
+  // Une commune secondaire (Valdahon, Baume-les-Dames…) n'est dessinée que sur sa propre page.
+  const extra = (carte.villesSecondaires as Ville[]).find((v) => v.slug === focus);
+  const villes = extra ? [...(carte.villes as Ville[]), extra] : (carte.villes as Ville[]);
   const [zoneRussey, zoneDamprichard] = carte.zones;
   const ici = (slug: string) => (slug === focus ? " carte-ici" : "");
   return (

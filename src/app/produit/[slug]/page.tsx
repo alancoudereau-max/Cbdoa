@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct, visibleProducts, allVisibleProducts, visibleOnOrderProducts, categories, forceLabels, formatPrice, maxForce, thcLabel } from "@/data/products";
 import { site } from "@/data/site";
-import { guides } from "@/data/guides";
+import { guidesForProduct } from "@/data/guides";
 import { coas } from "@/data/coa";
 import { AddToCart } from "@/components/product/AddToCart";
 import { ProductCard } from "@/components/product/ProductCard";
@@ -15,7 +15,7 @@ import { labelImage, photoSize } from "@/lib/etiquettes";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Faq } from "@/components/ui/Faq";
 import { JsonLd } from "@/components/JsonLd";
-import { buildMetadata, productJsonLd, productSeoTitle } from "@/lib/seo";
+import { buildMetadata, productJsonLd, productSeoTitle, fitDescription } from "@/lib/seo";
 import { getAvailabilityMap } from "@/lib/stock";
 import { bulkRuleText, bulkTiersFor, gramsLabel, onOrderRates, quoteFromGrams, quoteMessage, ON_ORDER_DELAY, ON_ORDER_MIN_GRAMS, ON_ORDER_STEPS } from "@/lib/pricing";
 import { commas, fr } from "@/lib/utils";
@@ -33,11 +33,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!p) return {};
   return buildMetadata({
     title: productSeoTitle(p),
-    description: p.objet
-      ? `${p.short} ${p.objet === "cosmetique" ? "Cosmétique au CBD" : "Accessoire de marque"}, au prix public conseillé.`
-      : p.onOrder
-      ? `${p.short} ${thcLabel(p)}. Dès ${ON_ORDER_MIN_GRAMS} g, prix de gros dès ${ON_ORDER_STEPS[0]} g.`
-      : `${p.short} ${p.thcMax ? "Analyse labo." : `${thcLabel(p)}, analyse labo.`} Livraison 24/48 h, port offert dès 60 €.`,
+    // La description la plus complète qui tient en 160 caractères : une phrase coupée d'un « … » n'apprend rien.
+    description: fitDescription(
+      p.objet
+        ? [`${p.short} ${p.objet === "cosmetique" ? "Cosmétique au CBD" : "Accessoire de marque"}, au prix public conseillé.`, p.short]
+        : p.onOrder
+        ? [`${p.short} ${thcLabel(p)}. Dès ${ON_ORDER_MIN_GRAMS} g, prix de gros dès ${ON_ORDER_STEPS[0]} g.`, `${p.short} ${thcLabel(p)}. Dès ${ON_ORDER_MIN_GRAMS} g.`, `${p.short} ${thcLabel(p)}.`, p.short]
+        : [
+            `${p.short} ${p.thcMax ? "Analyse labo." : `${thcLabel(p)}, analyse labo.`} Livraison en 24 h, offerte dès 60 €.`,
+            `${p.short} ${p.thcMax ? "Analyse labo." : `${thcLabel(p)}, analyse labo.`} Livraison en 24 h.`,
+            `${p.short} ${p.thcMax ? "Analyse labo." : `${thcLabel(p)}.`} Livraison en 24 h.`,
+            `${p.short} Livraison en 24 h.`,
+            p.short,
+          ],
+    ),
     path: `/produit/${p.slug}`,
     image: `/produit/${p.slug}/opengraph-image`,
     type: "product",
@@ -58,7 +67,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const related = p.onOrder
     ? [...family.slice(at + 1), ...family.slice(0, at)].slice(0, 4)
     : visibleProducts.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 4);
-  const relatedGuides = guides.filter((g) => g.relatedProducts.includes(p.slug)).slice(0, 3);
+  const relatedGuides = guidesForProduct(p);
   const coa = coas.find((c) => c.productSlugs.includes(p.slug));
   const strongest = maxForce(p);
   // Références au tarif dégressif (force Maxi, Classique de la Purple Urkle, sur commande) : le tableau des tarifs
@@ -241,7 +250,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             )}
             <ul className="mt-6 space-y-2 text-[0.9375rem] text-foreground/85">
               {p.onOrder && <li>{fr(`Sur commande : livraison sous ${ON_ORDER_DELAY} environ, à compter de votre paiement.`)}</li>}
-              {p.onOrder ? <li>{fr("Port Colissimo offert dès 60 €.")}</li> : <li>Port Colissimo offert dès 60 €, Chronopost 24 h disponible.</li>}
+              {p.onOrder ? <li>{fr("Livraison à 5,99 €, offerte dès 60 € d'achat.")}</li> : <li>{fr("Chronopost 24 h à 5,99 €, offert dès 60 € d'achat.")}</li>}
               <li>Retrait gratuit à Damprichard et au Russey.</li>
               <li>Commande par WhatsApp, paiement par lien sécurisé (carte) ou virement.</li>
             </ul>
