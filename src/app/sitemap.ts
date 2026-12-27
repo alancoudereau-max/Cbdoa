@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/faq"), lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: url("/contact"), lastModified: now, changeFrequency: "yearly", priority: 0.4 },
     { url: url("/guides"), lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+    { url: url("/lexique-cbd"), lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: url("/cbd"), lastModified: now, changeFrequency: "monthly", priority: 0.6 },
   ];
 

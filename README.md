@@ -84,6 +84,12 @@ Aucune variable n'est obligatoire. L'adresse publique du site (URLs canoniques, 
 - **Barre d'achat sur téléphone** (`AddToCart.tsx`) : elle refait le point à l'arrêt du défilement, pour ne plus rester sur « Choisir » après un saut direct en bas de fiche.
 - **Tableaux des guides et des sélections** : sous 360 px de large, le texte et les marges se resserrent pour qu'un tableau de quatre colonnes tienne sans défiler de côté (`globals.css`).
 
+### Lexique du CBD (second lot du 28/12/2026)
+
+- Page `/lexique-cbd` : les définitions sont dans `src/data/lexique.ts` (mot, ancre, autres noms, définition, lien « pour aller plus loin »). L'ordre alphabétique et le nombre de mots du titre sont calculés : il suffit d'ajouter une entrée.
+- Une définition ne dit rien que les guides ne disent déjà (mêmes règles : aucune allégation de santé, vaporisation et usage cutané, forces « enrichies en cannabinoïdes »). Quand un guide change, relire le mot correspondant.
+- Données structurées `DefinedTermSet` ; liens vers le lexique dans le pied de page, sur `/guides` et sous « À lire aussi » de chaque guide ; entrée dans `sitemap.ts`.
+
 ## Direction artistique
 
 « Noir, or et cadran » (troisième version, 17 novembre 2026, finitions reprises le même jour) : l'ambiance noir et or voulue par Alan, avec la finition de la refonte précédente.

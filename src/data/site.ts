@@ -224,6 +224,7 @@ export const footerNav = {
   maison: [
     { href: "/a-propos", label: "À propos de CBDoux" },
     { href: "/guides", label: "Guides & actualités" },
+    { href: "/lexique-cbd", label: "Lexique du CBD" },
     { href: "/cbd", label: "CBD près de chez vous" },
     { href: "/contact", label: "Contact" },
   ],

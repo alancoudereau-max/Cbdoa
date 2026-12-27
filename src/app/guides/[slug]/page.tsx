@@ -116,6 +116,13 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                   </li>
                 ))}
               </ul>
+              <p className="t-fine mt-4">
+                Un mot vous échappe ?{" "}
+                <Link href="/lexique-cbd" className="link">
+                  Le lexique du CBD
+                </Link>{" "}
+                l'explique en deux phrases.
+              </p>
             </div>
           )}
           <div className="border-t border-foreground/15 pt-6">

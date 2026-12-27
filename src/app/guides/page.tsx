@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { guides, guideCategories } from "@/data/guides";
 import { PageHero } from "@/components/ui/PageHero";
 import { GuideRows } from "@/components/content/GuideRows";
@@ -26,7 +27,15 @@ export default function GuidesPage() {
         }
         titleClassName="max-w-[18ch]"
         lead="Des réponses claires et sourcées, sans promesse miracle : la loi, les produits, les bons gestes."
-      />
+      >
+        <p className="text-[0.9688rem] text-foreground/75">
+          Un mot vous échappe ?{" "}
+          <Link href="/lexique-cbd" className="link">
+            Le lexique du CBD
+          </Link>{" "}
+          l'explique en deux phrases.
+        </p>
+      </PageHero>
       <div>
         {guideCategories.map((cat) => {
           const items = guides.filter((g) => g.category === cat);
