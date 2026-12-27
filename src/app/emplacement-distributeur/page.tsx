@@ -144,9 +144,9 @@ export default function EmplacementPage() {
         <div className="lg:col-span-7 lg:col-start-6">
           <Faq items={faq} />
           <p className="mt-8 text-foreground/75">
-            Pour comprendre le fonctionnement d'une machine et le cadre légal, lisez notre guide{" "}
+            Pour comprendre le fonctionnement d'une machine et le cadre légal, lisez{" "}
             <Link href="/guides/distributeur-automatique-cbd" className="link">
-              Distributeur automatique de CBD : fonctionnement et loi
+              notre guide des distributeurs automatiques de CBD
             </Link>
             .
           </p>

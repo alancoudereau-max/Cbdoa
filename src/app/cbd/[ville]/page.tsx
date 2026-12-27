@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
-import { cities, getCity, inCity } from "@/data/cities";
+import { cities, getCity, guideSlugsForCity, inCity } from "@/data/cities";
+import { getGuide, type Guide } from "@/data/guides";
+import { GuideRows } from "@/components/content/GuideRows";
 import { featuredProducts } from "@/data/products";
 import { locations, site } from "@/data/site";
 import { ProductCard } from "@/components/product/ProductCard";
@@ -54,6 +56,7 @@ export default async function CityPage({ params }: { params: Promise<{ ville: st
   const availability = getAvailabilityMap();
   const machine = locations.vendingMachines.find((m) => m.id === c.slug);
   const nearby = c.nearby.map(getCity).filter((x): x is NonNullable<typeof x> => Boolean(x));
+  const pageGuides = guideSlugsForCity(c).map(getGuide).filter((g): g is Guide => Boolean(g));
 
   return (
     <div>
@@ -187,6 +190,16 @@ export default async function CityPage({ params }: { params: Promise<{ ville: st
           </div>
         </div>
       </section>
+
+      {/* Pour aller plus loin : les guides utiles dans cette commune */}
+      {pageGuides.length > 0 && (
+        <section className="wrap grid gap-10 pb-16 sm:pb-20 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-4">
+            <h2 className="t-h2">Pour aller plus loin</h2>
+          </div>
+          <GuideRows guides={pageGuides} className="lg:col-span-7 lg:col-start-6" />
+        </section>
+      )}
 
       {nearby.length > 0 && (
         <nav aria-label="Villes voisines" className="wrap flex flex-wrap items-center gap-2.5 pb-20">

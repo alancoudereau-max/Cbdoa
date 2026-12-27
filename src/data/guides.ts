@@ -64,15 +64,18 @@ const table = (headers: string[], rows: string[][]): GuideBlock => ({ type: "tab
 
 export const guides: Guide[] = [
   {
-    slug: "cbd-legal-france-2026",
-    title: "CBD légal en France en 2026 : ce que dit vraiment la loi",
+    // Adresse sans millésime depuis le 28/12/2026 (l'ancienne, /guides/cbd-legal-france-2026, y redirige : next.config.ts).
+    // Chaque fin d'année : relire les sources citées, mettre à jour le titre, la description, `updatedAt` et la section TVA.
+    slug: "cbd-legal-france",
+    title: "CBD légal en France en 2027 : ce que dit vraiment la loi",
     description:
-      "Fleurs, résines, huiles, vape : quels produits CBD sont autorisés en France en 2026 ? Seuil de THC, interdiction alimentaire, mineurs, allégations.",
+      "Fleurs, résines, huiles, vape : ce qui est autorisé en France en 2027. Seuil de THC, aliments retirés, vente aux mineurs, distributeurs, TVA des fleurs.",
     category: "Réglementation",
     publishedAt: "2026-11-08",
-    readingMinutes: 7,
+    updatedAt: "2026-12-28",
+    readingMinutes: 9,
     intro:
-      "Le CBD est légal en France, mais pas n'importe comment. Entre le seuil de THC, l'interdiction des denrées alimentaires au CBD entrée en vigueur en mai 2026 et les règles de vente aux particuliers, voici ce qu'un acheteur doit savoir avant de commander.",
+      "Le CBD est légal en France, mais pas n'importe comment. Seuil de THC, aliments au CBD retirés du marché en 2026, vente aux mineurs, distributeurs automatiques, TVA des fleurs : voici l'état du droit à la fin de décembre 2026, avec ses sources, et ce qui reste en discussion pour 2027.",
     sections: [
       {
         heading: "Le CBD n'est pas un stupéfiant",
@@ -84,23 +87,42 @@ export const guides: Guide[] = [
       {
         heading: "Fleurs et résines : autorisées depuis la décision du Conseil d'État",
         blocks: [
-          p("L'arrêté de 2021 interdisait initialement la vente des fleurs et feuilles brutes. Le Conseil d'État a annulé cette interdiction le 29 décembre 2022, estimant qu'elle était disproportionnée au regard de l'absence de nocivité démontrée du CBD. Depuis, fleurs, trims et résines de CBD peuvent être vendus librement aux adultes, sous réserve du seuil de THC."),
-          p("Concrètement, pour l'acheteur : une fleur ou une résine de CBD vendue en France doit afficher un THC inférieur à 0,3 % et provenir de variétés autorisées. Un vendeur sérieux met ses analyses de laboratoire à disposition, comme nous le faisons sur notre page dédiée."),
+          p("L'arrêté de 2021 interdisait initialement la vente des fleurs et feuilles brutes. Le Conseil d'État a annulé cette interdiction le 29 décembre 2022, estimant qu'elle était disproportionnée au regard de l'absence de nocivité démontrée du CBD. Depuis, fleurs, trims et résines de CBD peuvent être vendus, sous réserve du seuil de THC."),
+          p("Concrètement, pour l'acheteur : une fleur ou une résine de CBD vendue en France doit afficher un THC inférieur à 0,3 % et provenir de variétés autorisées. Un vendeur sérieux met ses analyses de laboratoire à disposition, comme nous le faisons sur [notre page dédiée](/analyses-laboratoires)."),
         ],
       },
       {
-        heading: "Ce qui a changé en mai 2026 : fin des aliments au CBD",
+        heading: "Aliments au CBD : retirés du marché depuis mai 2026",
         blocks: [
-          p("Depuis le 15 mai 2026, la France applique strictement la réglementation européenne sur les nouveaux aliments (« novel food ») : les denrées alimentaires contenant du CBD — huiles à avaler, gummies, tisanes à base de fleurs, chocolats — ne peuvent plus être commercialisées tant qu'aucune autorisation européenne n'a été délivrée."),
+          p("Depuis le 15 mai 2026, la France applique strictement la réglementation européenne sur les nouveaux aliments (« novel food ») : les denrées alimentaires contenant du CBD — huiles à avaler, gummies, tisanes à base de fleurs, chocolats — ne peuvent plus être commercialisées tant qu'aucune autorisation européenne n'a été délivrée. Le ministère de l'Agriculture l'a rappelé dans un [communiqué du 20 mai 2026](https://agriculture.gouv.fr/telecharger/154551)."),
+          p("Des organisations de la filière ont contesté ce plan de contrôle. En juillet 2026, le juge des référés du Conseil d'État a refusé de le suspendre ; à la fin de décembre 2026, aucune décision sur le fond n'était publiée, à notre connaissance. Le plan continue donc de s'appliquer."),
           p("Les fleurs et résines destinées à la vaporisation, les e-liquides et pods, ainsi que les cosmétiques (huiles et baumes à usage cutané) restent autorisés. C'est pourquoi nos huiles Full Spectrum sont exclusivement proposées pour un usage cutané, et nos fleurs et résines pour la vaporisation : nous ne les présentons ni pour l'infusion, ni pour la cuisine."),
+        ],
+      },
+      {
+        heading: "Vente aux mineurs : ce que dit la loi",
+        blocks: [
+          p("Pour les produits du vapotage, la règle est écrite : le code de la santé publique (article L. 3513-5) interdit d'en vendre ou d'en offrir aux moins de 18 ans, qu'ils contiennent ou non de la nicotine. Un pod au CBD est concerné."),
+          p("Pour les fleurs et les résines, aucun texte national ne pose encore cette interdiction noir sur blanc, comme le relève une [analyse d'avocat publiée par Village de la Justice](https://www.village-justice.com/articles/commercialiser-produit-base-cbd-les-pieges-juridiques-penaux-eviter,59690.html). Au printemps 2026, le Sénat l'avait votée, avec l'interdiction de la vente en distributeur automatique, dans le projet de loi dit « RIPOST ». En juillet, la commission mixte paritaire a [supprimé cet article](https://www.senat.fr/rap/l25-904/l25-904.html) : la [loi du 18 août 2026](https://www.vie-publique.fr/loi/302565-loi-ripost-ordre-public-securite-et-tranquillite-18-aout-2026) ne contient ni l'une ni l'autre."),
+          p("Deux propositions de loi veulent l'inscrire dans le code de la santé publique : [la n° 3152](https://www.assemblee-nationale.fr/dyn/17/dossiers/DLR5L17N54882), déposée à l'Assemblée nationale le 15 septembre 2026, et [la n° 21](https://www.senat.fr/leg/ppl26-021.html), déposée au Sénat le 8 octobre 2026. À la fin de décembre 2026, ni l'une ni l'autre n'a été examinée."),
+          p("Chez CBDoux, la règle n'attend pas la loi : nous ne vendons à aucun mineur. Le site impose une vérification d'âge et une déclaration de majorité à la commande ; aux distributeurs, un membre de l'équipe vérifie la majorité du client par caméra avant de déverrouiller chaque vente."),
+        ],
+      },
+      {
+        heading: "Distributeurs automatiques : pas d'interdiction, deux textes en attente",
+        blocks: [
+          p("Aucun texte national n'interdit la vente de CBD en distributeur automatique : l'interdiction votée par le Sénat en mai 2026 a été retirée de la loi « RIPOST » avant son adoption. Les deux propositions de loi citées plus haut veulent encadrer ces machines : la première par une distance minimale de 500 mètres avec les lieux qui accueillent des mineurs, la seconde par une vérification effective de la majorité avant chaque vente."),
+          p("Le détail des textes, et le fonctionnement de nos deux machines, sont dans [notre guide des distributeurs automatiques de CBD](/guides/distributeur-automatique-cbd)."),
         ],
       },
       {
         heading: "Les règles qui s'imposent aux vendeurs",
         blocks: [
           ul([
-            "Interdiction de vente aux mineurs : un contrôle d'âge est obligatoire, en boutique comme en ligne.",
+            "Taux de THC : 0,3 % au plus, sur des variétés de chanvre autorisées.",
+            "Aucune denrée alimentaire au CBD, et aucun produit présenté comme un aliment.",
             "Interdiction des allégations thérapeutiques : un produit CBD n'est pas un médicament et ne peut pas promettre de soigner quoi que ce soit.",
+            "Produits du vapotage : vente interdite aux moins de 18 ans.",
             "Traçabilité : origine des variétés, analyses de lots, conformité de l'étiquetage.",
             "Information du consommateur : précautions d'emploi, recommandation de ne pas conduire après usage, avertissement pour les femmes enceintes ou allaitantes.",
           ]),
@@ -114,20 +136,31 @@ export const guides: Guide[] = [
         ],
       },
       {
+        heading: "TVA des fleurs : 20 % pour toutes en 2027 ?",
+        blocks: [
+          p("Le projet de budget pour 2026 prévoyait une accise sur les fleurs de chanvre et une vente réservée à des points de vente agréés. Ces mesures n'ont pas été retenues dans la loi de finances promulguée en février 2026."),
+          p("La loi de finances pour 2027, adoptée par le Parlement le 18 décembre 2026, place toutes les fleurs brutes de chanvre au taux normal de TVA de 20 %, qu'elles soient vendues pour être fumées ou présentées comme une infusion, [rapporte Le Cannabiste](https://lecannabiste.com/fleurs-de-cbd-la-tva-uniformisee-a-20-par-le-budget-2027/). À la date de cette mise à jour, elle attend la décision du Conseil constitutionnel et n'est pas encore promulguée."),
+          p("Cette mesure touche la fiscalité des fleurs, pas leur statut légal."),
+        ],
+      },
+      {
         heading: "Ce que cela change pour vous",
         blocks: [
-          p("Acheter du CBD en France en 2026 est légal et simple, à condition de choisir un vendeur transparent : analyses accessibles, THC < 0,3 %, vérification d'âge, informations claires sur l'usage. Chez CBDoux, chaque fiche produit indique la force, l'usage prévu et renvoie vers nos analyses et nos conseils de prudence."),
+          p("Acheter du CBD en France en 2027 reste légal et simple, à condition de choisir un vendeur transparent : analyses accessibles, THC inférieur à 0,3 %, vérification de l'âge, informations claires sur l'usage. Chez CBDoux, chaque fiche produit indique la force, l'usage prévu et renvoie vers [nos analyses](/analyses-laboratoires) et [nos conseils de prudence](/conseils-prudence)."),
+          p("Vous travaillez en Suisse ? Le seuil y est de 1 % de THC, contre 0,3 % en France. Avant de passer la frontière, lisez [CBD acheté en Suisse : peut-on le ramener en France ?](/guides/cbd-suisse-france-frontiere)"),
         ],
       },
     ],
     faq: [
       { q: "Peut-on se faire contrôler avec du CBD sur soi ?", a: "Oui, comme pour tout produit. Conservez votre produit dans son emballage d'origine et gardez votre facture : elle atteste qu'il s'agit d'un produit légal (THC < 0,3 %) acheté auprès d'un vendeur déclaré." },
-      { q: "Le CBD est-il légal pour les mineurs ?", a: "Non. La vente de produits CBD est interdite aux moins de 18 ans. Notre site impose une vérification d'âge et une déclaration de majorité à la commande." },
+      { q: "La vente de CBD est-elle interdite aux mineurs ?", a: "Pour les produits du vapotage, oui : la loi interdit de les vendre aux moins de 18 ans. Pour les fleurs et les résines, aucun texte national ne l'écrit encore ; deux propositions de loi déposées à l'automne 2026 veulent l'y inscrire. CBDoux ne vend à aucun mineur : vérification d'âge sur le site, déclaration de majorité à la commande, majorité vérifiée par caméra aux distributeurs." },
       { q: "Les huiles CBD à avaler sont-elles encore vendues ?", a: "Non. Depuis le 15 mai 2026, les denrées alimentaires contenant du CBD ne sont plus autorisées en France. Nos huiles sont à usage cutané exclusivement." },
+      { q: "Le CBD va-t-il être interdit en France en 2027 ?", a: "Aucune interdiction générale n'est actée à la fin de décembre 2026. Les textes en discussion portent sur la vente aux mineurs, les distributeurs automatiques, la traçabilité et la fiscalité des fleurs, pas sur l'interdiction des fleurs ou des résines." },
+      { q: "Quel taux de THC est autorisé en France ?", a: "0,3 % au plus. Au-delà, le produit est classé comme stupéfiant, même s'il a été acheté légalement dans un pays où le seuil est plus haut, comme la Suisse (1 %)." },
     ],
     relatedProducts: ["super-lemon-haze-hydro-usa", "3x-filtre", "huile-full-spectrum-10"],
-    relatedGuides: ["cbd-et-conduite", "lire-analyse-laboratoire-coa"],
-    keywords: ["cbd légal france", "cbd loi 2026", "thc 0,3", "fleur cbd légale", "cbd interdit alimentaire", "réglementation cbd"],
+    relatedGuides: ["distributeur-automatique-cbd", "cbd-suisse-france-frontiere", "cbd-et-conduite"],
+    keywords: ["cbd légal france", "cbd légal france 2027", "loi cbd 2027", "thc 0,3", "fleur cbd légale", "cbd interdit alimentaire", "vente cbd mineurs", "réglementation cbd"],
   },
   {
     slug: "comment-choisir-fleur-cbd",
@@ -152,7 +185,7 @@ export const guides: Guide[] = [
               ["Outdoor", "Plein champ", "Têtes plus aérées, profil plus rustique", "€"],
             ],
           ),
-          p("Notre catalogue privilégie l'indoor et l'hydroponie (Super Lemon Haze, Amnesia, Orangello, Cali Fruit) avec quelques références greenhouse bien choisies (Critical Berry, Bubble Gum) pour les budgets plus serrés."),
+          p("Notre catalogue privilégie l'indoor et l'hydroponie (Super Lemon Haze, Amnesia, Orangello, Cali Fruit) avec quelques références greenhouse bien choisies (Critical Berry, Bubble Gum) pour les budgets plus serrés. Les meilleurs prix au gramme du moment sont réunis dans [notre sélection « CBD pas cher »](/cbd-pas-cher)."),
         ],
       },
       {
@@ -583,7 +616,7 @@ export const guides: Guide[] = [
             `En stock aussi : le Trim Premium Indoor, en CBD classique, vendu en lot (${prix("trim-premium-indoor")}).`,
             `Sur commande, à partir de ${ON_ORDER_MIN_GRAMS} g : des small buds de plusieurs variétés et un trim, en CBD classique, livrés sous ${ON_ORDER_DELAY} environ.`,
           ]),
-          p("[Voir les fleurs en stock](/fleurs-cbd) ou [la section Sur commande](/sur-commande)."),
+          p("[Voir les fleurs en stock](/fleurs-cbd), [la section Sur commande](/sur-commande) ou, pour comparer les prix au gramme de tout le catalogue, [notre sélection « CBD pas cher »](/cbd-pas-cher)."),
         ],
       },
     ],
@@ -696,6 +729,7 @@ export const guides: Guide[] = [
             "Ne conduisez pas et n'utilisez pas de machines après usage.",
             "En cas de doute, demandez-nous conseil avant l'achat.",
           ]),
+          p("Les références en Force 3 et en force Maxi sont réunies sur une page : [notre sélection « CBD puissant »](/cbd-puissant)."),
         ],
       },
       {
@@ -736,6 +770,7 @@ export const guides: Guide[] = [
       "Peut-on conduire après avoir consommé du CBD ? Test salivaire, somnolence, délais : ce que dit la réglementation et nos recommandations.",
     category: "Réglementation",
     publishedAt: "2026-11-08",
+    updatedAt: "2026-12-28",
     readingMinutes: 5,
     intro:
       "Le CBD est légal, mais conduire après en avoir consommé expose à deux risques distincts : une vigilance diminuée et un test salivaire positif au THC. Voici pourquoi nous déconseillons formellement de prendre le volant après usage.",
@@ -752,6 +787,7 @@ export const guides: Guide[] = [
         blocks: [
           p("Le dépistage ne réagit pas au CBD lui-même : ce sont les traces de THC qui comptent. Une fleur proche du plafond légal de 0,3 % en apporte bien davantage qu'une variété à très faible teneur (moins de 0,01 % de THC). Avec cette dernière, le risque de dépistage positif est plus faible."),
           p("Plus faible ne veut pas dire nul. La quantité consommée, la régularité de l'usage et la sensibilité du test jouent aussi, et aucun produit ne permet de garantir un résultat négatif. Le taux de THC de chaque lot figure sur son certificat d'analyse : consultez-le avant de choisir, et ne prenez pas le volant après usage, quelle que soit la variété."),
+          p("À l'inverse, un produit acheté en Suisse, où le chanvre est autorisé jusqu'à 1 % de THC, peut en contenir jusqu'à trois fois plus que le plafond français. Voir notre guide [CBD acheté en Suisse : peut-on le ramener en France ?](/guides/cbd-suisse-france-frontiere)"),
         ],
       },
       {
@@ -785,8 +821,87 @@ export const guides: Guide[] = [
       { q: "Que faire en cas de contrôle positif ?", a: "Restez calme, présentez votre facture et l'emballage du produit, et demandez la prise de sang de confirmation. Un avocat pourra vous accompagner si des poursuites sont engagées." },
     ],
     relatedProducts: ["snow-white", "3x-filtre"],
-    relatedGuides: ["cbd-legal-france-2026", "comprendre-les-forces-cbd"],
+    relatedGuides: ["cbd-legal-france", "cbd-suisse-france-frontiere", "comprendre-les-forces-cbd"],
     keywords: ["cbd et conduite", "cbd test salivaire", "conduire après cbd", "cbd volant", "cbd contrôle routier"],
+  },
+  {
+    slug: "cbd-suisse-france-frontiere",
+    title: "CBD acheté en Suisse : peut-on le ramener en France ?",
+    description:
+      "Jusqu'à 1 % de THC en Suisse, 0,3 % en France : ce que risque un frontalier avec du CBD suisse, à la douane et au volant, et comment rester en règle.",
+    category: "Réglementation",
+    publishedAt: "2026-12-28",
+    readingMinutes: 6,
+    intro:
+      "En Suisse, le chanvre est légal jusqu'à 1 % de THC. En France, le plafond est de 0,3 %. Entre les deux, un produit acheté légalement à La Chaux-de-Fonds ou au Locle devient un stupéfiant en passant la frontière. Voici ce que cela change pour les frontaliers du Haut-Doubs, à la douane comme au volant.",
+    sections: [
+      {
+        heading: "Deux pays, deux seuils de THC",
+        blocks: [
+          p("En Suisse, un produit du chanvre n'est interdit qu'à partir de 1 % de THC, rappelle le portail officiel [ch.ch](https://ch.ch/fr/securite-et-droit/police/cannabis) : en dessous, fleurs, huiles et pommades sont autorisées. En France, l'arrêté du 30 décembre 2021 fixe la limite à 0,3 %."),
+          table(
+            ["", "Suisse", "France"],
+            [
+              ["Taux de THC autorisé", "moins de 1 %", "0,3 % au plus"],
+              ["Fleurs et résines de CBD", "autorisées", "autorisées sous ce seuil"],
+              ["Produit entre 0,3 % et 1 % de THC", "légal", "classé comme stupéfiant"],
+            ],
+          ),
+          p("La conséquence tient en une phrase : ce n'est pas le lieu d'achat qui compte, c'est le taux de THC du produit."),
+        ],
+      },
+      {
+        heading: "Ramener du CBD suisse en France : ce que dit la règle",
+        blocks: [
+          p("Un CBD acheté en Suisse n'est admis en France que si son analyse affiche 0,3 % de THC au plus ; la règle française exige aussi qu'il provienne de variétés de chanvre autorisées. Au-dessus de 0,3 %, c'est un stupéfiant au sens de la loi française, même avec la facture d'une boutique suisse : il peut être saisi, et la personne qui le transporte poursuivie."),
+          p("Les autorités suisses le disent elles-mêmes : un chanvre autorisé en Suisse peut être interdit dans les pays voisins, où le seuil est plus bas, et il faut se renseigner avant d'en emporter."),
+          p("Côté formalités, la Suisse n'est pas dans l'Union européenne : au retour en voiture ou en train, les achats sont admis sans déclaration jusqu'à 300 € par personne, [indique la douane française](https://www.douane.gouv.fr/fiche/franchises-douanieres-et-fiscales-en-quantites-et-en-valeurs). Cette franchise ne rend pas légal un produit qui dépasse le seuil de THC."),
+        ],
+      },
+      {
+        heading: "Le vrai risque : le volant",
+        blocks: [
+          p("En France, le dépistage salivaire recherche le THC, et la conduite après usage de stupéfiants est sanctionnée dès qu'il est détecté, sans seuil minimal. Un produit suisse proche de 1 % de THC peut en apporter jusqu'à trois fois plus qu'un produit français au plafond de 0,3 %."),
+          p("En Haute-Savoie, le parquet a signalé début 2025 que de plus en plus de conducteurs étaient mis en cause pour conduite après usage de stupéfiants alors qu'ils avaient consommé, factures à l'appui, du CBD acheté en Suisse, [rapporte 20 minutes](https://www.20min.ch/fr/story/haute-savoie-f-conducteurs-pinces-en-france-pour-du-cbd-achete-en-suisse-103278474) d'après Le Dauphiné Libéré. La facture ne change rien : c'est le THC détecté qui compte."),
+          p("La règle vaut des deux côtés de la frontière. En Suisse aussi, il est interdit de conduire avec du THC dans le sang, même issu d'un chanvre autorisé. Notre guide [CBD et test salivaire](/guides/cbd-et-conduite) détaille le sujet ; notre conseil ne varie pas : ne conduisez pas après usage."),
+        ],
+      },
+      {
+        heading: "Vérifier un produit avant de passer la frontière",
+        blocks: [
+          ul([
+            "Demandez le certificat d'analyse du lot : le taux de THC doit y être de 0,3 % au plus. [Comment lire une analyse de laboratoire](/guides/lire-analyse-laboratoire-coa).",
+            "Ne vous fiez pas à l'étiquette « CBD » ni au nom de la variété : seul le chiffre de l'analyse compte.",
+            "Gardez le produit dans son emballage d'origine, avec la facture et l'analyse.",
+            "Sans analyse, ou avec un taux supérieur à 0,3 %, ne passez pas la frontière avec le produit.",
+          ]),
+        ],
+      },
+      {
+        heading: "Et dans l'autre sens : du CBD français en Suisse ?",
+        blocks: [
+          p("Un produit conforme en France, à 0,3 % de THC au plus, est sous le seuil suisse de 1 %. Reste la douane suisse : au-delà de 150 francs de marchandises par personne et par jour, la TVA suisse est due, indique l'[Office fédéral de la douane et de la sécurité des frontières](https://www.bazg.admin.ch/fr/voyages-achats-importation-privee-en-suisse). Renseignez-vous auprès de lui avant de passer la frontière avec des produits du chanvre."),
+          p("Nous n'expédions pas en Suisse : nos colis sont livrés en France métropolitaine."),
+        ],
+      },
+      {
+        heading: "Frontaliers du Haut-Doubs : le plus simple",
+        blocks: [
+          p("Le plus simple est d'acheter en France un produit vendu selon la règle française. Chez CBDoux, chaque lot est analysé par un laboratoire indépendant et son taux de THC reste sous 0,3 % : [consultez les analyses](/analyses-laboratoires)."),
+          p(`Nos deux distributeurs sont ouverts 24 h/24, à l'heure où l'on rentre du travail comme en pleine nuit : à [Charquemont](/cbd/charquemont), à la Station Lavage Central, rue de la Vierge, et au [Russey](/cbd/le-russey), ${RUSSEY}. Chaque vente y est validée en direct par un membre de l'équipe. [Adresses et itinéraires](/distributeurs).`),
+          p("Vous préférez être livré ? Nous livrons à domicile dans le Haut-Doubs, de Maîche au Russey, et jusqu'à [Morteau](/cbd/morteau) et [Villers-le-Lac](/cbd/villers-le-lac) à partir de 120 € d'achat. Partout ailleurs en France, Chronopost livre en 24 h : [modes et tarifs de livraison](/livraison)."),
+        ],
+      },
+    ],
+    faq: [
+      { q: "Le CBD suisse est-il légal en France ?", a: "Seulement si son taux de THC ne dépasse pas 0,3 %. La Suisse autorise le chanvre jusqu'à 1 % de THC : entre 0,3 % et 1 %, un produit est légal en Suisse et classé comme stupéfiant en France." },
+      { q: "Que risque-t-on à la douane avec du CBD acheté en Suisse ?", a: "Si le produit dépasse 0,3 % de THC, il peut être saisi et la personne qui le transporte poursuivie, même avec une facture. S'il respecte le seuil français, gardez l'emballage d'origine, la facture et l'analyse du lot pour le prouver." },
+      { q: "Peut-on conduire en France après avoir consommé du CBD suisse ?", a: "Nous le déconseillons formellement, comme pour tout CBD. Le dépistage recherche le THC, sans seuil minimal, et un produit suisse peut en contenir jusqu'à trois fois plus qu'un produit conforme à la règle française." },
+      { q: "CBDoux livre-t-il en Suisse ?", a: "Non. Nous livrons en France métropolitaine. Nos distributeurs de Charquemont et du Russey, dans le Haut-Doubs, sont ouverts 24 h/24." },
+    ],
+    relatedProducts: ["amnesia-haze-hydro", "super-lemon-haze-hydro-usa", "3x-filtre"],
+    relatedGuides: ["cbd-legal-france", "cbd-et-conduite", "lire-analyse-laboratoire-coa"],
+    keywords: ["cbd suisse france", "ramener cbd suisse en france", "cbd suisse douane", "cbd suisse 1 % thc", "cbd frontalier", "cbd suisse légal en france", "cbd la chaux-de-fonds", "cbd le locle"],
   },
   {
     slug: "conserver-fleurs-resines-cbd",
@@ -917,7 +1032,7 @@ export const guides: Guide[] = [
       { q: "Combien de temps dure une session de vaporisation ?", a: "Quelques minutes suffisent. Les effets apparaissent rapidement et durent généralement 1 à 3 heures." },
     ],
     relatedProducts: ["amnesia-haze-hydro", "trim-premium-indoor", "3x-filtre"],
-    relatedGuides: ["comprendre-les-forces-cbd", "conserver-fleurs-resines-cbd", "cbd-legal-france-2026"],
+    relatedGuides: ["comprendre-les-forces-cbd", "conserver-fleurs-resines-cbd", "cbd-legal-france"],
     keywords: ["vaporiser cbd", "température vaporisation cbd", "vaporisateur cbd", "vaporiser résine cbd", "cbd sans combustion"],
   },
   {
@@ -980,7 +1095,7 @@ export const guides: Guide[] = [
       { q: "Qu'est-ce que le THC « non détecté » (ND) ?", a: "Le laboratoire n'a pas trouvé de THC au-dessus de son seuil de détection. C'est le cas de notre distillat d'enrichissement." },
     ],
     relatedProducts: ["critical-berry-indoor-usa", "3x-filtre", "snow-white"],
-    relatedGuides: ["cbd-legal-france-2026", "comment-choisir-fleur-cbd"],
+    relatedGuides: ["cbd-legal-france", "comment-choisir-fleur-cbd"],
     keywords: ["analyse laboratoire cbd", "coa cbd", "certificat analyse cbd", "thc total", "hplc cbd", "cbd testé laboratoire"],
   },
   {
@@ -1042,17 +1157,18 @@ export const guides: Guide[] = [
       { q: "Expédiez-vous hors de France ?", a: "La boutique en ligne expédie en France métropolitaine uniquement pour le moment." },
     ],
     relatedProducts: ["super-lemon-haze-hydro-usa", "huile-full-spectrum-20"],
-    relatedGuides: ["cbd-haut-doubs-distributeurs-24h", "cbd-legal-france-2026"],
+    relatedGuides: ["cbd-haut-doubs-distributeurs-24h", "cbd-legal-france"],
     keywords: ["livraison cbd", "livraison cbd 24h", "cbd livraison discrète", "cbd colis neutre", "cbd chronopost", "cbd livraison rapide france", "commander cbd en ligne"],
   },
   {
     slug: "distributeur-automatique-cbd",
-    title: "Distributeur automatique de CBD : fonctionnement et loi",
+    title: "Distributeur automatique de CBD : légal ou interdit ?",
     description:
-      "Comment fonctionne un distributeur automatique de CBD, où en trouver, qui vérifie l'âge du client et où en est la loi fin 2026 : le point d'un exploitant.",
+      "Comment fonctionne un distributeur automatique de CBD, où en trouver, qui vérifie l'âge du client, où en est la loi : le point d'un exploitant du Doubs.",
     category: "Distributeurs",
     publishedAt: "2026-12-17",
-    readingMinutes: 7,
+    updatedAt: "2026-12-28",
+    readingMinutes: 8,
     image: { src: "/images/distributeurs/cabine.jpg", alt: "Un distributeur automatique de CBD CBDoux, installé dans une ancienne cabine téléphonique" },
     intro:
       "Ouverts jour et nuit, sans vendeur sur place, les distributeurs automatiques de CBD se multiplient en France. Comment se passe un achat, qui vérifie l'âge du client, que dit la loi ? Nous exploitons deux machines dans le Doubs : voici comment elles fonctionnent, et où en sont les textes.",
@@ -1085,16 +1201,17 @@ export const guides: Guide[] = [
         ],
       },
       {
-        heading: "Est-ce légal ? Où en est la loi fin 2026",
+        heading: "Est-ce légal ? Où en est la loi",
         blocks: [
-          p("À la date de cet article, mi-décembre 2026, aucun texte national n'encadre spécifiquement la vente de CBD en distributeur automatique, à notre connaissance. Les produits vendus doivent respecter la réglementation générale du CBD : variétés autorisées, THC inférieur à 0,3 %, aucune denrée alimentaire au CBD depuis mai 2026, aucune promesse de santé."),
+          p("À la fin de décembre 2026, aucun texte national n'interdit ni n'encadre spécifiquement la vente de CBD en distributeur automatique, à notre connaissance. Les produits vendus doivent respecter la réglementation générale du CBD : variétés autorisées, THC inférieur à 0,3 %, aucune denrée alimentaire au CBD depuis mai 2026, aucune promesse de santé."),
+          p("Il s'en est pourtant fallu de peu. En mai 2026, le Sénat a adopté un [amendement du Gouvernement](https://www.senat.fr/enseance/2025-2026/602/Amdt_272.html) au projet de loi dit « RIPOST » : il interdisait la vente en distributeur automatique des produits du vapotage et des « produits à fumer à base de plantes autres que le tabac », la catégorie où le code de la santé publique range les fleurs et les résines de CBD, ainsi que la vente de ces dernières aux mineurs. L'Assemblée nationale avait conservé l'article. En juillet, la commission mixte paritaire l'a [supprimé](https://www.senat.fr/rap/l25-904/l25-904.html) : la [loi du 18 août 2026](https://www.vie-publique.fr/loi/302565-loi-ripost-ordre-public-securite-et-tranquillite-18-aout-2026) ne contient donc aucune interdiction des distributeurs."),
           p("Des règles locales existent déjà. Dans le Pas-de-Calais, après l'installation d'une machine à Bruay-la-Buissière, le préfet a pris en 2026 un arrêté qui interdit ces distributeurs à moins de 500 mètres des lieux accueillant des mineurs ; le tribunal administratif a refusé de le suspendre."),
-          p("Deux propositions de loi veulent fixer une règle nationale :"),
+          p("Depuis, deux propositions de loi veulent fixer une règle nationale :"),
           ul([
             "À l'Assemblée nationale, [la proposition n° 3152](https://www.assemblee-nationale.fr/dyn/17/dossiers/DLR5L17N54882), déposée le 15 septembre 2026 : elle inscrirait dans la loi l'interdiction de vendre ou d'offrir des produits au CBD aux mineurs, avec une amende, et interdirait d'installer un distributeur à moins de 500 mètres des écoles, des équipements sportifs et des lieux d'accueil de mineurs. Les machines déjà en place auraient six mois pour s'y conformer.",
             "Au Sénat, [la proposition n° 21](https://www.senat.fr/leg/ppl26-021.html), déposée le 8 octobre 2026 : la vente par distributeur resterait permise, à condition que la machine vérifie réellement la majorité de l'acheteur avant toute délivrance.",
           ]),
-          p("Aucune des deux n'a été examinée ni votée à ce jour : elles n'ont pas d'effet pour l'instant. Nous mettrons cette page à jour si l'une d'elles avance."),
+          p("À la fin de décembre 2026, aucune des deux n'a été examinée ni votée : elles n'ont pas d'effet pour l'instant. Nous mettrons cette page à jour si l'une d'elles avance."),
           p("De notre côté, nous n'avons pas attendu : la vérification de la majorité avant chaque vente, le principe que le texte du Sénat veut rendre obligatoire, est déjà en place sur nos deux machines."),
         ],
       },
@@ -1125,15 +1242,16 @@ export const guides: Guide[] = [
       },
     ],
     faq: [
-      { q: "Un distributeur automatique de CBD est-il légal en France ?", a: "À la mi-décembre 2026, aucun texte national ne l'interdit, à notre connaissance, et les produits vendus doivent respecter la réglementation du CBD (THC inférieur à 0,3 %). Des arrêtés locaux peuvent restreindre leur implantation, et deux propositions de loi déposées à l'automne 2026 veulent les encadrer : elles ne sont pas votées." },
+      { q: "Un distributeur automatique de CBD est-il légal en France ?", a: "À la fin de décembre 2026, aucun texte national ne l'interdit, à notre connaissance, et les produits vendus doivent respecter la réglementation du CBD (THC inférieur à 0,3 %). Une interdiction votée par le Sénat en mai 2026 a été retirée de la loi du 18 août 2026. Des arrêtés locaux peuvent restreindre leur implantation, et deux propositions de loi déposées à l'automne 2026 veulent les encadrer : elles ne sont pas votées." },
+      { q: "Les distributeurs de CBD ont-ils été interdits en 2026 ?", a: "Non. Le Sénat avait voté leur interdiction en mai 2026, dans le projet de loi dit « RIPOST », mais la commission mixte paritaire a supprimé cet article en juillet : la loi promulguée le 18 août 2026 ne les interdit pas." },
       { q: "Un mineur peut-il acheter dans un distributeur de CBD ?", a: "Sur une machine sans contrôle, rien ne l'en empêche techniquement : c'est ce que les textes en discussion veulent corriger. Sur les distributeurs CBDoux, non : la machine reste verrouillée tant qu'un membre de l'équipe n'a pas vérifié la majorité du client par caméra." },
       { q: "Les distributeurs de CBD sont-ils ouverts le dimanche et la nuit ?", a: "Oui, c'est leur raison d'être. Les nôtres fonctionnent 24 h/24 et 7 jours sur 7, dimanches et jours fériés compris." },
       { q: "Quels moyens de paiement accepte un distributeur de CBD ?", a: "Le plus souvent la carte bancaire. Nos machines acceptent la carte, sans contact ou avec code ; elles ne prennent pas les espèces." },
       { q: "J'ai payé et le produit n'est pas tombé : que faire ?", a: `Appelez-nous ou écrivez-nous sur WhatsApp au ${site.phoneDisplay}. Après vérification à la caméra, nous vous remboursons : le remboursement apparaît sur votre compte sous deux à trois heures, parfois jusqu'à trois jours selon les banques.` },
     ],
     relatedProducts: ["super-lemon-haze-hydro-usa", "3x-filtre", "amnesia-haze-hydro"],
-    relatedGuides: ["cbd-haut-doubs-distributeurs-24h", "cbd-legal-france-2026", "lire-analyse-laboratoire-coa"],
-    keywords: ["distributeur cbd", "distributeur automatique cbd", "distributeur cbd légal", "distributeur cbd 24h/24", "distributeur cbd ouvert dimanche", "où trouver un distributeur de cbd"],
+    relatedGuides: ["cbd-haut-doubs-distributeurs-24h", "cbd-legal-france", "lire-analyse-laboratoire-coa"],
+    keywords: ["distributeur cbd", "distributeur automatique cbd", "distributeur cbd légal", "distributeur cbd interdit", "distributeur cbd 24h/24", "distributeur cbd ouvert dimanche", "où trouver un distributeur de cbd"],
   },
   {
     slug: "cbd-haut-doubs-distributeurs-24h",
@@ -1181,7 +1299,7 @@ export const guides: Guide[] = [
       {
         heading: "SMART VEND, la structure derrière CBDoux",
         blocks: [
-          p("CBDoux est le nom commercial de la SARL SMART VEND, spécialisée dans la distribution automatique de produits de bien-être. Fiabilité des machines, qualité des produits, conformité réglementaire : un nouveau standard de distribution, plus propre et plus intelligent."),
+          p("CBDoux est le nom commercial de la SARL SMART VEND, spécialisée dans la distribution automatique de produits de bien-être. Fiabilité des machines, qualité des produits, conformité réglementaire : un nouveau standard de distribution, plus propre et plus intelligent. [En savoir plus sur CBDoux](/a-propos)."),
         ],
       },
     ],

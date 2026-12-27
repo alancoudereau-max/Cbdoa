@@ -44,14 +44,17 @@ export const company = {
   rcs: "RCS Paris 101 678 175",
   /**
    * TVA : la société relève de la franchise en base (confirmé par l'exploitant le 16/11/2026).
-   * La mention ci-dessous est celle en vigueur jusqu'au 31/12/2026. Au 01/01/2027, la référence légale
-   * passe au code des impositions sur les biens et services (CIBS) ; l'ancienne mention reste admise
-   * pendant la période transitoire. Vérifier alors le numéro d'article avant de la remplacer.
+   * Au 01/01/2027, les règles de TVA passent du code général des impôts (CGI) au code des impositions sur les
+   * biens et services (CIBS) : la franchise en base y figure à l'article L. 233-3 (numérotation de l'ordonnance
+   * n° 2026-671 du 27 juillet 2026 ; « L. 223-3 », cité par des articles antérieurs, est une numérotation
+   * abandonnée). L'ancienne référence à l'article 293 B du CGI reste admise jusqu'au 30 juin 2028.
+   * La mention ci-dessous cite les deux : elle est exacte avant comme après le 1er janvier 2027. À partir du
+   * 1er juillet 2028, ne garder que « TVA non applicable, article L. 233-3 du CIBS ».
    * Si la société devient redevable de la TVA : passer vatExempt à false et renseigner vatNumber
    * (numéro attribué par le service des impôts), puis remettre « TTC » sur les prix.
    */
   vatExempt: true,
-  vatMention: "TVA non applicable, article 293 B du CGI",
+  vatMention: "TVA non applicable, article 293 B du CGI ; article L. 233-3 du CIBS à compter du 1er janvier 2027",
   vatNumber: "",
   address: {
     street: "50 avenue des Champs-Élysées",

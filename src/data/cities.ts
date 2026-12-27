@@ -127,14 +127,15 @@ export const cities: City[] = [
     postalCode: "25500",
     department: "Doubs",
     modes: ["expedition", "livraison-locale"],
-    title: "CBD Morteau : livraison en 24 h ou à domicile",
-    description: "CBD à Morteau (25500) : Chronopost 24 h à 5,99 €, offert dès 60 €. Livraison à domicile par nos soins dès 120 € d'achat. Lots analysés, THC < 0,3 %.",
+    title: "CBD Morteau : livré en 24 h, distributeur 24h/24 au Russey",
+    description: "CBD à Morteau (25500) : Chronopost 24 h à 5,99 €, offert dès 60 €, livraison à domicile dès 120 € d'achat, distributeur ouvert 24 h/24 au Russey, à 20 minutes.",
     intro: `Morteau, Les Fins, Montlebon, Grand'Combe-Châteleu : dans le val de Morteau, vos commandes CBDoux arrivent en 24 h par Chronopost. Et ${DES_120}, nous vous les livrons nous-mêmes, en main propre.`,
     body: [
       `Commandez en ligne parmi nos ${REFERENCES} références — Super Lemon Haze hydro, Amnesia, Orangello, résines 3X Filtré et Olivette Gold, huiles Full Spectrum cutanées. Passée avant 13 h, votre commande part le jour même et Chronopost la livre le lendemain, contre signature, dans un colis neutre : ${PORT} d'achat.`,
       `${DES_120_CAP}, vous pouvez choisir la livraison par nos soins : elle est offerte, se fait en quelques heures sur un créneau convenu par WhatsApp, et vos produits vous sont remis en main propre. Et nos distributeurs 24/7 du Russey (20 minutes) et de Charquemont restent accessibles à toute heure.`,
     ],
     faq: [
+      { q: "Y a-t-il un distributeur de CBD près de Morteau ?", a: "Oui, au Russey, à une vingtaine de minutes de Morteau : avenue du Maréchal de Lattre de Tassigny, à l'entrée du village quand on arrive de Morteau, à côté des distributeurs de tacos, de kebabs et de boissons. Il est ouvert 24 h/24, dimanches et jours fériés compris, et chaque vente y est validée en direct par un membre de l'équipe." },
       { q: "Livrez-vous aussi Villers-le-Lac et Les Fins ?", a: `Oui, aux mêmes conditions qu'à Morteau : Chronopost en 24 h, ou livraison à domicile par nos soins ${DES_120} (codes postaux 25500 et 25130).` },
       { q: "Livraison par nos soins ou Chronopost : que choisir à Morteau ?", a: `Tout dépend du montant de votre commande. Chronopost livre le lendemain, contre signature : ${PORT} d'achat. ${DES_120_CAP}, vous pouvez aussi choisir la livraison par nos soins, offerte : remise en main propre, en quelques heures, sur rendez-vous.` },
     ],
@@ -349,4 +350,17 @@ export const cities: City[] = [
 
 export function getCity(slug: string): City | undefined {
   return cities.find((c) => c.slug === slug);
+}
+
+/** Communes proches de la frontière suisse : leur page renvoie au guide sur le CBD acheté en Suisse. */
+const FRONTALIERES = new Set(["charquemont", "le-russey", "damprichard", "maiche", "morteau", "villers-le-lac", "saint-hippolyte", "orchamps-vennes", "pierrefontaine-les-varans", "pontarlier"]);
+
+/**
+ * Guides proposés au bas de la page d'une commune (identifiants de src/data/guides.ts) : les distributeurs là où il
+ * y en a un tout près, la frontière suisse dans le Haut-Doubs, la livraison et la loi ailleurs.
+ */
+export function guideSlugsForCity(c: City): string[] {
+  if (c.modes.includes("distributeur")) return ["distributeur-automatique-cbd", "cbd-suisse-france-frontiere", "cbd-haut-doubs-distributeurs-24h"];
+  if (FRONTALIERES.has(c.slug)) return ["cbd-suisse-france-frontiere", "cbd-haut-doubs-distributeurs-24h", "livraison-cbd-discrete-france"];
+  return ["livraison-cbd-discrete-france", "cbd-legal-france", "comment-choisir-fleur-cbd"];
 }

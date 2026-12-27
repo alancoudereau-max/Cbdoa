@@ -48,7 +48,7 @@ export const legalDocs: LegalDoc[] = [
     slug: "mentions-legales",
     title: "Mentions légales",
     description: `Mentions légales du site ${site.url} édité par ${company.legalName} : éditeur, hébergeur, propriété intellectuelle, produits CBD.`,
-    updatedAt: "2026-11-17",
+    updatedAt: "2026-12-28",
     intro: "Conformément à l'article 6-III de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN), vous trouverez ci-dessous les informations relatives à l'éditeur et à l'hébergeur du site.",
     sections: [
       {
@@ -114,7 +114,7 @@ export const legalDocs: LegalDoc[] = [
     slug: "cgv",
     title: "Conditions générales de vente",
     description: `Conditions générales de vente ${site.name} : commande par WhatsApp, prix, paiement par lien sécurisé, livraison en France, rétractation, garanties, médiation.`,
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-28",
     intro: `Les présentes conditions générales de vente (ci-après « CGV ») régissent les ventes de produits conclues à distance entre ${vendeur} (ci-après « le Vendeur » ou « ${site.name} ») et toute personne physique majeure agissant à des fins non professionnelles (ci-après « le Client ») sur le site ${site.url}.`,
     sections: [
       {
@@ -245,7 +245,7 @@ export const legalDocs: LegalDoc[] = [
     slug: "confidentialite",
     title: "Politique de confidentialité",
     description: `Comment ${site.name} collecte, utilise et protège vos données personnelles (RGPD) : finalités, bases légales, durées de conservation, sous-traitants, vos droits.`,
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-28",
     intro: `${company.legalName} attache une grande importance à la protection de vos données personnelles. La présente politique décrit les traitements réalisés via le site ${site.url}, conformément au Règlement (UE) 2016/679 (RGPD) et à la loi Informatique et Libertés.`,
     sections: [
       {

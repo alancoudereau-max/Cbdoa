@@ -72,6 +72,18 @@ Aucune variable n'est obligatoire. L'adresse publique du site (URLs canoniques, 
 - **Descriptions pour Google** : `fitDescription` (src/lib/seo.ts) choisit, parmi plusieurs rédactions, la plus complète qui tient en 160 caractères. Aucune description ne doit finir par « … » : `python3 -I qa/seo_extract.py .next/server/app json` permet de le vérifier.
 - **Communes secondaires de la carte** (`SECONDAIRES` dans `scripts/build-carte.py`) : elles ont leur page locale mais ne sont dessinées que sur celle-ci.
 
+## Référencement : lot du 28/12/2026
+
+- **Guide « CBD légal en France »** : son adresse n'a plus de millésime (`/guides/cbd-legal-france` ; l'ancienne, `…-2026`, y redirige depuis `next.config.ts`). Le titre, lui, suit l'année. Chaque fin d'année : relire les sources citées dans le guide, puis mettre à jour le titre, la description, `updatedAt` et la section sur la TVA des fleurs.
+- **Loi sur les distributeurs** (guides « CBD légal » et « Distributeur automatique de CBD », question de la page Distributeurs) : l'interdiction votée au Sénat en mai 2026 a été retirée du projet de loi « RIPOST » en commission mixte paritaire (rapport n° 904 du Sénat, 20 juillet 2026) ; la loi du 18 août 2026 ne la contient pas. Deux propositions de loi sont en attente (Assemblée n° 3152, Sénat n° 21). À revérifier avant toute mise à jour de ces textes.
+- **Guide « CBD acheté en Suisse »** (`cbd-suisse-france-frontiere`) : seuils de THC (1 % en Suisse, 0,3 % en France), douane, conduite. Chaque chiffre renvoie à sa source ; ne rien y ajouter qui n'en ait pas.
+- **Pages de commune** : trois guides au bas de chaque page, choisis par `guideSlugsForCity` (`src/data/cities.ts`) : les distributeurs là où il y en a un tout près, la frontière suisse dans le Haut-Doubs, la livraison et la loi ailleurs.
+- **Sélections** (« CBD puissant », « CBD pas cher ») : liées depuis les rayons Fleurs et Résines, depuis la fiche de chaque produit qui en fait partie (`collections`), et depuis trois guides.
+- **Accueil** : les quatre guides mis en avant sont nommés dans `src/app/page.tsx` (la loi, les distributeurs, la frontière suisse, le choix d'une fleur).
+- **Mention de TVA** (`vatMention`, `src/data/site.ts`) : elle cite l'article 293 B du CGI et l'article L. 233-3 du CIBS, qui le remplace au 1er janvier 2027. L'ancienne référence reste admise jusqu'au 30 juin 2028 ; ensuite, ne garder que la nouvelle.
+- **Barre d'achat sur téléphone** (`AddToCart.tsx`) : elle refait le point à l'arrêt du défilement, pour ne plus rester sur « Choisir » après un saut direct en bas de fiche.
+- **Tableaux des guides et des sélections** : sous 360 px de large, le texte et les marges se resserrent pour qu'un tableau de quatre colonnes tienne sans défiler de côté (`globals.css`).
+
 ## Direction artistique
 
 « Noir, or et cadran » (troisième version, 17 novembre 2026, finitions reprises le même jour) : l'ambiance noir et or voulue par Alan, avec la finition de la refonte précédente.
@@ -119,7 +131,7 @@ scripts/            outils (logo et icônes, gravures, photos produit, polices, 
 
 ## SEO intégré
 
-Métadonnées par page, canonical, Open Graph (image générée par produit), JSON-LD (Organization, OnlineStore, Store ×2 distributeurs, Product/Offer, BreadcrumbList, FAQPage, Article, ItemList), `sitemap.xml` et `robots.txt` dynamiques, redirections 301 des anciennes URLs Lovable, pages catégories et pages locales à contenu éditorial, 10 guides, maillage interne, images AVIF/WebP, polices auto-hébergées, Core Web Vitals optimisés.
+Métadonnées par page, canonical, Open Graph (image générée par produit), JSON-LD (Organization, OnlineStore, Store ×2 distributeurs, Product/Offer, BreadcrumbList, FAQPage, Article, ItemList), `sitemap.xml` et `robots.txt` dynamiques, redirections 301 des anciennes URLs Lovable, pages catégories et pages locales à contenu éditorial, 17 guides, maillage interne, images AVIF/WebP, polices auto-hébergées, Core Web Vitals optimisés.
 
 ## Conformité CBD
 

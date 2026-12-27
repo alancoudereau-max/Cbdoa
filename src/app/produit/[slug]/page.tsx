@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getProduct, visibleProducts, allVisibleProducts, visibleOnOrderProducts, categories, forceLabels, formatPrice, maxForce, thcLabel } from "@/data/products";
 import { site } from "@/data/site";
 import { guidesForProduct } from "@/data/guides";
+import { collections } from "@/data/collections";
 import { coas } from "@/data/coa";
 import { AddToCart } from "@/components/product/AddToCart";
 import { ProductCard } from "@/components/product/ProductCard";
@@ -68,6 +69,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     ? [...family.slice(at + 1), ...family.slice(0, at)].slice(0, 4)
     : visibleProducts.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 4);
   const relatedGuides = guidesForProduct(p);
+  // Sélections (« CBD puissant », « CBD pas cher ») dont cette référence fait partie : on y renvoie depuis sa fiche.
+  const selections = collections.filter((c) => c.products.some((x) => x.slug === p.slug));
   const coa = coas.find((c) => c.productSlugs.includes(p.slug));
   const strongest = maxForce(p);
   // Références au tarif dégressif (force Maxi, Classique de la Purple Urkle, sur commande) : le tableau des tarifs
@@ -291,9 +294,16 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <section className="wrap section border-t border-foreground/15">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
             <h2 className="t-h2">À découvrir aussi</h2>
-            <Link href={p.onOrder ? "/sur-commande" : `/${cat.slug}`} className="link">
-              {p.onOrder ? "Toute la section" : "Toute la catégorie"}
-            </Link>
+            <div className="flex flex-wrap gap-x-8 gap-y-2">
+              {selections.map((c) => (
+                <Link key={c.slug} href={`/${c.slug}`} className="link">
+                  {`Sélection « ${c.name} »`}
+                </Link>
+              ))}
+              <Link href={p.onOrder ? "/sur-commande" : `/${cat.slug}`} className="link">
+                {p.onOrder ? "Toute la section" : "Toute la catégorie"}
+              </Link>
+            </div>
           </div>
           <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
             {related.map((r) => (

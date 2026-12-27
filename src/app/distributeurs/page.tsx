@@ -57,7 +57,7 @@ const faq = [
   { q: "Un produit n'est plus disponible dans le distributeur ?", a: "Écrivez-nous sur WhatsApp : nous vous indiquons la date de réassort ou vous proposons un retrait ou une livraison." },
   {
     q: "Un distributeur automatique de CBD est-il légal ?",
-    a: "À la mi-décembre 2026, aucun texte national ne l'interdit, à notre connaissance, et deux propositions de loi déposées à l'automne veulent encadrer ces machines : elles ne sont pas votées. Notre guide « Distributeur automatique de CBD : fonctionnement et loi » fait le point.",
+    a: "À la fin de décembre 2026, aucun texte national ne l'interdit, à notre connaissance. Une interdiction votée par le Sénat en mai 2026 a été retirée de la loi du 18 août 2026, et deux propositions de loi déposées à l'automne veulent encadrer ces machines : elles ne sont pas votées. Notre guide « Distributeur automatique de CBD : légal ou interdit ? » fait le point.",
   },
 ];
 

@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 import { site, locations, vendingSupervision } from "@/data/site";
 import { categories, categoryOrder, featuredProducts, visibleProducts, getProductsByCategory, getProduct, forceLabels, startingPriceLabel, lowestPerGramCents, minPriceCents, formatPrice, type Category, type Force } from "@/data/products";
 import { homeFaq } from "@/data/faq";
-import { guides } from "@/data/guides";
+import { getGuide, type Guide } from "@/data/guides";
 import { ProductCard } from "@/components/product/ProductCard";
 import { GuideRows } from "@/components/content/GuideRows";
 import { Faq } from "@/components/ui/Faq";
@@ -106,7 +106,8 @@ const orderSteps = [
 export default function HomePage() {
   const availability = getAvailabilityMap();
   const featured = featuredProducts.slice(0, 4);
-  const latestGuides = guides.slice(0, 3);
+  // Guides mis en avant sur l'accueil : la loi, les distributeurs, la frontière suisse, le choix d'une fleur.
+  const latestGuides = ["cbd-legal-france", "distributeur-automatique-cbd", "cbd-suisse-france-frontiere", "comment-choisir-fleur-cbd"].map(getGuide).filter((g): g is Guide => Boolean(g));
   const forceOptions: ForceOption[] = ([1, 2, 3, "maxi"] as Force[]).map((f) => ({ key: String(f), ...forceLabels[f], ...forceLinks[String(f)] }));
   const [charquemont, russey] = locations.vendingMachines;
 

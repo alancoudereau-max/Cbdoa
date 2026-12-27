@@ -52,9 +52,26 @@ export function AddToCart({ product, availability }: { product: Product; availab
     setMounted(true);
     const el = panel.current;
     if (!el || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(([e]) => setBar(e.isIntersecting ? "off" : e.boundingClientRect.top > 0 ? "before" : "after"));
+    const place = (top: number, visible: boolean) => setBar(visible ? "off" : top > 0 ? "before" : "after");
+    const io = new IntersectionObserver(([e]) => place(e.boundingClientRect.top, e.isIntersecting));
     io.observe(el);
-    return () => io.disconnect();
+    // Un saut d'un bout à l'autre de la page (lien d'ancre, défilement très rapide) passe de l'« avant » à l'« après »
+    // sans que le bloc d'achat croise l'écran : l'observateur ne dit rien, et la barre restait sur « Choisir ».
+    // On refait donc le point une fois le défilement arrêté.
+    let timer = 0;
+    const onScroll = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        const r = el.getBoundingClientRect();
+        place(r.top, r.bottom > 0 && r.top < window.innerHeight);
+      }, 140);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(timer);
+    };
   }, []);
   useEffect(() => {
     const root = document.documentElement;

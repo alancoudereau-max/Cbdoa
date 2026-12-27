@@ -21,10 +21,10 @@ const OBJECTS = COUNT - WEIGHED;
 const FROM = formatPrice(lowestPerGramCents(visibleOnOrderProducts) ?? 0);
 
 export const metadata: Metadata = buildMetadata({
-  title: "CBD sur commande : fleurs et résines au prix de gros",
+  title: `CBD en gros sur commande : fleurs et résines dès ${ON_ORDER_MIN_GRAMS} g`,
   description: `${WEIGHED} fleurs et résines de CBD sur commande, livrées sous ${ON_ORDER_DELAY} partout en France. Dès ${ON_ORDER_MIN_GRAMS} g, prix de gros dès ${ON_ORDER_STEPS[0]} g et ${ON_ORDER_STEPS[1]} g, dès ${FROM}/g. THC < 0,3 %.`,
   path: "/sur-commande",
-  keywords: ["cbd sur commande", "cbd prix de gros", "fleur cbd 100 g", "résine cbd 100 g", "cbd en gros particulier", "fleur cbd 500 g", "small buds cbd pas cher", "pollen cbd prix de gros"],
+  keywords: ["cbd en gros", "cbd sur commande", "cbd prix de gros", "fleur cbd 100 g", "résine cbd 100 g", "cbd en gros particulier", "fleur cbd 500 g", "small buds cbd pas cher", "pollen cbd prix de gros"],
 });
 
 const steps = [

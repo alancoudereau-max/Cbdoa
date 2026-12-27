@@ -53,6 +53,8 @@ const nextConfig: NextConfig = {
       { source: "/produit/pods-delta-9-rechargeable", destination: "/produit/pods-cbd-rechargeables", permanent: true },
       // Guide renommé le 16/11/2026 (plus de présentation « infusion »)
       { source: "/guides/vaporiser-ou-infuser-cbd", destination: "/guides/vaporiser-cbd-guide-pratique", permanent: true },
+      // Guide « CBD légal en France » : adresse sans millésime depuis le 28/12/2026 (le titre, lui, suit l'année)
+      { source: "/guides/cbd-legal-france-2026", destination: "/guides/cbd-legal-france", permanent: true },
     ];
   },
 };

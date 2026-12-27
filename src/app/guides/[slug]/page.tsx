@@ -48,7 +48,11 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         lead={fr(g.intro)}
       >
         <p className="t-fine">
-          {g.category}. Publié le {formatDateFR(g.publishedAt)}{g.updatedAt ? `, mis à jour le ${formatDateFR(g.updatedAt)}` : ""}, {g.readingMinutes} min de lecture, par l'équipe CBDoux.
+          {g.category}. Publié le {formatDateFR(g.publishedAt)}{g.updatedAt ? `, mis à jour le ${formatDateFR(g.updatedAt)}` : ""}, {g.readingMinutes} min de lecture, par{" "}
+          <Link href="/a-propos" className="link">
+            l'équipe CBDoux
+          </Link>
+          .
         </p>
       </PageHero>
 

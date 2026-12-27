@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { categories, categoryOrder, getCategoryBySlug, getProductsByCategory, forceLabels, formatPrice, lowestPerGramCents } from "@/data/products";
+import { collections } from "@/data/collections";
 import { guides } from "@/data/guides";
 import { ProductCard } from "@/components/product/ProductCard";
 import { PageHero } from "@/components/ui/PageHero";
@@ -139,6 +140,13 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         <Link href="/boutique" className="btn btn-ghost btn-sm">
           Toute la boutique
         </Link>
+        {/* Les sélections puisent dans les fleurs et les résines : on les propose depuis ces deux rayons. */}
+        {(cat.key === "fleurs" || cat.key === "resines") &&
+          collections.map((c) => (
+            <Link key={c.slug} href={`/${c.slug}`} className="btn btn-ghost btn-sm">
+              {c.name}
+            </Link>
+          ))}
       </nav>
     </div>
   );
