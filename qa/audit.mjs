@@ -5,12 +5,15 @@
 //   node qa/audit.mjs 390,1440 mouvement / /boutique             animations actives : signale aussi les blocs restés masqués
 // À lancer seul (pas en parallèle d'un autre contrôle) : une machine saturée fausse les mesures.
 // Site en ligne : BASE_URL=https://www.smart-vend.fr node qa/audit.mjs 390,1440 /fleurs-cbd /resines-cbd
+// En ligne, une pause sépare deux pages (PAUSE_MS, 1 200 ms par défaut ; aucune en local) : au-delà d'environ 1 900 requêtes
+// en 15 secondes, Netlify remplace la page par une vérification de sécurité (réponse 403) et il n'y a plus rien à mesurer.
 import { createRequire } from "node:module";
 // Playwright est installé hors du projet : PLAYWRIGHT_MODULES donne son dossier node_modules (avec la barre finale).
 const require = createRequire(process.env.PLAYWRIGHT_MODULES ?? "/home/claude/.npm-global/lib/node_modules/");
 const { chromium } = require("playwright");
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3100";
+const PAUSE = +(process.env.PAUSE_MS ?? (BASE.includes("localhost") ? 0 : 1200));
 const widths = process.argv[2].split(",").map(Number);
 // « mouvement » : animations actives, défilement lent, et contrôle des blocs restés masqués (plus long)
 const MOTION = process.argv[3] === "mouvement";
@@ -36,7 +39,14 @@ for (const w of widths) {
   page.on("response", (r) => r.status() >= 400 && !r.url().includes("page-introuvable") && errors.push(`HTTP ${r.status()} ${r.url().replace(BASE, "")}`));
   for (const path of paths) {
     errors.length = 0;
-    await page.goto(BASE + path, { waitUntil: "load" });
+    const res = await page.goto(BASE + path, { waitUntil: "load" });
+    if (res && res.status() === 403 && (res.headers().server ?? "").toLowerCase() === "netlify") {
+      // Vérification de sécurité de Netlify : ce n'est pas la page du site, on ne mesure rien et on laisse passer la rafale.
+      problems++;
+      console.log(`[${w}] ${path} : non contrôlée (vérification de sécurité de Netlify : trop de requêtes, augmenter PAUSE_MS)`);
+      await page.waitForTimeout(8000);
+      continue;
+    }
     await page.evaluate(async (motion) => {
       await document.fonts.ready;
       const step = innerHeight * (motion ? 0.5 : 0.85);
@@ -79,6 +89,7 @@ for (const w of widths) {
       return out;
     }, MOTION);
     for (const f of [...new Set([...found, ...errors])]) { problems++; console.log(`[${w}] ${path} : ${f}`); }
+    if (PAUSE) await page.waitForTimeout(PAUSE);
   }
   await ctx.close();
   console.log(`— largeur ${w} : ${paths.length} pages parcourues`);

@@ -34,6 +34,7 @@ Aucune variable n'est obligatoire. L'adresse publique du site (URLs canoniques, 
 | `node --experimental-strip-types --no-warnings --import ./qa/alias.mjs qa/catalogue.test.mjs` | contrôle le catalogue : prix des formats de la force Maxi et prix « dès » de chaque produit, sans navigateur (la liste attendue est en tête du fichier : à mettre à jour quand un prix change) |
 | `python3 -I qa/seo_extract.py` | après un build : longueur des titres et descriptions de chaque page |
 | `node qa/audit.mjs 320,360,390,768,1024,1280,1440` | site construit et lancé sur le port 3100 : débordements, images cassées et erreurs sur toutes les pages |
+| `BASE_URL=https://www.smart-vend.fr node qa/audit.mjs 390` | le même contrôle sur le site en ligne, une largeur à la fois (5 à 6 minutes) : une pause sépare deux pages (`PAUSE_MS`, 1 200 ms par défaut), car au-delà d'environ 1 900 requêtes en 15 secondes Netlify affiche une vérification de sécurité (réponse 403) à la place des pages |
 | `node qa/parcours.mjs 390` | site lancé sur le port 3100 : achat complet (tarif dégressif, Piatella, panier, récapitulatif WhatsApp, demande de prix, ancien panier), prix « dès » des cartes et vidéos de l'accueil |
 
 ## Où modifier quoi
